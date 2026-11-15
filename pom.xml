@@ -101,6 +101,7 @@
         <module>Metrics</module>
         <module>Telemetry</module>
         <module>Vertx</module>
+        <module>Kotlin</module>
         <module>Web</module>
         <module>Rest</module>
         <module>RestClient</module>

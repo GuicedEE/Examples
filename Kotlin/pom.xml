@@ -8,7 +8,7 @@
     <artifactId>examples-kotlin-parent</artifactId>
     <packaging>pom</packaging>
     <name>GuicedEE Kotlin Examples</name>
-    <description>Kotlin coroutines behind the existing REST and event-bus Future boundaries</description>
+    <description>Kotlin coroutine examples with existing Future and Uni boundaries, messaging and operations</description>
     <properties>
         <guicedee.version>2.6.0</guicedee.version>
         <kotlin.version>2.4.21</kotlin.version>
@@ -16,9 +16,14 @@
         <maven.deploy.skip>true</maven.deploy.skip>
     </properties>
     <modules>
+        <module>Support</module>
         <module>Basic</module><module>BasicJLink</module>
         <module>RestClient</module><module>RestClientJLink</module>
         <module>Persistence</module><module>PersistenceJLink</module>
+        <module>MailClient</module><module>MailClientJLink</module>
+        <module>Kafka</module><module>KafkaJLink</module>
+        <module>RabbitMQ</module><module>RabbitMQJLink</module>
+        <module>WebSockets</module><module>WebSocketsJLink</module>
     </modules>
     <dependencyManagement><dependencies>
         <dependency>

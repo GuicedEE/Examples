@@ -25,10 +25,15 @@ worker facility, rather than block the Vert.x event loop.
 | `BasicJLink` | The same application packaged with the standard Maven jlink plugin |
 | [`RestClient`](RestClient/README.md) / `RestClientJLink` | Await an injected REST client's Uni; verify against a local HTTP server |
 | [`Persistence`](Persistence/README.md) / `PersistenceJLink` | Hibernate Reactive transactions, cancellation and shutdown; verify against PostgreSQL |
+| [`MailClient`](MailClient/README.md) / `MailClientJLink` | SMTP acceptance with Mailpit |
+| [`Kafka`](Kafka/README.md) / `KafkaJLink` | Trace headers, exact offsets and retry with Apache Kafka |
+| [`RabbitMQ`](RabbitMQ/README.md) / `RabbitMQJLink` | Publisher confirms, manual acknowledgement and requeue |
+| [`WebSockets`](WebSockets/README.md) / `WebSocketsJLink` | Two clients, message scopes and disconnect cancellation |
+| [`Support`](Support/README.md) | Shared Config, Health, coroutine tracing and verification |
 
 ## Prerequisites and build
 
-Use JDK 25+, Docker for the persistence integration test, and the included Maven 4 wrapper. These examples target the GuicedEE **2.6.0
+Use JDK 25+, Docker for PostgreSQL, Mailpit, Kafka and RabbitMQ integration tests, and the included Maven 4 wrapper. These examples target the GuicedEE **2.6.0
 development line**. Until those artifacts are published, install the matching GuicedEE
 parent, BOMs and runtime dependencies into your local Maven repository first. In a prepared
 DevSuite checkout, install the new Kotlin integration with:
@@ -44,6 +49,7 @@ Then build the example reactor from `GuicedEE/examples/Kotlin`:
 .\mvnw.cmd -B -ntp verify
 python scripts/verify-runtime.py
 python scripts/verify-integrations.py --check-shutdown-regression
+python scripts/verify-messaging.py
 ```
 
 On Linux/macOS use `./mvnw` and `python3`. Example artifact versions retain the repository's
@@ -63,6 +69,7 @@ To rebuild both images after changing source, choose a fresh Moditect destinatio
 .\mvnw.cmd -B -ntp verify '-Dexamples.runtimeImageDirectory=${project.build.directory}/jlink-image-next'
 python scripts/verify-runtime.py --moditect-image Basic/target/jlink-image-next
 python scripts/verify-integrations.py --moditect-directory jlink-image-next --check-shutdown-regression
+python scripts/verify-messaging.py --moditect-directory jlink-image-next
 ```
 
 ## Run the service

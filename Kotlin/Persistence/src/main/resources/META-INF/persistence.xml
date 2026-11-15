@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
+    <persistence-unit name="kotlin-example">
+        <provider>org.hibernate.reactive.provider.ReactivePersistenceProvider</provider>
+        <class>com.guicedee.examples.kotlin.persistence.Note</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <property name="jakarta.persistence.jdbc.url" value="${KOTLIN_DB_URL:jdbc:postgresql://127.0.0.1:5432/kotlin_example}"/>
+            <property name="jakarta.persistence.jdbc.user" value="${KOTLIN_DB_USER:postgres}"/>
+            <property name="jakarta.persistence.jdbc.password" value="${KOTLIN_DB_PASSWORD:postgres}"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="false"/>
+        </properties>
+    </persistence-unit>
+</persistence>

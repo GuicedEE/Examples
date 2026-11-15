@@ -23,10 +23,12 @@ worker facility, rather than block the Vert.x event loop.
 | --- | --- |
 | `Basic` | HTTP resource, event-bus consumer, integration test, and Moditect runtime image |
 | `BasicJLink` | The same application packaged with the standard Maven jlink plugin |
+| [`RestClient`](RestClient/README.md) / `RestClientJLink` | Await an injected REST client's Uni; verify against a local HTTP server |
+| [`Persistence`](Persistence/README.md) / `PersistenceJLink` | Hibernate Reactive transactions, cancellation and shutdown; verify against PostgreSQL |
 
 ## Prerequisites and build
 
-Use JDK 25+ and the included Maven 4 wrapper. This example targets the GuicedEE **2.6.0
+Use JDK 25+, Docker for the persistence integration test, and the included Maven 4 wrapper. These examples target the GuicedEE **2.6.0
 development line**. Until those artifacts are published, install the matching GuicedEE
 parent, BOMs and runtime dependencies into your local Maven repository first. In a prepared
 DevSuite checkout, install the new Kotlin integration with:
@@ -41,6 +43,7 @@ Then build the example reactor from `GuicedEE/examples/Kotlin`:
 ```powershell
 .\mvnw.cmd -B -ntp verify
 python scripts/verify-runtime.py
+python scripts/verify-integrations.py --check-shutdown-regression
 ```
 
 On Linux/macOS use `./mvnw` and `python3`. Example artifact versions retain the repository's
@@ -59,6 +62,7 @@ To rebuild both images after changing source, choose a fresh Moditect destinatio
 ```powershell
 .\mvnw.cmd -B -ntp verify '-Dexamples.runtimeImageDirectory=${project.build.directory}/jlink-image-next'
 python scripts/verify-runtime.py --moditect-image Basic/target/jlink-image-next
+python scripts/verify-integrations.py --moditect-directory jlink-image-next --check-shutdown-regression
 ```
 
 ## Run the service
@@ -105,3 +109,8 @@ Maven plugin version is retained.
 `Future` completion remains the boundary for REST and event-bus replies. Coroutine
 cancellation is explicit through `GuicedCoroutines.start`, or managed during shutdown;
 an HTTP disconnect does not automatically cancel an ordinary Vert.x `Future`.
+
+The REST-client and persistence examples opt into `com.guicedee:kotlin-mutiny`. Its JPMS
+wrapper preserves upstream coroutine adapters while excluding Mutiny's split-package
+language conveniences and their dependent `multiSuspend` builder. See the integration
+READMEs for annotation targets, entity conventions, transaction ownership, and validation.

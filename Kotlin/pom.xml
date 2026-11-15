@@ -15,8 +15,15 @@
         <kotlinx.coroutines.version>1.11.0</kotlinx.coroutines.version>
         <maven.deploy.skip>true</maven.deploy.skip>
     </properties>
-    <modules><module>Basic</module><module>BasicJLink</module></modules>
+    <modules>
+        <module>Basic</module><module>BasicJLink</module>
+        <module>RestClient</module><module>RestClientJLink</module>
+        <module>Persistence</module><module>PersistenceJLink</module>
+    </modules>
     <dependencyManagement><dependencies>
+        <dependency>
+            <groupId>com.guicedee</groupId><artifactId>kotlin-mutiny</artifactId><version>${guicedee.version}</version>
+        </dependency>
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-bom</artifactId>
             <version>${kotlin.version}</version><type>pom</type><scope>import</scope>

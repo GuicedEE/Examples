@@ -29,6 +29,10 @@ worker facility, rather than block the Vert.x event loop.
 | [`Kafka`](Kafka/README.md) / `KafkaJLink` | Trace headers, exact offsets and retry with Apache Kafka |
 | [`RabbitMQ`](RabbitMQ/README.md) / `RabbitMQJLink` | Publisher confirms, manual acknowledgement and requeue |
 | [`WebSockets`](WebSockets/README.md) / `WebSocketsJLink` | Two clients, message scopes and disconnect cancellation |
+| [`JWT`](JWT/README.md) / `JWTJLink` | Signed JWT verification, scoped claims, roles, OpenAPI and Swagger UI |
+| [`FaultTolerance`](FaultTolerance/README.md) / `FaultToleranceJLink` | Asynchronous REST-client retry, timeout and cancellation |
+| [`GraphQL`](GraphQL/README.md) / `GraphQLJLink` | Future data fetchers, mutations, request-local DataLoaders and errors |
+| [`MetricsSupport`](MetricsSupport/README.md) | Completion-aware Metrics across JWT, Fault Tolerance and GraphQL |
 | [`Support`](Support/README.md) | Shared Config, Health, coroutine tracing and verification |
 
 ## Prerequisites and build
@@ -50,6 +54,7 @@ Then build the example reactor from `GuicedEE/examples/Kotlin`:
 python scripts/verify-runtime.py
 python scripts/verify-integrations.py --check-shutdown-regression
 python scripts/verify-messaging.py
+python scripts/verify-apis.py
 ```
 
 On Linux/macOS use `./mvnw` and `python3`. Example artifact versions retain the repository's
@@ -70,6 +75,7 @@ To rebuild both images after changing source, choose a fresh Moditect destinatio
 python scripts/verify-runtime.py --moditect-image Basic/target/jlink-image-next
 python scripts/verify-integrations.py --moditect-directory jlink-image-next --check-shutdown-regression
 python scripts/verify-messaging.py --moditect-directory jlink-image-next
+python scripts/verify-apis.py --moditect-directory jlink-image-next
 ```
 
 ## Run the service

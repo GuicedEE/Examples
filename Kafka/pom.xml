@@ -2,12 +2,12 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 http://maven.apache.org/xsd/maven-4.1.0.xsd">
     <modelVersion>4.1.0</modelVersion>
     <parent>
-        <groupId>com.guicedee.examples</groupId>
+        <groupId>guiced.net.examples</groupId>
         <artifactId>examples-parent</artifactId>
         <version>2.5.0</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
-    <groupId>com.guicedee.examples.kafka</groupId>
+    <groupId>guiced.net.examples.kafka</groupId>
     <artifactId>examples-kafka-parent</artifactId>
     <version>2.5.0</version>
     <packaging>pom</packaging>

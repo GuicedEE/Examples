@@ -2,7 +2,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 http://maven.apache.org/xsd/maven-4.1.0.xsd">
     <modelVersion>4.1.0</modelVersion>
 
-    <groupId>com.guicedee.examples</groupId>
+    <groupId>guiced.net.examples</groupId>
     <artifactId>examples-parent</artifactId>
     <packaging>pom</packaging>
     <version>2.5.0</version>
@@ -22,30 +22,30 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>com.guicedee</groupId>
-                <artifactId>guicedee-bom</artifactId>
+                <groupId>guiced.net</groupId>
+                <artifactId>bom</artifactId>
                 <version>${guicedee.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
             <!-- Current integration coordinates not yet managed by the platform BOM. -->
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>cdi</artifactId>
                 <version>${guicedee.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>kafka</artifactId>
                 <version>${guicedee.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>ibmmq</artifactId>
                 <version>${guicedee.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.guicedee</groupId>
+                <groupId>guiced.net</groupId>
                 <artifactId>mail-client</artifactId>
                 <version>${guicedee.version}</version>
             </dependency>

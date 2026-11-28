@@ -1,16 +1,16 @@
 <project xmlns="http://maven.apache.org/POM/4.1.0">
     <modelVersion>4.1.0</modelVersion>
     <parent>
-        <groupId>com.guicedee.examples.kotlin</groupId><artifactId>examples-kotlin-parent</artifactId><version>2.5.0</version>
+        <groupId>guiced.net.examples.kotlin</groupId><artifactId>examples-kotlin-parent</artifactId><version>2.5.0</version>
     </parent>
-    <groupId>com.guicedee.examples</groupId>
+    <groupId>guiced.net.examples</groupId>
     <artifactId>kotlin-restclient-example</artifactId>
     <name>GuicedEE Kotlin RestClient Example</name>
     <dependencies>
-        <dependency><groupId>com.guicedee</groupId><artifactId>rest-client</artifactId></dependency>
-        <dependency><groupId>com.guicedee</groupId><artifactId>kotlin-mutiny</artifactId></dependency>
-        <dependency><groupId>com.guicedee</groupId><artifactId>rest</artifactId></dependency>
-        <dependency><groupId>com.guicedee</groupId><artifactId>inject</artifactId></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>rest-client</artifactId></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>kotlin-mutiny</artifactId></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>rest</artifactId></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>inject</artifactId></dependency>
         <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
         <dependency><groupId>org.mockito</groupId><artifactId>mockito-core</artifactId><scope>test</scope></dependency>
     </dependencies>

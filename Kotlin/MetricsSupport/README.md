@@ -10,7 +10,7 @@ started, succeeded, failed and cancelled operations, exposes an active gauge, an
 duration through the body's `finally` cleanup. A finite operation enum prevents metric
 names from containing request subjects, tokens, GraphQL text or arbitrary URLs.
 
-Metrics use the shared Dropwizard registry provided by `com.guicedee:metrics` and are
+Metrics use the shared Dropwizard registry provided by `guiced.net:metrics` and are
 exported by its Prometheus handler. Duration snapshots are **nanoseconds**, matching the
 current exporter; the `duration_count` series counts completed observations. These are
 application-operation metrics: authentication rejection before resource dispatch is not

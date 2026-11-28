@@ -123,7 +123,7 @@ Maven plugin version is retained.
 cancellation is explicit through `GuicedCoroutines.start`, or managed during shutdown;
 an HTTP disconnect does not automatically cancel an ordinary Vert.x `Future`.
 
-The REST-client and persistence examples opt into `com.guicedee:kotlin-mutiny`. Its JPMS
+The REST-client and persistence examples opt into `guiced.net:kotlin-mutiny`. Its JPMS
 wrapper preserves upstream coroutine adapters while excluding Mutiny's split-package
 language conveniences and their dependent `multiSuspend` builder. See the integration
 READMEs for annotation targets, entity conventions, transaction ownership, and validation.

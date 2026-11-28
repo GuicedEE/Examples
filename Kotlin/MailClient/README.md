@@ -33,7 +33,7 @@ and `EXAMPLE_WORK_DELAY_MS`. The work delay is illustrative asynchronous work, n
 `example.enabled=true`; it is **not** a continuous probe of the remote service. Never run
 blocking broker probes from the synchronous health callback.
 
-Telemetry uses `com.guicedee:guiced-telemetry`. By default it exports traces to the configured
+Telemetry uses `guiced.net:telemetry`. By default it exports traces to the configured
 OTLP collector (`OTEL_EXPORTER_OTLP_ENDPOINT`); log export is disabled. Use
 `TELEMETRY_USE_IN_MEMORY=true` for a local demonstration without a collector. W3C context
 travels in transport headers. An example-local `ThreadContextElement` restores the current

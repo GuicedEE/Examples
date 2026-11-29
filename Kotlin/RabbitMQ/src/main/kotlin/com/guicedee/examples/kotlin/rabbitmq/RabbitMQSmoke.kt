@@ -22,10 +22,15 @@ object RabbitMQSmoke {
             val consumed = test.assertSpan("rabbitmq.process", SpanKind.CONSUMER)
             check(produced.traceId == "11111111111111111111111111111111" && consumed.parentSpanId == produced.spanId)
             fun size() = ExampleBoot.await(test.runtime.future { jobs.client.messageCount(jobs.queue).coAwait() })
+            fun awaitRequeue() = ExampleBoot.await(test.runtime.future {
+                withTimeout(5_000) {
+                    while (jobs.client.messageCount(jobs.queue).coAwait() != 1L) delay(25)
+                }
+            })
             check(size() == 0L)
             ExampleBoot.await(test.runtime.future { jobs.publish("retry") })
             check(runCatching { ExampleBoot.await(test.runtime.future { jobs.receive { error("private processing failure") } }) }.isFailure)
-            check(size() == 1L) { "Failed delivery was not requeued" }
+            awaitRequeue()
             check(ExampleBoot.await(test.runtime.future { jobs.receive() }) == "Verified Kotlin: retry")
             check(size() == 0L)
             ExampleBoot.await(test.runtime.future { jobs.publish("cancel") })
@@ -33,7 +38,8 @@ object RabbitMQSmoke {
             val pending = test.runtime.start { jobs.receive { entered.complete(null); awaitCancellation() } }
             entered.get(10, TimeUnit.SECONDS)
             pending.cancel()
-            check(runCatching { ExampleBoot.await(pending.future) }.isFailure && size() == 1L)
+            check(runCatching { ExampleBoot.await(pending.future) }.isFailure)
+            awaitRequeue()
             check(ExampleBoot.await(test.runtime.future { jobs.receive() }) == "Verified Kotlin: cancel")
             test.assertSpan("rabbitmq.process", SpanKind.CONSUMER, true)
             test.assertSafeTelemetry(secret, "private processing failure")

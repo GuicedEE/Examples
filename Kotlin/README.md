@@ -37,8 +37,7 @@ worker facility, rather than block the Vert.x event loop.
 
 ## Prerequisites and build
 
-Use JDK 25+, Docker for PostgreSQL, Mailpit, Kafka and RabbitMQ integration tests, and the included Maven 4 wrapper. These examples target the GuicedEE **2.6.0
-development line**. Until those artifacts are published, install the matching GuicedEE
+Use JDK 25+, Docker for PostgreSQL, Mailpit, Kafka and RabbitMQ integration tests, and the included Maven 4 wrapper. These examples target the GuicedEE **2.7.0-SNAPSHOT**. Until those artifacts are published, install the matching GuicedEE
 parent, BOMs and runtime dependencies into your local Maven repository first. In a prepared
 DevSuite checkout, install the new Kotlin integration with:
 
@@ -57,8 +56,8 @@ python scripts/verify-messaging.py
 python scripts/verify-apis.py
 ```
 
-On Linux/macOS use `./mvnw` and `python3`. Example artifact versions retain the repository's
-`2.5.0` baseline; their GuicedEE dependencies use `2.6.0`. Publication is disabled for
+On Linux/macOS use `./mvnw` and `python3`. The examples and their GuicedEE dependencies use
+`2.7.0-SNAPSHOT`. Publication is disabled for
 these example modules. No Maven Central publication is needed for local development.
 
 The feature parent imports the GuicedEE, test, Kotlin and coroutine BOMs, enforces Maven 4

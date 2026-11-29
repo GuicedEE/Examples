@@ -2,13 +2,14 @@ package com.guicedee.examples.rabbitmq.basic;
 
 import com.guicedee.rabbit.QueueConsumer;
 import com.guicedee.rabbit.QueueDefinition;
+import com.guicedee.rabbit.QueueOptions;
 import io.vertx.rabbitmq.RabbitMQMessage;
 
 /**
  * Consumes messages from the "order-events" queue.
- * Discovered automatically via ClassGraph.
+ * Discovered by GuicedEE at startup.
  */
-@QueueDefinition("order-events")
+@QueueDefinition(value = "order-events", options = @QueueOptions(durable = true))
 public class OrderConsumer implements QueueConsumer
 {
     @Override

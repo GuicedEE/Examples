@@ -5,17 +5,18 @@
     <groupId>guiced.net.examples</groupId>
     <artifactId>examples-parent</artifactId>
     <packaging>pom</packaging>
-    <version>2.5.0</version>
+    <version>2.7.0-SNAPSHOT</version>
 
     <name>GuicedEE Examples</name>
     <description>Examples to quickly kickstart your GuicedEE applications</description>
     <url>https://github.com/GuicedEE/Examples</url>
 
     <properties>
-        <guicedee.version>2.6.0</guicedee.version>
+        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <examples.runtimeImageDirectory>${project.build.directory}/jlink-image</examples.runtimeImageDirectory>
+        <examples.runtimeImagePhase>package</examples.runtimeImagePhase>
         <examples.runtimeDependencyDirectory>${project.build.directory}/libs/${guicedee.version}</examples.runtimeDependencyDirectory>
     </properties>
 
@@ -121,5 +122,36 @@
         <module>MailClient</module>
     </modules>
 
+    <profiles>
+        <profile>
+            <id>native-example-dependencies</id>
+            <properties>
+                <examples.runtimeImagePhase>none</examples.runtimeImagePhase>
+                <examples.nativeBuildDirectory>${project.basedir}/target/native-build</examples.nativeBuildDirectory>
+            </properties>
+            <build>
+                <directory>${examples.nativeBuildDirectory}/${project.artifactId}</directory>
+            </build>
+            <dependencies>
+                <dependency>
+                    <groupId>guiced.net</groupId>
+                    <artifactId>native-image</artifactId>
+                    <scope>runtime</scope>
+                </dependency>
+                <dependency>
+                    <groupId>org.graalvm.sdk</groupId>
+                    <artifactId>nativeimage</artifactId>
+                    <version>25.0.4.1</version>
+                    <scope>runtime</scope>
+                </dependency>
+            </dependencies>
+        </profile>
+        <profile>
+            <id>native</id>
+            <modules>
+                <module>NativeImage</module>
+            </modules>
+        </profile>
+    </profiles>
 
 </project>

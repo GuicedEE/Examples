@@ -1,7 +1,7 @@
 <project xmlns="http://maven.apache.org/POM/4.1.0">
     <modelVersion>4.1.0</modelVersion>
     <parent>
-        <groupId>guiced.net.examples.kotlin</groupId><artifactId>examples-kotlin-parent</artifactId><version>2.5.0</version>
+        <groupId>guiced.net.examples.kotlin</groupId><artifactId>examples-kotlin-parent</artifactId><version>2.7.0-SNAPSHOT</version>
     </parent>
     <groupId>guiced.net.examples</groupId>
     <artifactId>kotlin-persistence-example</artifactId>
@@ -25,7 +25,7 @@
         <plugin>
             <groupId>org.moditect</groupId><artifactId>moditect-maven-plugin</artifactId>
             <executions><execution>
-                <id>create-runtime-image</id><phase>package</phase><goals><goal>create-runtime-image</goal></goals>
+                <id>create-runtime-image</id><phase>${examples.runtimeImagePhase}</phase><goals><goal>create-runtime-image</goal></goals>
                 <configuration>
                     <modulePath>
                         <path>${examples.runtimeDependencyDirectory}</path>

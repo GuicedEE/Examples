@@ -12,7 +12,7 @@ import subprocess
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--moditect-directory", default="jlink-image")
-parser.add_argument("--dependency-directory", default="libs/2.6.0", help="Dependency directory relative to each module's target/")
+parser.add_argument("--dependency-directory", default="libs/2.7.0-SNAPSHOT", help="Dependency directory relative to each module's target/")
 parser.add_argument("--examples", nargs="+", choices=("JWT", "FaultTolerance", "GraphQL"),
                     default=("JWT", "FaultTolerance", "GraphQL"))
 args = parser.parse_args()
@@ -47,7 +47,7 @@ def run(name, command, marker=None):
 
 for example in args.examples:
     short = example.lower()
-    artifact = root / example / f"target/kotlin-{short}-example-2.5.0.jar"
+    artifact = root / example / f"target/kotlin-{short}-example-2.7.0-SNAPSHOT.jar"
     dependencies = root / example / "target" / args.dependency_directory
     if not artifact.is_file() or not dependencies.is_dir():
         raise SystemExit("Build first from Kotlin/: ./mvnw -B -ntp verify")

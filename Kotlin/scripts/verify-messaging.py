@@ -133,8 +133,8 @@ try:
     for folder, suffix in [('MailClient', 'mailclient'), ('Kafka', 'kafka'), ('RabbitMQ', 'rabbitmq'), ('WebSockets', 'websockets')]:
         if suffix not in args.examples:
             continue
-        artifact = root / folder / 'target' / f'kotlin-{suffix}-example-2.5.0.jar'
-        deps = root / folder / 'target/libs/2.6.0'
+        artifact = root / folder / 'target' / f'kotlin-{suffix}-example-2.7.0-SNAPSHOT.jar'
+        deps = root / folder / 'target/libs/2.7.0-SNAPSHOT'
         if not artifact.is_file() or not deps.is_dir():
             raise RuntimeError('Build first: ./mvnw -B -ntp verify')
         module_path = os.pathsep.join([str(artifact), str(deps)])

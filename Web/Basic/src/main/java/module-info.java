@@ -4,4 +4,7 @@ module com.guicedee.examples.web.basic {
 
 	exports com.guicedee.examples.web.basic;
 	opens com.guicedee.examples.web.basic to com.google.guice;
+
+	provides com.guicedee.vertx.web.spi.VertxRouterConfigurator
+			with com.guicedee.examples.web.basic.CustomRouteConfigurator;
 }

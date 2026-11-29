@@ -1,5 +1,6 @@
 package com.guicedee.examples.persistence.basic;
 
+import com.guicedee.client.Environment;
 import com.guicedee.persistence.DatabaseModule;
 import com.guicedee.persistence.ConnectionBaseInfo;
 import com.guicedee.persistence.implementations.postgres.PostgresConnectionBaseInfo;
@@ -26,8 +27,8 @@ public class ExampleDatabaseModule extends DatabaseModule<ExampleDatabaseModule>
                 .setServerName("localhost")
                 .setPort("5432")
                 .setDatabaseName("exampledb")
-                .setUsername("exampleuser")
-                .setPassword("examplepassword")
+                .setUsername(Environment.getSystemPropertyOrEnvironment("DB_USER", "exampleuser"))
+                .setPassword(Environment.getSystemPropertyOrEnvironment("DB_PASSWORD", "examplepassword"))
                 ;
     }
 }

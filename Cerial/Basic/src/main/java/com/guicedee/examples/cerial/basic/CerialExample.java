@@ -25,25 +25,27 @@ public class CerialExample
 {
     @Inject
     @Named("1")
-    private CerialPortConnection<?> connection;
+    @SuppressWarnings("rawtypes")
+    private CerialPortConnection connection;
 
     public void connectAndSend()
     {
-        connection.setBaudRate(BaudRate.$9600)
+        CerialPortConnection<?> serial = connection;
+        serial.setBaudRate(BaudRate.$9600)
                 .setDataBits(DataBits.$8)
                 .setParity(Parity.None)
                 .setStopBits(StopBits.$1)
                 .setFlowControl(FlowControl.None);
 
         // Register a read callback
-        connection.setComPortRead((data, port) ->
+        serial.setComPortRead((data, port) ->
         {
             String message = new String(data).trim();
             System.out.println("Received from serial port: " + message);
         });
 
-        connection.connect();
-        connection.write("Hello, device!");
+        serial.connect();
+        serial.write("Hello, device!");
     }
 
     public static void main(String[] args)

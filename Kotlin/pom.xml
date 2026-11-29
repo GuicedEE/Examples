@@ -10,7 +10,7 @@
     <name>Guiced Kotlin Examples</name>
     <description>Kotlin coroutine examples with existing Future and Uni boundaries, messaging and operations</description>
     <properties>
-        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
+        <guiced.version>2.7.0-SNAPSHOT</guiced.version>
         <kotlin.version>2.4.21</kotlin.version>
         <kotlinx.coroutines.version>1.11.0</kotlinx.coroutines.version>
         <maven.deploy.skip>true</maven.deploy.skip>
@@ -22,7 +22,7 @@
     </modules>
     <dependencyManagement><dependencies>
         <dependency>
-            <groupId>guiced.net</groupId><artifactId>kotlin-mutiny</artifactId><version>${guicedee.version}</version>
+            <groupId>guiced.net</groupId><artifactId>kotlin-mutiny</artifactId><version>${guiced.version}</version>
         </dependency>
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-bom</artifactId>
@@ -34,14 +34,14 @@
         </dependency>
         <dependency>
             <groupId>guiced.net</groupId><artifactId>bom</artifactId>
-            <version>${guicedee.version}</version><type>pom</type><scope>import</scope>
+            <version>${guiced.version}</version><type>pom</type><scope>import</scope>
         </dependency>
         <dependency>
             <groupId>guiced.net</groupId><artifactId>tests-bom</artifactId>
-            <version>${guicedee.version}</version><type>pom</type><scope>import</scope>
+            <version>${guiced.version}</version><type>pom</type><scope>import</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId><artifactId>kotlin</artifactId><version>${guicedee.version}</version>
+            <groupId>guiced.net</groupId><artifactId>kotlin</artifactId><version>${guiced.version}</version>
         </dependency>
     </dependencies></dependencyManagement>
     <build>

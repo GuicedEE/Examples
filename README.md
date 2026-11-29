@@ -47,7 +47,7 @@ and destroy it after the test. They do not invoke the process-owning `main()` en
 
 All modules inherit the examples parent, which aligns Java 25 compilation and ClassGraph 6
 through the Guiced BOM. It also manages the current CDI, Kafka, IBM MQ, and mail-client coordinates
-and copies runtime dependencies into `target/libs/${guicedee.version}` for the Moditect images.
+and copies runtime dependencies into `target/libs/${guiced.version}` for the Moditect images.
 
 Compile the whole reactor and run the REST integration tests:
 

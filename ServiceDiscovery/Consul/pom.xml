@@ -34,7 +34,7 @@
         <dependency>
             <groupId>guiced.net</groupId>
             <artifactId>consul-service-resolver</artifactId>
-            <version>${guicedee.version}</version>
+            <version>${guiced.version}</version>
         </dependency>
     </dependencies>
 </project>

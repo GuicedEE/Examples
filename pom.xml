@@ -12,12 +12,12 @@
     <url>https://github.com/GuicedEE/Examples</url>
 
     <properties>
-        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
+        <guiced.version>2.7.0-SNAPSHOT</guiced.version>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <examples.runtimeImageDirectory>${project.build.directory}/jlink-image</examples.runtimeImageDirectory>
         <examples.runtimeImagePhase>package</examples.runtimeImagePhase>
-        <examples.runtimeDependencyDirectory>${project.build.directory}/libs/${guicedee.version}</examples.runtimeDependencyDirectory>
+        <examples.runtimeDependencyDirectory>${project.build.directory}/libs/${guiced.version}</examples.runtimeDependencyDirectory>
     </properties>
 
     <dependencyManagement>
@@ -25,7 +25,7 @@
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -33,22 +33,22 @@
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>cdi</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
             </dependency>
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>kafka</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
             </dependency>
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>ibmmq</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
             </dependency>
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>mail-client</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

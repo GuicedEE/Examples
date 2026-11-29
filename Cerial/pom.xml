@@ -11,12 +11,12 @@
     <artifactId>examples-cerial-parent</artifactId>
     <version>2.7.0-SNAPSHOT</version>
     <packaging>pom</packaging>
-    <name>GuicedEE Cerial Examples</name>
+    <name>Guiced Cerial Examples</name>
     <description>Examples for Serial Port Connectivity</description>
     <url>https://github.com/GuicedEE/Examples</url>
     <modules>
         <module>Basic</module>
-        <module>BasicJLink</module>
+        <module>Basic/JLink</module>
     </modules>
 </project>
 

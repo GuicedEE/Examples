@@ -44,7 +44,7 @@ def run(name, cmd, marker=None, timeout=120):
     log = result.stdout + result.stderr
     (output / (name + '.log')).write_text(log, encoding='utf-8')
     passed = result.returncode == 0 and (marker is None or marker in log)
-    # GuicedEE reports teardown exceptions in logs; a zero exit alone is insufficient.
+    # Guiced reports teardown exceptions in logs; a zero exit alone is insufficient.
     passed = passed and not re.search(r'Pre-destroy services execution completed.*Failed: [1-9]', log)
     passed = passed and 'RejectedExecutionException' not in log
     results.append({'check': name, 'passed': passed, 'exit_code': result.returncode})
@@ -133,8 +133,9 @@ try:
     for folder, suffix in [('MailClient', 'mailclient'), ('Kafka', 'kafka'), ('RabbitMQ', 'rabbitmq'), ('WebSockets', 'websockets')]:
         if suffix not in args.examples:
             continue
-        artifact = root / folder / 'target' / f'kotlin-{suffix}-example-2.7.0-SNAPSHOT.jar'
-        deps = root / folder / 'target/libs/2.7.0-SNAPSHOT'
+        application = root.parent / folder / "Kotlin"
+        artifact = application / 'target' / f'kotlin-{suffix}-example-2.7.0-SNAPSHOT.jar'
+        deps = application / 'target/libs/2.7.0-SNAPSHOT'
         if not artifact.is_file() or not deps.is_dir():
             raise RuntimeError('Build first: ./mvnw -B -ntp verify')
         module_path = os.pathsep.join([str(artifact), str(deps)])
@@ -144,8 +145,8 @@ try:
         log = run(suffix + '-module-path', [java, '--module-path', module_path, '-m', entry, '--verify'], marker)
         check_broker(suffix, suffix + '-module-path', log)
         for kind, image, launcher in [
-            ('moditect', root / folder / 'target' / args.moditect_directory, f'kotlin-{suffix}-example'),
-            ('maven-jlink', root / (folder + 'JLink') / 'target/maven-jlink/default', 'example'),
+            ('moditect', application / 'target' / args.moditect_directory, f'kotlin-{suffix}-example'),
+            ('maven-jlink', application / 'JLink/target/maven-jlink/default', 'example'),
         ]:
             image_java = image / 'bin' / ('java.exe' if os.name == 'nt' else 'java')
             launcher = image / 'bin' / (launcher + ('.bat' if os.name == 'nt' else ''))

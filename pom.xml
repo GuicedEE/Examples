@@ -7,8 +7,8 @@
     <packaging>pom</packaging>
     <version>2.7.0-SNAPSHOT</version>
 
-    <name>GuicedEE Examples</name>
-    <description>Examples to quickly kickstart your GuicedEE applications</description>
+    <name>Guiced Examples</name>
+    <description>Examples to quickly kickstart your Guiced applications</description>
     <url>https://github.com/GuicedEE/Examples</url>
 
     <properties>
@@ -67,6 +67,68 @@
                     <version>3.5.5</version>
                 </plugin>
                 <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jlink-plugin</artifactId>
+                    <version>3.1.0</version>
+                    <dependencies>
+                        <dependency>
+                            <groupId>org.ow2.asm</groupId>
+                            <artifactId>asm</artifactId>
+                            <version>9.11.1</version>
+                        </dependency>
+                    </dependencies>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-antrun-plugin</artifactId>
+                    <version>3.2.0</version>
+                    <executions>
+                        <execution>
+                            <id>package-external-module-image</id>
+                            <phase>package</phase>
+                            <goals><goal>run</goal></goals>
+                            <configuration>
+                                <target>
+                                    <!-- jlink cannot embed automatic modules. Ship the application's
+                                         original module-path JARs alongside the linked JDK. -->
+                                    <property name="image.directory" value="${project.build.directory}/maven-jlink/default"/>
+                                    <condition property="jlink.executable" value="${java.home}/bin/jlink.exe"
+                                               else="${java.home}/bin/jlink">
+                                        <os family="windows"/>
+                                    </condition>
+                                    <delete dir="${image.directory}"/>
+                                    <mkdir dir="${project.build.directory}/maven-jlink"/>
+                                    <exec executable="${jlink.executable}" failonerror="true">
+                                        <arg value="--add-modules"/>
+                                        <arg value="java.se,jdk.charsets,jdk.crypto.ec,jdk.jfr,jdk.localedata,jdk.management,jdk.net,jdk.security.jgss,jdk.unsupported,jdk.zipfs"/>
+                                        <arg value="--no-header-files"/>
+                                        <arg value="--no-man-pages"/>
+                                        <arg value="--strip-debug"/>
+                                        <arg value="--compress=zip-6"/>
+                                        <arg value="--output"/>
+                                        <arg value="${image.directory}"/>
+                                    </exec>
+                                    <copy todir="${image.directory}/modules">
+                                        <fileset dir="${examples.runtimeDependencyDirectory}" includes="*.jar"/>
+                                    </copy>
+                                    <echo file="${image.directory}/bin/example"><![CDATA[#!/bin/sh
+image_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd) || exit 1
+exec "$image_dir/bin/java" --module-path "$image_dir/modules" -m "${examples.jlink.launcher}" "$@"
+]]></echo>
+                                    <echo file="${image.directory}/bin/example.bat"><![CDATA[@echo off
+"%~dp0java.exe" --module-path "%~dp0..\modules" -m "${examples.jlink.launcher}" %*
+]]></echo>
+                                    <chmod file="${image.directory}/bin/example" perm="755"/>
+                                    <zip destfile="${project.build.directory}/${project.build.finalName}.zip">
+                                        <zipfileset dir="${image.directory}" includes="bin/**" filemode="755"/>
+                                        <zipfileset dir="${image.directory}" excludes="bin/**"/>
+                                    </zip>
+                                </target>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
                     <groupId>org.moditect</groupId>
                     <artifactId>moditect-maven-plugin</artifactId>
                     <version>1.3.0.Final</version>
@@ -120,6 +182,8 @@
         <module>JWT</module>
         <module>Auth</module>
         <module>MailClient</module>
+        <module>Representations</module>
+        <module>ServiceDiscovery</module>
     </modules>
 
     <profiles>
@@ -148,9 +212,46 @@
         </profile>
         <profile>
             <id>native</id>
-            <modules>
-                <module>NativeImage</module>
-            </modules>
+            <build>
+                <pluginManagement>
+                    <plugins>
+                        <plugin>
+                            <groupId>org.codehaus.mojo</groupId>
+                            <artifactId>exec-maven-plugin</artifactId>
+                            <version>3.6.3</version>
+                            <executions>
+                                <execution>
+                                    <id>native-image</id>
+                                    <phase>package</phase>
+                                    <goals><goal>exec</goal></goals>
+                                    <configuration>
+                                        <executable>${java.home}/bin/native-image</executable>
+                                        <classpathScope>runtime</classpathScope>
+                                        <arguments>
+                                            <argument>--no-fallback</argument>
+                                            <argument>--features=com.guicedee.nativeimage.GuiceNativeFeature</argument>
+                                            <!-- JPMS access for the substitutions shipped by Netty. -->
+                                            <argument>--add-opens=io.netty.common/io.netty.util=org.graalvm.nativeimage.builder</argument>
+                                            <argument>--add-opens=io.netty.common/io.netty.util.internal.svm=org.graalvm.nativeimage.builder</argument>
+                                            <argument>--initialize-at-run-time=io.netty</argument>
+                                            <!-- Netty's Java 25 buffer cleaner uses shared arenas. -->
+                                            <argument>-H:+UnlockExperimentalVMOptions</argument>
+                                            <argument>-H:+SharedArenaSupport</argument>
+                                            <argument>-H:-UnlockExperimentalVMOptions</argument>
+                                            <argument>--module-path</argument>
+                                            <modulepath/>
+                                            <argument>--module</argument>
+                                            <argument>${native.main}</argument>
+                                            <argument>-o</argument>
+                                            <argument>${project.build.directory}/${project.artifactId}</argument>
+                                        </arguments>
+                                    </configuration>
+                                </execution>
+                            </executions>
+                        </plugin>
+                    </plugins>
+                </pluginManagement>
+            </build>
         </profile>
     </profiles>
 

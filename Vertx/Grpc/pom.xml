@@ -36,6 +36,11 @@
             <groupId>io.vertx</groupId>
             <artifactId>vertx-grpc-client</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.vertx</groupId>
+            <artifactId>vertx-codegen-api</artifactId>
+            <scope>runtime</scope>
+        </dependency>
     </dependencies>
 
     <dependencyManagement>

@@ -9,7 +9,7 @@ import jakarta.jws.WebService;
 @WebService(endpointInterface = "com.guicedee.examples.jaxws.secured.SecureService",
         serviceName = "SecureService",
         portName = "SecurePort",
-        targetNamespace = "http://examples.guicedee.com/secure")
+        targetNamespace = SecureService.NAMESPACE)
 public class SecureServiceImpl implements SecureService
 {
     @Override

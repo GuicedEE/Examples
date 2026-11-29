@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates Property File authentication with GuicedEE.
+ * Demonstrates Property File authentication with Guiced.
  * <p>
  * Users and roles are loaded from {@code auth.properties} (Apache Shiro format).
  * This is the simplest auth provider — no external services required.

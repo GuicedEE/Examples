@@ -47,18 +47,19 @@ def run(name, command, marker=None):
 
 for example in args.examples:
     short = example.lower()
-    artifact = root / example / f"target/kotlin-{short}-example-2.7.0-SNAPSHOT.jar"
-    dependencies = root / example / "target" / args.dependency_directory
+    application = root.parent / example / "Kotlin"
+    artifact = application / f"target/kotlin-{short}-example-2.7.0-SNAPSHOT.jar"
+    dependencies = application / "target" / args.dependency_directory
     if not artifact.is_file() or not dependencies.is_dir():
-        raise SystemExit("Build first from Kotlin/: ./mvnw -B -ntp verify")
+        raise SystemExit("Build first from the examples root: ./mvnw -B -ntp verify")
     module_path = os.pathsep.join((str(artifact), str(dependencies)))
     entry = f"com.guicedee.examples.kotlin.{short}/com.guicedee.examples.kotlin.{short}.{example}Example"
     marker = f"KOTLIN_{example.upper()}_OK"
     run(short + "-validate-module-path", [java, "--module-path", module_path, "--validate-modules"])
     run(short + "-module-path", [java, "--module-path", module_path, "-m", entry, "--verify"], marker)
     for kind, image, launcher_name in (
-        ("moditect", root / example / "target" / args.moditect_directory, f"kotlin-{short}-example"),
-        ("maven-jlink", root / (example + "JLink") / "target/maven-jlink/default", "example"),
+        ("moditect", application / "target" / args.moditect_directory, f"kotlin-{short}-example"),
+        ("maven-jlink", application / "JLink/target/maven-jlink/default", "example"),
     ):
         image_java = image / "bin" / ("java.exe" if os.name == "nt" else "java")
         launcher = image / "bin" / (launcher_name + (".bat" if os.name == "nt" else ""))

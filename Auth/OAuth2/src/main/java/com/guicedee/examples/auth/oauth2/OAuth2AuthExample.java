@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates OAuth2/OIDC authentication with GuicedEE.
+ * Demonstrates OAuth2/OIDC authentication with Guiced.
  * <p>
  * Configure your OAuth2 provider credentials via environment variables:
  * <pre>

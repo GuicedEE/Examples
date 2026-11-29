@@ -1,4 +1,5 @@
 import com.guicedee.client.services.lifecycle.IGuiceModule;
+import com.guicedee.vertx.grpc.IGrpcServiceProvider;
 
 module com.guicedee.examples.vertx.grpc {
     requires java.logging;
@@ -12,4 +13,6 @@ module com.guicedee.examples.vertx.grpc {
 
 	provides IGuiceModule
 			with com.guicedee.examples.vertx.grpc.ExampleGrpcModule;
+	provides IGrpcServiceProvider
+			with com.guicedee.examples.vertx.grpc.GrpcExample;
 }

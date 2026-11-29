@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates JWT authentication with GuicedEE.
+ * Demonstrates JWT authentication with Guiced.
  * <p>
  * Starts the application with Vert.x HTTP server and JWT auth configured
  * via the {@code @JwtAuthOptions} annotation on the package-info.
@@ -23,6 +23,12 @@ public class JwtAuthExample
 {
     public static void main(String[] args)
     {
+        String secret = System.getenv("EXAMPLE_JWT_SECRET");
+        if (secret == null || secret.length() < 32)
+        {
+            throw new IllegalArgumentException("Set EXAMPLE_JWT_SECRET to at least 32 characters");
+        }
+
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();

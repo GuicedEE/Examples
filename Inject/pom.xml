@@ -13,13 +13,15 @@
     <version>2.7.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <name>GuicedEE Inject Examples</name>
-    <description>Examples for GuicedEE Dependency Injection and Lifecycle</description>
+    <name>Guiced Inject Examples</name>
+    <description>Examples for Guiced Dependency Injection and Lifecycle</description>
     <url>https://github.com/GuicedEE/Examples</url>
 
     <modules>
         <module>Basic</module>
-        <module>BasicJLink</module>
+        <module>Basic/JLink</module>
+        <module>NativeImage</module>
+        <module>NativeImage/JLink</module>
     </modules>
 
 </project>

@@ -7,7 +7,7 @@
     <groupId>guiced.net.examples.kotlin</groupId>
     <artifactId>examples-kotlin-parent</artifactId>
     <packaging>pom</packaging>
-    <name>GuicedEE Kotlin Examples</name>
+    <name>Guiced Kotlin Examples</name>
     <description>Kotlin coroutine examples with existing Future and Uni boundaries, messaging and operations</description>
     <properties>
         <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
@@ -17,17 +17,8 @@
     </properties>
     <modules>
         <module>Support</module>
-        <module>MetricsSupport</module>
-        <module>Basic</module><module>BasicJLink</module>
-        <module>RestClient</module><module>RestClientJLink</module>
-        <module>Persistence</module><module>PersistenceJLink</module>
-        <module>MailClient</module><module>MailClientJLink</module>
-        <module>Kafka</module><module>KafkaJLink</module>
-        <module>RabbitMQ</module><module>RabbitMQJLink</module>
-        <module>WebSockets</module><module>WebSocketsJLink</module>
-        <module>JWT</module><module>JWTJLink</module>
-        <module>FaultTolerance</module><module>FaultToleranceJLink</module>
-        <module>GraphQL</module><module>GraphQLJLink</module>
+        <module>Coroutines</module>
+        <module>Coroutines/JLink</module>
     </modules>
     <dependencyManagement><dependencies>
         <dependency>

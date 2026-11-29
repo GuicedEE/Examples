@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates LDAP authentication with GuicedEE.
+ * Demonstrates LDAP authentication with Guiced.
  * <p>
  * Requires a running LDAP server. Configure via environment variables:
  * <pre>

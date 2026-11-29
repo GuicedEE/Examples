@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates a Hazelcast-clustered Vert.x server with GuicedEE.
+ * Demonstrates a Hazelcast-clustered Vert.x server with Guiced.
  * Starts an embedded Hazelcast instance with multicast discovery disabled (standalone).
  */
 @HazelcastServerOptions(

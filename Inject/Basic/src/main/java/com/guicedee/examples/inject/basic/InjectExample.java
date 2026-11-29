@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates bootstrapping the GuicedEE DI container with lifecycle hooks.
+ * Demonstrates bootstrapping the Guiced DI container with lifecycle hooks.
  * <p>
  * Shows: IGuiceModule for Guice bindings, IGuicePostStartup for post-startup logic,
  * and @Inject for dependency injection.

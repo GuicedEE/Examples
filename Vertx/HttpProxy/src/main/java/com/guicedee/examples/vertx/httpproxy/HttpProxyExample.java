@@ -4,7 +4,7 @@ import com.guicedee.client.IGuiceContext;
 import com.guicedee.guicedinjection.GuiceApplication;
 
 /**
- * Boots the GuicedEE context with the HTTP Proxy module.
+ * Boots the Guiced context with the HTTP Proxy module.
  * <p>
  * The proxy starts automatically and forwards all traffic
  * from the proxy port to the configured origin server.

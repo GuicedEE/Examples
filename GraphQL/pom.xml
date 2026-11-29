@@ -13,13 +13,15 @@
     <version>2.7.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <name>GuicedEE GraphQL Examples</name>
+    <name>Guiced GraphQL Examples</name>
     <description>Examples for GraphQL with moditect and jlink</description>
     <url>https://github.com/GuicedEE/Examples</url>
 
     <modules>
         <module>Basic</module>
-        <module>BasicJLink</module>
+        <module>Basic/JLink</module>
+        <module>Kotlin</module>
+        <module>Kotlin/JLink</module>
     </modules>
 
 </project>

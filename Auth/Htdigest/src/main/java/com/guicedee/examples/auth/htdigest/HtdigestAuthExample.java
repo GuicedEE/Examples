@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates htdigest (HTTP Digest) authentication with GuicedEE.
+ * Demonstrates htdigest (HTTP Digest) authentication with Guiced.
  * <p>
  * Uses Apache-style .htdigest file for Digest auth (more secure than Basic over HTTP).
  * Generate entries with: {@code htdigest -c .htdigest "example-realm" username}

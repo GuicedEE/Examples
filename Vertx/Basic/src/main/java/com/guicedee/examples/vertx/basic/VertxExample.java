@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates Vert.x event bus messaging with GuicedEE:
+ * Demonstrates Vert.x event bus messaging with Guiced:
  * <ul>
  *   <li>Method-based consumers via @VertxEventDefinition (see {@link OrderConsumers})</li>
  *   <li>Worker threads via @VertxEventOptions(worker = true)</li>

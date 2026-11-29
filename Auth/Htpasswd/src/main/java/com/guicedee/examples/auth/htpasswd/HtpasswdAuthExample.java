@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates htpasswd authentication with GuicedEE.
+ * Demonstrates htpasswd authentication with Guiced.
  * <p>
  * Uses Apache-style .htpasswd file for Basic auth.
  * Generate passwords with: {@code htpasswd -B .htpasswd username}

@@ -18,7 +18,7 @@ public class ConfigExample
     @ConfigProperty(name = "app.greeting", defaultValue = "Hello")
     private String greeting;
 
-    @ConfigProperty(name = "app.name", defaultValue = "GuicedEE")
+    @ConfigProperty(name = "app.name", defaultValue = "Guiced")
     private String appName;
 
     @ConfigProperty(name = "app.port", defaultValue = "8080")

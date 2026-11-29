@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates OTP (TOTP) authentication with GuicedEE.
+ * Demonstrates OTP (TOTP) authentication with Guiced.
  * <p>
  * OTP requires an {@code IOtpAuthenticatorService} SPI for storage —
  * see {@link InMemoryOtpService} for the example implementation.

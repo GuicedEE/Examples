@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates a SOAP web service using JAX-WS annotations with GuicedEE.
+ * Demonstrates a SOAP web service using JAX-WS annotations with Guiced.
  * The HelloService endpoint is published during IGuicePostStartup.
  */
 public class WebServicesExample

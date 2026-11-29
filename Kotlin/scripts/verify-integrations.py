@@ -82,8 +82,9 @@ try:
     ):
         if suffix not in args.examples:
             continue
-        artifact = root / folder / "target" / f"kotlin-{suffix}-example-2.7.0-SNAPSHOT.jar"
-        dependencies = root / folder / "target/libs/2.7.0-SNAPSHOT"
+        application = root.parent / folder / "Kotlin"
+        artifact = application / "target" / f"kotlin-{suffix}-example-2.7.0-SNAPSHOT.jar"
+        dependencies = application / "target/libs/2.7.0-SNAPSHOT"
         if not artifact.is_file() or not dependencies.is_dir():
             raise SystemExit("Build first: ./mvnw -B -ntp verify")
         module_path = os.pathsep.join((str(artifact), str(dependencies)))
@@ -93,8 +94,8 @@ try:
         if suffix == "persistence":
             check_database(suffix + "-module-path", log)
         for kind, image, launcher_name in (
-            ("moditect", root / folder / "target" / args.moditect_directory, f"kotlin-{suffix}-example"),
-            ("maven-jlink", root / (folder + "JLink") / "target/maven-jlink/default", "example"),
+            ("moditect", application / "target" / args.moditect_directory, f"kotlin-{suffix}-example"),
+            ("maven-jlink", application / "JLink/target/maven-jlink/default", "example"),
         ):
             image_java = image / "bin" / ("java.exe" if os.name == "nt" else "java")
             launcher = image / "bin" / (launcher_name + (".bat" if os.name == "nt" else ""))

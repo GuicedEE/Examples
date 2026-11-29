@@ -11,12 +11,18 @@
     <artifactId>examples-websockets-parent</artifactId>
     <version>2.7.0-SNAPSHOT</version>
     <packaging>pom</packaging>
-    <name>GuicedEE WebSocket Examples</name>
+    <name>Guiced WebSocket Examples</name>
     <description>Examples for WebSocket Messaging</description>
     <url>https://github.com/GuicedEE/Examples</url>
     <modules>
         <module>Basic</module>
-        <module>BasicJLink</module>
+        <module>Basic/JLink</module>
+        <module>Kotlin</module>
+        <module>Kotlin/JLink</module>
+        <module>Client</module>
+        <module>Client/JLink</module>
+        <module>Server</module>
+        <module>Server/JLink</module>
     </modules>
 </project>
 

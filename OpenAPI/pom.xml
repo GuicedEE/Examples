@@ -13,14 +13,17 @@
     <version>2.7.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <name>GuicedEE Open-API Examples</name>
+    <name>Guiced Open-API Examples</name>
     <description>Examples for Open API and Swagger UI</description>
     <url>https://github.com/GuicedEE/Examples</url>
 
     <modules>
         <module>Server</module>
         <module>SwaggerUI</module>
-        <module>BasicJLink</module>
+        <module>SwaggerUI/JLink</module>
+        <module>Server/JLink</module>
+        <module>DocumentMerge</module>
+        <module>DocumentMerge/JLink</module>
     </modules>
 
 </project>

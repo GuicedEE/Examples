@@ -13,19 +13,29 @@
     <artifactId>auth-examples</artifactId>
     <version>2.7.0-SNAPSHOT</version>
 
-    <name>GuicedEE Auth Examples</name>
-    <description>Examples for all GuicedEE authentication and authorization providers</description>
+    <name>Guiced Auth Examples</name>
+    <description>Examples for all Guiced authentication and authorization providers</description>
     <url>https://github.com/GuicedEE/Examples</url>
 
     <modules>
         <module>JWT</module>
+        <module>JWT/JLink</module>
+        <module>JWTWithPropertyFile</module>
+        <module>JWTWithPropertyFile/JLink</module>
         <module>OAuth2</module>
+        <module>OAuth2/JLink</module>
         <module>ABAC</module>
+        <module>ABAC/JLink</module>
         <module>OTP</module>
+        <module>OTP/JLink</module>
         <module>PropertyFile</module>
+        <module>PropertyFile/JLink</module>
         <module>LDAP</module>
+        <module>LDAP/JLink</module>
         <module>Htpasswd</module>
+        <module>Htpasswd/JLink</module>
         <module>Htdigest</module>
+        <module>Htdigest/JLink</module>
     </modules>
 
 </project>

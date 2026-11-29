@@ -1,6 +1,6 @@
 # Vert.x HTTP Proxy Example
 
-Demonstrates the GuicedEE HTTP Proxy integration using `ProxyModule` and `ProxyConnectionInfo`.
+Demonstrates the Guiced HTTP Proxy integration using `ProxyModule` and `ProxyConnectionInfo`.
 
 ## What it does
 

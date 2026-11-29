@@ -10,11 +10,11 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates MongoDB document storage with the Vert.x MongoClient inside GuicedEE.
+ * Demonstrates MongoDB document storage with the Vert.x MongoClient inside Guiced.
  * <p>
  * This example:
  * <ol>
- *   <li>Boots the GuicedEE context (which discovers and installs {@link ExampleMongoModule})</li>
+ *   <li>Boots the Guiced context (which discovers and installs {@link ExampleMongoModule})</li>
  *   <li>Injects the {@link MongoClient}</li>
  *   <li>Saves a document to the "books" collection</li>
  *   <li>Queries the collection and prints the results</li>

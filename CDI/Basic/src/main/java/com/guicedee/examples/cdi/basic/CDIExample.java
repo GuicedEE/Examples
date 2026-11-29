@@ -9,7 +9,7 @@ import java.time.temporal.ChronoUnit;
 
 /**
  * Demonstrates using Jakarta CDI annotations (@ApplicationScoped, @Inject)
- * with the GuicedEE CDI bridge. CDI annotations are mapped to their Guice equivalents.
+ * with the Guiced CDI bridge. CDI annotations are mapped to their Guice equivalents.
  */
 public class CDIExample
 {

@@ -105,7 +105,7 @@ public class RedisUsageExample {
                 });
 
         // Publish to the channel (from the pooled client)
-        redis.publish("events", "Hello from GuicedEE Redis!")
+        redis.publish("events", "Hello from Guiced Redis!")
                 .onSuccess(res -> log.info("Published message to {} subscriber(s)", res));
     }
 

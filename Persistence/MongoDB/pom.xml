@@ -29,8 +29,41 @@
             <artifactId>persistence</artifactId>
         </dependency>
         <dependency>
+            <groupId>guiced.net.services</groupId>
+            <artifactId>hibernate-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>guiced.net.services</groupId>
+            <artifactId>hibernate-reactive</artifactId>
+        </dependency>
+        <dependency>
             <groupId>io.vertx</groupId>
             <artifactId>vertx-mongo-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>guiced.net.services</groupId>
+            <artifactId>mongodb-driver-reactivestreams</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>guiced.net.services</groupId>
+            <artifactId>mongodb-driver-core</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>guiced.net.services</groupId>
+            <artifactId>bson</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>guiced.net.services</groupId>
+            <artifactId>reactive-streams</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>guiced.net.services</groupId>
+            <artifactId>reactor-core</artifactId>
+            <scope>runtime</scope>
         </dependency>
     </dependencies>
 

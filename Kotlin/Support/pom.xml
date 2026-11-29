@@ -5,7 +5,7 @@
     </parent>
     <groupId>guiced.net.examples</groupId>
     <artifactId>kotlin-support</artifactId>
-    <name>GuicedEE Kotlin Example Support</name>
+    <name>Guiced Kotlin Example Support</name>
     <dependencies>
         <dependency><groupId>guiced.net</groupId><artifactId>config</artifactId></dependency>
         <dependency><groupId>guiced.net</groupId><artifactId>health</artifactId></dependency>

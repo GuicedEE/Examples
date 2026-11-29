@@ -13,13 +13,13 @@
     <version>2.7.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <name>GuicedEE Config Examples</name>
+    <name>Guiced Config Examples</name>
     <description>Examples for MicroProfile Config</description>
     <url>https://github.com/GuicedEE/Examples</url>
 
     <modules>
         <module>Basic</module>
-        <module>BasicJLink</module>
+        <module>Basic/JLink</module>
     </modules>
 
 </project>

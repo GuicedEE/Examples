@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates a GraphQL server with GuicedEE.
+ * Demonstrates a GraphQL server with Guiced.
  * After bootstrap, endpoints available:
  * <ul>
  *   <li>POST /graphql — GraphQL queries and mutations</li>

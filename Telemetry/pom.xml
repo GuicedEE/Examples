@@ -11,12 +11,12 @@
     <artifactId>examples-telemetry-parent</artifactId>
     <version>2.7.0-SNAPSHOT</version>
     <packaging>pom</packaging>
-    <name>GuicedEE Telemetry Examples</name>
+    <name>Guiced Telemetry Examples</name>
     <description>Examples for OpenTelemetry Distributed Tracing</description>
     <url>https://github.com/GuicedEE/Examples</url>
     <modules>
         <module>Basic</module>
-        <module>BasicJLink</module>
+        <module>Basic/JLink</module>
     </modules>
 </project>
 

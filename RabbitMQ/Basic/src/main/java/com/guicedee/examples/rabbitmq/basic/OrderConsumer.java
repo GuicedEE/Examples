@@ -7,7 +7,7 @@ import io.vertx.rabbitmq.RabbitMQMessage;
 
 /**
  * Consumes messages from the "order-events" queue.
- * Discovered by GuicedEE at startup.
+ * Discovered by Guiced at startup.
  */
 @QueueDefinition(value = "order-events", options = @QueueOptions(durable = true))
 public class OrderConsumer implements QueueConsumer

@@ -10,11 +10,8 @@ import com.guicedee.vertx.grpc.GrpcModule;
  * <p>
  * Configuration is driven by environment variables:
  * <ul>
- *   <li>GRPC_HOST — gRPC server host (default: 0.0.0.0)</li>
- *   <li>GRPC_PORT — gRPC server port (default: 50051)</li>
- *   <li>GRPC_TLS_ENABLED — Enable TLS (default: false)</li>
- *   <li>GRPC_TLS_CERT_PATH — Path to PEM certificate</li>
- *   <li>GRPC_TLS_KEY_PATH — Path to PEM private key</li>
+ *   <li>GRPC_EXAMPLE_HOST — gRPC server host (default: 127.0.0.1)</li>
+ *   <li>GRPC_EXAMPLE_PORT — gRPC server port (default: 50051)</li>
  * </ul>
  * <p>
  * Register this module via {@code module-info.java}:
@@ -26,8 +23,8 @@ public class ExampleGrpcModule extends GrpcModule<ExampleGrpcModule> {
 
     @Override
     protected GrpcConnectionInfo getGrpcConnectionInfo() {
-        String host = Environment.getSystemPropertyOrEnvironment("GRPC_HOST", "0.0.0.0");
-        int port = Integer.parseInt(Environment.getSystemPropertyOrEnvironment("GRPC_PORT", "50051"));
+        String host = Environment.getSystemPropertyOrEnvironment("GRPC_EXAMPLE_HOST", "127.0.0.1");
+        int port = Integer.parseInt(Environment.getSystemPropertyOrEnvironment("GRPC_EXAMPLE_PORT", "50051"));
 
         return new GrpcConnectionInfo()
                 .setName("example-grpc")

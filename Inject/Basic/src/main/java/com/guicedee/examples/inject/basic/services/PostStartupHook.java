@@ -13,7 +13,7 @@ public class PostStartupHook implements IGuicePostStartup<PostStartupHook>
     public List<Uni<Boolean>> postLoad()
     {
         return List.of(Uni.createFrom().item(() -> {
-            System.out.println("[PostStartup] GuicedEE injector is ready!");
+            System.out.println("[PostStartup] Guiced injector is ready!");
             return true;
         }));
     }

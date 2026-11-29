@@ -1,6 +1,6 @@
 # Kotlin integration validation
 
-Validated locally on 2026-11-15 using Windows, JDK 25, Maven 4.0.0-rc-7, GuicedEE 2.6.0
+Validated locally on 2026-11-15 using Windows, JDK 25, Maven 4.0.0-rc-7, Guiced 2.6.0
 development artifacts, Kotlin 2.4.21, coroutines 1.11.0 and Mutiny 3.3.1.
 
 | Check | Result |
@@ -31,7 +31,7 @@ resources correctly inside linked images.
 The static creator validator confirms the main/test package split and test module declarations.
 Its local-file warnings for wrapper, Java level, BOM import and JUnit version refer to
 configuration inherited from `Kotlin/` and the examples parent. The effective Maven model
-and dependency tree confirm Java 25, GuicedEE 2.6.0, JUnit 6.1.3 and Mockito 5.24.0.
+and dependency tree confirm Java 25, Guiced 2.6.0, JUnit 6.1.3 and Mockito 5.24.0.
 
 For the four new applications, the validator cannot follow the Java bootstrap's delegation
 to Kotlin `ExampleBoot`, or find lifecycle implementations in Kotlin sources. `Support` is
@@ -51,25 +51,25 @@ after each application stops. It also rejects executor-rejection errors and fail
 hooks even when the JVM exit code is zero. RabbitMQ readiness waits for its startup log before
 using CLI probes, avoiding an Erlang cookie ownership race during container initialization.
 
-Reproduce on a prepared checkout with a fresh image-directory suffix:
+Reproduce from the examples root on a prepared checkout with a fresh image-directory suffix.
 
 ```powershell
 .\mvnw.cmd -B -ntp verify '-Dexamples.runtimeImageDirectory=${project.build.directory}/jlink-image-check'
-python scripts/verify-runtime.py --moditect-image Basic/target/jlink-image-check
-python scripts/verify-integrations.py --moditect-directory jlink-image-check --check-shutdown-regression
-python scripts/verify-messaging.py --moditect-directory jlink-image-check
+python Kotlin/scripts/verify-runtime.py --moditect-image Kotlin/Coroutines/target/jlink-image-check
+python Kotlin/scripts/verify-integrations.py --moditect-directory jlink-image-check --check-shutdown-regression
+python Kotlin/scripts/verify-messaging.py --moditect-directory jlink-image-check
 ```
 
 Docker must be available. The integration script creates and removes only its own disposable
 PostgreSQL container; the JUnit test independently owns its Testcontainers database.
-Machine-readable results and detailed logs are retained under `target/runtime-verification-*`
-and `target/integration-verification-*`, plus `target/messaging-verification-*`.
+Machine-readable results and detailed logs are retained under `Kotlin/target/runtime-verification-*`
+and `Kotlin/target/integration-verification-*`, plus `Kotlin/target/messaging-verification-*`.
 
 Latest successful local result directories:
 
-- `target/messaging-verification-20261115-214534-490350`: 30 checks.
-- `target/integration-verification-20261115-214153-365550`: 16 checks, including the expected old-shutdown-order failure.
-- `target/runtime-verification-20261115-214153-327781`: 6 checks.
+- `Kotlin/target/messaging-verification-20261115-214534-490350`: 30 checks.
+- `Kotlin/target/integration-verification-20261115-214153-365550`: 16 checks, including the expected old-shutdown-order failure.
+- `Kotlin/target/runtime-verification-20261115-214153-327781`: 6 checks.
 
 The broader telemetry suite needs local-only startup settings in this checkout:
 `-DVERTX_CLUSTER_ENABLED=false -DVERTX_EVENTBUS_CLUSTER_PUBLIC_PORT=0 -DHTTP_PORT=0 -DHTTPS_ENABLED=false`.

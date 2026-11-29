@@ -14,14 +14,17 @@
     <version>2.7.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <name>GuicedEE Hazelcast Examples</name>
+    <name>Guiced Hazelcast Examples</name>
     <description>Examples for Hazelcast Clustering</description>
     <url>https://github.com/GuicedEE/Examples</url>
 
     <modules>
         <module>Server</module>
+        <module>Server/JLink</module>
         <module>Client</module>
+        <module>Client/JLink</module>
         <module>Queues</module>
+        <module>Queues/JLink</module>
     </modules>
 
 </project>

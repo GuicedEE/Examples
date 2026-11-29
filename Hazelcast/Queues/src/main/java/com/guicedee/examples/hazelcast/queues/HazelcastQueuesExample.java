@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates Hazelcast distributed queues with GuicedEE.
+ * Demonstrates Hazelcast distributed queues with Guiced.
  * Starts an embedded instance and performs queue offer/poll operations.
  */
 @HazelcastServerOptions(

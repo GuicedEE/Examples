@@ -1,6 +1,6 @@
-# Kotlin coroutines with GuicedEE
+# Kotlin coroutines with Guiced
 
-This example uses [GuicedEE Kotlin](https://github.com/GuicedEE/Kotlin), a thin integration
+This example uses [Guiced Kotlin](https://github.com/GuicedEE/Kotlin), a thin integration
 over [Vert.x Kotlin coroutines](https://vertx.io/docs/vertx-lang-kotlin-coroutines/kotlin/).
 Guice injects an ordinary Kotlin service with a suspending method. REST resources and
 event-bus consumers expose the existing `Future<T>` contracts:
@@ -21,23 +21,23 @@ worker facility, rather than block the Vert.x event loop.
 
 | Module | Purpose |
 | --- | --- |
-| `Basic` | HTTP resource, event-bus consumer, integration test, and Moditect runtime image |
-| `BasicJLink` | The same application packaged with the standard Maven jlink plugin |
-| [`RestClient`](RestClient/README.md) / `RestClientJLink` | Await an injected REST client's Uni; verify against a local HTTP server |
-| [`Persistence`](Persistence/README.md) / `PersistenceJLink` | Hibernate Reactive transactions, cancellation and shutdown; verify against PostgreSQL |
-| [`MailClient`](MailClient/README.md) / `MailClientJLink` | SMTP acceptance with Mailpit |
-| [`Kafka`](Kafka/README.md) / `KafkaJLink` | Trace headers, exact offsets and retry with Apache Kafka |
-| [`RabbitMQ`](RabbitMQ/README.md) / `RabbitMQJLink` | Publisher confirms, manual acknowledgement and requeue |
-| [`WebSockets`](WebSockets/README.md) / `WebSocketsJLink` | Two clients, message scopes and disconnect cancellation |
-| [`JWT`](JWT/README.md) / `JWTJLink` | Signed JWT verification, scoped claims, roles, OpenAPI and Swagger UI |
-| [`FaultTolerance`](FaultTolerance/README.md) / `FaultToleranceJLink` | Asynchronous REST-client retry, timeout and cancellation |
-| [`GraphQL`](GraphQL/README.md) / `GraphQLJLink` | Future data fetchers, mutations, request-local DataLoaders and errors |
-| [`MetricsSupport`](MetricsSupport/README.md) | Completion-aware Metrics across JWT, Fault Tolerance and GraphQL |
+| [`Coroutines`](Coroutines/) | HTTP resource, event-bus consumer, integration test, and Moditect runtime image |
+| [`Coroutines/JLink`](Coroutines/JLink/) | The same application packaged with the standard Maven jlink plugin |
+| [`RestClient`](../RestClient/Kotlin/README.md) / [jlink](../RestClient/Kotlin/JLink/) | Await an injected REST client's Uni; verify against a local HTTP server |
+| [`Persistence`](../Persistence/Kotlin/README.md) / [jlink](../Persistence/Kotlin/JLink/) | Hibernate Reactive transactions, cancellation and shutdown; verify against PostgreSQL |
+| [`MailClient`](../MailClient/Kotlin/README.md) / [jlink](../MailClient/Kotlin/JLink/) | SMTP acceptance with Mailpit |
+| [`Kafka`](../Kafka/Kotlin/README.md) / [jlink](../Kafka/Kotlin/JLink/) | Trace headers, exact offsets and retry with Apache Kafka |
+| [`RabbitMQ`](../RabbitMQ/Kotlin/README.md) / [jlink](../RabbitMQ/Kotlin/JLink/) | Publisher confirms, manual acknowledgement and requeue |
+| [`WebSockets`](../WebSockets/Kotlin/README.md) / [jlink](../WebSockets/Kotlin/JLink/) | Two clients, message scopes and disconnect cancellation |
+| [`JWT`](../JWT/Kotlin/README.md) / [jlink](../JWT/Kotlin/JLink/) | Signed JWT verification, scoped claims, roles, OpenAPI and Swagger UI |
+| [`FaultTolerance`](../FaultTolerance/Kotlin/README.md) / [jlink](../FaultTolerance/Kotlin/JLink/) | Asynchronous REST-client retry, timeout and cancellation |
+| [`GraphQL`](../GraphQL/Kotlin/README.md) / [jlink](../GraphQL/Kotlin/JLink/) | Future data fetchers, mutations, request-local DataLoaders and errors |
+| [`Metrics`](../Metrics/Kotlin/README.md) / [jlink](../Metrics/Kotlin/JLink/) | Time a suspending operation with the registry shared by JWT, Fault Tolerance and GraphQL |
 | [`Support`](Support/README.md) | Shared Config, Health, coroutine tracing and verification |
 
 ## Prerequisites and build
 
-Use JDK 25+, Docker for PostgreSQL, Mailpit, Kafka and RabbitMQ integration tests, and the included Maven 4 wrapper. These examples target the GuicedEE **2.7.0-SNAPSHOT**. Until those artifacts are published, install the matching GuicedEE
+Use JDK 25+, Docker for PostgreSQL, Mailpit, Kafka and RabbitMQ integration tests, and the included Maven 4 wrapper. These examples target the Guiced **2.7.0-SNAPSHOT**. Until those artifacts are published, install the matching Guiced
 parent, BOMs and runtime dependencies into your local Maven repository first. In a prepared
 DevSuite checkout, install the new Kotlin integration with:
 
@@ -46,22 +46,22 @@ cd GuicedEE/kotlin
 .\mvnw.cmd -B -ntp install
 ```
 
-Then build the example reactor from `GuicedEE/examples/Kotlin`:
+Run the following commands from `GuicedEE/examples`. The root reactor includes the examples listed above and their dependencies.
 
 ```powershell
 .\mvnw.cmd -B -ntp verify
-python scripts/verify-runtime.py
-python scripts/verify-integrations.py --check-shutdown-regression
-python scripts/verify-messaging.py
-python scripts/verify-apis.py
+python Kotlin/scripts/verify-runtime.py
+python Kotlin/scripts/verify-integrations.py --check-shutdown-regression
+python Kotlin/scripts/verify-messaging.py
+python Kotlin/scripts/verify-apis.py
 ```
 
-On Linux/macOS use `./mvnw` and `python3`. The examples and their GuicedEE dependencies use
+On Linux/macOS use `./mvnw` and `python3`. The examples and their Guiced dependencies use
 `2.7.0-SNAPSHOT`. Publication is disabled for
 these example modules. No Maven Central publication is needed for local development.
 
-The feature parent imports the GuicedEE, test, Kotlin and coroutine BOMs, enforces Maven 4
-and JDK 25, and compiles Kotlin before Java. `Basic` has separate main/test JPMS modules,
+The feature parent imports the Guiced, test, Kotlin and coroutine BOMs, enforces Maven 4
+and JDK 25, and compiles Kotlin before Java. `Coroutines` has separate main/test JPMS modules,
 opens for Guice, Vert.x, REST and Jackson 3 Kotlin reflection, and dual SPI registration
 in `module-info.java` and `META-INF/services`.
 
@@ -71,13 +71,15 @@ To rebuild both images after changing source, choose a fresh Moditect destinatio
 
 ```powershell
 .\mvnw.cmd -B -ntp verify '-Dexamples.runtimeImageDirectory=${project.build.directory}/jlink-image-next'
-python scripts/verify-runtime.py --moditect-image Basic/target/jlink-image-next
-python scripts/verify-integrations.py --moditect-directory jlink-image-next --check-shutdown-regression
-python scripts/verify-messaging.py --moditect-directory jlink-image-next
-python scripts/verify-apis.py --moditect-directory jlink-image-next
+python Kotlin/scripts/verify-runtime.py --moditect-image Kotlin/Coroutines/target/jlink-image-next
+python Kotlin/scripts/verify-integrations.py --moditect-directory jlink-image-next --check-shutdown-regression
+python Kotlin/scripts/verify-messaging.py --moditect-directory jlink-image-next
+python Kotlin/scripts/verify-apis.py --moditect-directory jlink-image-next
 ```
 
-## Run the service
+## Run the coroutine example
+
+From the examples root, build the application and both runtime images with `./mvnw -B -ntp -pl Kotlin/Coroutines,Kotlin/Coroutines/JLink -am package`.
 
 ```powershell
 $env:HTTP_HOST = '127.0.0.1'
@@ -85,11 +87,11 @@ $env:HTTP_PORT = '8080'
 $env:HTTPS_ENABLED = 'false'
 $env:VERTX_CLUSTER_ENABLED = 'false'
 $env:TELEMETRY_ENABLED = 'false'
-.\Basic\target\jlink-image\bin\kotlin-basic-example.bat
+.\Kotlin\Coroutines\target\jlink-image\bin\kotlin-basic-example.bat
 ```
 
 The equivalent Maven jlink launcher is
-`.\BasicJLink\target\maven-jlink\default\bin\example.bat`. On Linux/macOS, export the
+`.\Kotlin\Coroutines\JLink\target\maven-jlink\default\bin\example.bat`. On Linux/macOS, export the
 same settings and use the launcher without `.bat`.
 
 Request `GET http://127.0.0.1:8080/kotlin/hello/Ada`:
@@ -103,14 +105,14 @@ It uses a string reply so this example needs no custom event-bus codec for `Gree
 
 ## Verification
 
-`mvnw verify` runs the JUnit integration test against actual GuicedEE discovery, HTTP and
+`mvnw verify` runs the JUnit integration test against actual Guiced discovery, HTTP and
 event-bus dispatch. It sends concurrent HTTP requests, checks their JSON and call-scope
 isolation, then verifies that lifecycle shutdown waits for suspended coroutine cancellation
 cleanup before Vert.x closes. Tests bootstrap and destroy the context directly.
 
-`python scripts/verify-runtime.py` validates the complete generated module path and runs
+`python Kotlin/scripts/verify-runtime.py` validates the complete generated module path and runs
 the same checks on the module path and through **both generated launchers**. Results and
-logs are written beneath `target/runtime-verification-*/`. Each launcher also accepts
+logs are written beneath `Kotlin/target/runtime-verification-*/`. Each launcher also accepts
 `--verify` to run this check on an ephemeral localhost port and exit.
 
 Both images contain the application and its resolved runtime modules, with service binding.

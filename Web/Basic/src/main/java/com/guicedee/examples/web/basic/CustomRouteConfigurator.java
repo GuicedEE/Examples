@@ -15,7 +15,7 @@ public class CustomRouteConfigurator implements VertxRouterConfigurator<CustomRo
         router.get("/hello").handler(ctx ->
                 ctx.response()
                         .putHeader("content-type", "text/plain")
-                        .end("Hello from GuicedEE Vert.x Web!"));
+                        .end("Hello from Guiced Vert.x Web!"));
 
         router.get("/status").handler(ctx ->
                 ctx.response()

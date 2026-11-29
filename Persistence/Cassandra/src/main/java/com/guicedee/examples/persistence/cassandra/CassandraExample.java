@@ -9,11 +9,11 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Demonstrates Cassandra storage with the Vert.x CassandraClient inside GuicedEE.
+ * Demonstrates Cassandra storage with the Vert.x CassandraClient inside Guiced.
  * <p>
  * This example:
  * <ol>
- *   <li>Boots the GuicedEE context (which discovers and installs {@link ExampleCassandraModule})</li>
+ *   <li>Boots the Guiced context (which discovers and installs {@link ExampleCassandraModule})</li>
  *   <li>Injects the {@link CassandraClient}</li>
  *   <li>Creates a keyspace and table</li>
  *   <li>Inserts a row and queries it back</li>

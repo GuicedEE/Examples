@@ -14,8 +14,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * interceptors registered by the {@code fault-tolerance} module handle
  * the retry, timeout, fallback, and circuit breaker logic automatically.
  */
-public class ResilientService
-{
+public class ResilientService {
     private final AtomicInteger retryCounter = new AtomicInteger(0);
 
     /**
@@ -23,11 +22,9 @@ public class ResilientService
      * Succeeds on the third attempt.
      */
     @Retry(maxRetries = 3, delay = 200)
-    public String fetchWithRetry()
-    {
+    public String fetchWithRetry() {
         int attempt = retryCounter.incrementAndGet();
-        if (attempt < 3)
-        {
+        if (attempt < 3) {
             throw new RuntimeException("Transient failure — attempt " + attempt);
         }
         return "Success after " + attempt + " attempts";
@@ -39,13 +36,11 @@ public class ResilientService
      */
     @Fallback(fallbackMethod = "fallbackValue")
     @Retry(maxRetries = 2)
-    public String fetchWithFallback()
-    {
+    public String fetchWithFallback() {
         throw new RuntimeException("Service unavailable");
     }
 
-    public String fallbackValue()
-    {
+    public String fallbackValue() {
         return "default-value (from fallback)";
     }
 
@@ -53,8 +48,7 @@ public class ResilientService
      * Must complete within 2 000 ms — returns immediately so it succeeds.
      */
     @Timeout(2000)
-    public String fetchWithTimeout()
-    {
+    public String fetchWithTimeout() {
         return "Completed within timeout";
     }
 
@@ -62,11 +56,8 @@ public class ResilientService
      * Circuit breaker trips after 50 % failure ratio in a window of 4 calls,
      * then stays open for 5 000 ms before allowing a probe request.
      */
-    @CircuitBreaker(requestVolumeThreshold = 4, failureRatio = 0.5,
-            delay = 5000, successThreshold = 2)
-    public String fetchWithCircuitBreaker()
-    {
+    @CircuitBreaker(requestVolumeThreshold = 4, failureRatio = 0.5, delay = 5000, successThreshold = 2)
+    public String fetchWithCircuitBreaker() {
         return "Circuit closed — call succeeded";
     }
 }
-

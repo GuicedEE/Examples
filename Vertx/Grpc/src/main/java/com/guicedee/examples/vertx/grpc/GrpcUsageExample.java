@@ -87,7 +87,3 @@ public class GrpcUsageExample {
         log.info("📡 GrpcClient injected: " + (grpcClient != null));
     }
 }
-
-
-
-

@@ -5,6 +5,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
 class JWTExampleTest {
-    @Test @Timeout(120)
-    void verifiesRunningApplication() throws Exception { JWTSmoke.verify(); }
+    @Test
+    @Timeout(120)
+    void verifiesRunningApplication() throws Exception {
+        JWTSmoke.verify();
+    }
 }

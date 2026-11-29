@@ -16,10 +16,8 @@ import java.time.temporal.ChronoUnit;
  * <p>
  * The authentication query binds as {@code uid={username},ou=users,dc=example,dc=com}.
  */
-public class LdapAuthExample
-{
-    public static void main(String[] args)
-    {
+public class LdapAuthExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -33,4 +31,3 @@ public class LdapAuthExample
         System.out.println("LDAP Auth example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
     }
 }
-

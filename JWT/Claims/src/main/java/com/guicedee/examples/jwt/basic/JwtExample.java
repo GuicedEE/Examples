@@ -32,20 +32,19 @@ import java.util.concurrent.atomic.AtomicReference;
  *   <li>Reads claims from the JsonWebToken API</li>
  * </ol>
  */
-public class JwtExample
-{
+public class JwtExample {
     private static final String SECRET = "super-secret-key-for-testing-only-must-be-at-least-256-bits!";
 
-    public static void main(String[] args) throws Exception
-    {
+    public static void main(String[] args) throws Exception {
         LocalDateTime startTime = LocalDateTime.now();
 
         // 1. Create Vert.x and JWTAuth
         Vertx vertx = Vertx.vertx();
-        JWTAuth jwtAuth = JWTAuth.create(vertx, new JWTAuthOptions()
-                .addPubSecKey(new PubSecKeyOptions()
-                        .setAlgorithm("HS256")
-                        .setBuffer(SECRET)));
+        JWTAuth jwtAuth = JWTAuth.create(
+                vertx,
+                new JWTAuthOptions()
+                        .addPubSecKey(
+                                new PubSecKeyOptions().setAlgorithm("HS256").setBuffer(SECRET)));
 
         // 2. Generate a signed JWT
         String token = jwtAuth.generateToken(
@@ -56,10 +55,7 @@ public class JwtExample
                         .put("preferred_username", "alice")
                         .put("email_verified", true)
                         .put("groups", new JsonArray().add("admin").add("developer")),
-                new JWTOptions()
-                        .setExpiresInSeconds(3600)
-                        .setAudience(java.util.List.of("my-api"))
-        );
+                new JWTOptions().setExpiresInSeconds(3600).setAudience(java.util.List.of("my-api")));
 
         System.out.println("Generated JWT token (length=" + token.length() + ")");
 
@@ -102,8 +98,7 @@ public class JwtExample
         System.out.println("Completed in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
     }
 
-    private static User authenticate(JWTAuth jwtAuth, String token) throws Exception
-    {
+    private static User authenticate(JWTAuth jwtAuth, String token) throws Exception {
         CountDownLatch latch = new CountDownLatch(1);
         AtomicReference<User> userRef = new AtomicReference<>();
         AtomicReference<Throwable> errorRef = new AtomicReference<>();
@@ -118,15 +113,12 @@ public class JwtExample
                     latch.countDown();
                 });
 
-        if (!latch.await(5, TimeUnit.SECONDS))
-        {
+        if (!latch.await(5, TimeUnit.SECONDS)) {
             throw new RuntimeException("Authentication timed out");
         }
-        if (errorRef.get() != null)
-        {
+        if (errorRef.get() != null) {
             throw new RuntimeException("Authentication failed", errorRef.get());
         }
         return userRef.get();
     }
 }
-

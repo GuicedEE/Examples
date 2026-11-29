@@ -13,10 +13,8 @@ import java.time.temporal.ChronoUnit;
  *   <li>GET /openapi.json — OpenAPI spec</li>
  * </ul>
  */
-public class SwaggerUIExample
-{
-    public static void main(String[] args)
-    {
+public class SwaggerUIExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -31,4 +29,3 @@ public class SwaggerUIExample
         System.out.println("Swagger UI available at /swagger/");
     }
 }
-

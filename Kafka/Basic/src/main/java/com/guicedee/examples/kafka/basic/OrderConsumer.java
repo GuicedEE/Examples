@@ -9,12 +9,9 @@ import io.vertx.kafka.client.consumer.KafkaConsumerRecord;
  * Discovered automatically via ClassGraph.
  */
 @KafkaTopicDefinition("order-events")
-public class OrderConsumer implements KafkaTopicConsumer<String, String>
-{
+public class OrderConsumer implements KafkaTopicConsumer<String, String> {
     @Override
-    public void consume(KafkaConsumerRecord<String, String> record)
-    {
+    public void consume(KafkaConsumerRecord<String, String> record) {
         System.out.println("Received order event: " + record.value());
     }
 }
-

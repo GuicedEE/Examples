@@ -41,4 +41,3 @@ public class ExampleRedisModule extends RedisModule<ExampleRedisModule> {
         return info;
     }
 }
-

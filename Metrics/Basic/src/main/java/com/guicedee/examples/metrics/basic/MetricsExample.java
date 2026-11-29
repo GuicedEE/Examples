@@ -10,10 +10,8 @@ import java.time.temporal.ChronoUnit;
  * Demonstrates MicroProfile Metrics with @Counted and @Timed annotations.
  * After bootstrap, Prometheus scrape endpoint is available at GET /metrics.
  */
-public class MetricsExample
-{
-    public static void main(String[] args)
-    {
+public class MetricsExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -33,4 +31,3 @@ public class MetricsExample
         System.out.println("Prometheus metrics available at GET /metrics");
     }
 }
-

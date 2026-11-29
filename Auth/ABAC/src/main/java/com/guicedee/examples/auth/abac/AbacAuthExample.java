@@ -12,13 +12,10 @@ import java.time.temporal.ChronoUnit;
  * ABAC provides AuthZ only — this example pairs it with JWT for AuthN.
  * Policies are defined inline in the {@code @AbacOptions} annotation on the package-info.
  */
-public class AbacAuthExample
-{
-    public static void main(String[] args)
-    {
+public class AbacAuthExample {
+    public static void main(String[] args) {
         String secret = System.getenv("EXAMPLE_JWT_SECRET");
-        if (secret == null || secret.length() < 32)
-        {
+        if (secret == null || secret.length() < 32) {
             throw new IllegalArgumentException("Set EXAMPLE_JWT_SECRET to at least 32 characters");
         }
 
@@ -35,4 +32,3 @@ public class AbacAuthExample
         System.out.println("ABAC Auth example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
     }
 }
-

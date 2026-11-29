@@ -5,6 +5,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
 class GraphQLExampleTest {
-    @Test @Timeout(120)
-    void verifiesRunningApplication() throws Exception { GraphQLSmoke.verify(); }
+    @Test
+    @Timeout(120)
+    void verifiesRunningApplication() throws Exception {
+        GraphQLSmoke.verify();
+    }
 }

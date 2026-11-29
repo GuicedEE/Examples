@@ -10,4 +10,3 @@
 package com.guicedee.examples.auth.properties;
 
 import com.guicedee.vertx.auth.properties.PropertyFileAuthOptions;
-

@@ -9,10 +9,8 @@ import java.time.temporal.ChronoUnit;
 /**
  * Demonstrates a secured SOAP web service with WS-Security support.
  */
-public class SecuredWebServicesExample
-{
-    public static void main(String[] args)
-    {
+public class SecuredWebServicesExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -23,7 +21,7 @@ public class SecuredWebServicesExample
         });
 
         LocalDateTime endTime = LocalDateTime.now();
-        System.out.println("Secured WebServices example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
+        System.out.println(
+                "Secured WebServices example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
     }
 }
-

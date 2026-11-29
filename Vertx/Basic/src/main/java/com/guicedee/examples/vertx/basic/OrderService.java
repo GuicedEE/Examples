@@ -15,8 +15,7 @@ import com.google.inject.name.Named;
  *   <li>{@code publishLocal(body)} — local-only broadcast</li>
  * </ul>
  */
-public class OrderService
-{
+public class OrderService {
     @Inject
     @Named("order.created")
     private VertxEventPublisher<OrderRequest> orderCreatedPublisher;
@@ -32,28 +31,21 @@ public class OrderService
     /**
      * Creates an order via request/reply — waits for consumer confirmation.
      */
-    public void createOrder(String id, String item, double amount)
-    {
+    public void createOrder(String id, String item, double amount) {
         OrderRequest order = new OrderRequest(id, item, amount);
-        orderCreatedPublisher.<String>request(order)
-                .onComplete(ar ->
-                {
-                    if (ar.succeeded())
-                    {
-                        System.out.println("[OrderService] Reply: " + ar.result());
-                    }
-                    else
-                    {
-                        System.err.println("[OrderService] Error: " + ar.cause().getMessage());
-                    }
-                });
+        orderCreatedPublisher.<String>request(order).onComplete(ar -> {
+            if (ar.succeeded()) {
+                System.out.println("[OrderService] Reply: " + ar.result());
+            } else {
+                System.err.println("[OrderService] Error: " + ar.cause().getMessage());
+            }
+        });
     }
 
     /**
      * Marks an order as complete — fire-and-forget broadcast.
      */
-    public void completeOrder(String orderId)
-    {
+    public void completeOrder(String orderId) {
         orderCompletedPublisher.publish(orderId);
         System.out.println("[OrderService] Published order.completed for: " + orderId);
     }
@@ -61,10 +53,8 @@ public class OrderService
     /**
      * Cancels an order via point-to-point send.
      */
-    public void cancelOrder(String orderId)
-    {
+    public void cancelOrder(String orderId) {
         orderCancelledPublisher.send(orderId);
         System.out.println("[OrderService] Sent order.cancelled for: " + orderId);
     }
 }
-

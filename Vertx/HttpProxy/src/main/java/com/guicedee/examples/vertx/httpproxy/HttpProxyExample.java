@@ -18,4 +18,3 @@ public class HttpProxyExample {
         System.out.println("🔀 HTTP Proxy is running — forwarding traffic to origin server");
     }
 }
-

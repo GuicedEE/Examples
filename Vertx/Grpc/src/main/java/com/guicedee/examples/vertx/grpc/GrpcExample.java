@@ -21,8 +21,8 @@ public final class GrpcExample implements IGrpcServiceProvider {
 
     @Override
     public void registerServices(GrpcServer server) {
-        server.callHandler(ServiceMethod.server(SERVICE, METHOD,
-                        GrpcMessageEncoder.IDENTITY, GrpcMessageDecoder.IDENTITY),
+        server.callHandler(
+                ServiceMethod.server(SERVICE, METHOD, GrpcMessageEncoder.IDENTITY, GrpcMessageDecoder.IDENTITY),
                 request -> request.handler(name -> request.response().end(Buffer.buffer("Hello, " + name + "!"))));
     }
 
@@ -32,13 +32,16 @@ public final class GrpcExample implements IGrpcServiceProvider {
             int port = Integer.parseInt(Environment.getSystemPropertyOrEnvironment("GRPC_EXAMPLE_PORT", "50051"));
             String host = Environment.getSystemPropertyOrEnvironment("GRPC_EXAMPLE_HOST", "127.0.0.1");
             var address = SocketAddress.inetSocketAddress(port, host);
-            var method = ServiceMethod.client(SERVICE, METHOD,
-                    GrpcMessageEncoder.IDENTITY, GrpcMessageDecoder.IDENTITY);
-            var reply = IGuiceContext.get(GrpcClient.class).request(address, method)
+            var method =
+                    ServiceMethod.client(SERVICE, METHOD, GrpcMessageEncoder.IDENTITY, GrpcMessageDecoder.IDENTITY);
+            var reply = IGuiceContext.get(GrpcClient.class)
+                    .request(address, method)
                     .compose(request -> request.end(Buffer.buffer("World"))
                             .compose(ignored -> request.response())
                             .compose(response -> response.last()))
-                    .toCompletionStage().toCompletableFuture().get(10, TimeUnit.SECONDS);
+                    .toCompletionStage()
+                    .toCompletableFuture()
+                    .get(10, TimeUnit.SECONDS);
             if (!"Hello, World!".equals(reply.toString())) {
                 throw new IllegalStateException("Unexpected gRPC greeting");
             }

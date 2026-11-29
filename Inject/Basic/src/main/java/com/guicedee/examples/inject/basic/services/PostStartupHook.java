@@ -7,11 +7,9 @@ import java.util.List;
 /**
  * Runs after the Guice injector is created. Demonstrates the IGuicePostStartup lifecycle hook.
  */
-public class PostStartupHook implements IGuicePostStartup<PostStartupHook>
-{
+public class PostStartupHook implements IGuicePostStartup<PostStartupHook> {
     @Override
-    public List<Uni<Boolean>> postLoad()
-    {
+    public List<Uni<Boolean>> postLoad() {
         return List.of(Uni.createFrom().item(() -> {
             System.out.println("[PostStartup] Guiced injector is ready!");
             return true;
@@ -19,9 +17,7 @@ public class PostStartupHook implements IGuicePostStartup<PostStartupHook>
     }
 
     @Override
-    public Integer sortOrder()
-    {
+    public Integer sortOrder() {
         return Integer.MAX_VALUE;
     }
 }
-

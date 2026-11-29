@@ -14,15 +14,9 @@ import java.time.temporal.ChronoUnit;
  * Demonstrates Hazelcast distributed queues with Guiced.
  * Starts an embedded instance and performs queue offer/poll operations.
  */
-@HazelcastServerOptions(
-        clusterName = "dev",
-        startLocal = true,
-        joinType = HazelcastServerOptions.JoinType.NONE
-)
-public class HazelcastQueuesExample
-{
-    public static void main(String[] args)
-    {
+@HazelcastServerOptions(clusterName = "dev", startLocal = true, joinType = HazelcastServerOptions.JoinType.NONE)
+public class HazelcastQueuesExample {
+    public static void main(String[] args) {
         LocalDateTime startTime = LocalDateTime.now();
 
         GuiceApplication.run(() -> {
@@ -31,7 +25,8 @@ public class HazelcastQueuesExample
         });
 
         LocalDateTime endTime = LocalDateTime.now();
-        System.out.println("Hazelcast queues example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
+        System.out.println(
+                "Hazelcast queues example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
 
         // Demonstrate distributed queue usage
         HazelcastInstance hz = HazelcastPreStartup.getInstance();
@@ -45,8 +40,7 @@ public class HazelcastQueuesExample
 
         // Poll items
         String item;
-        while ((item = queue.poll()) != null)
-        {
+        while ((item = queue.poll()) != null) {
             System.out.println("Polled: " + item);
         }
         System.out.println("Queue size after polling: " + queue.size());

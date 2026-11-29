@@ -20,8 +20,7 @@ import java.util.Map;
  */
 @Path("/api/auth")
 @Produces(MediaType.APPLICATION_JSON)
-public class AuthResource
-{
+public class AuthResource {
     public record Login(String username, String password) {}
 
     @Inject
@@ -41,35 +40,34 @@ public class AuthResource
     @Path("/login")
     @PermitAll
     @Consumes(MediaType.APPLICATION_JSON)
-    public Response login(Login body)
-    {
-        if (body == null || body.username() == null || body.password() == null)
-        {
+    public Response login(Login body) {
+        if (body == null || body.username() == null || body.password() == null) {
             return Response.status(Response.Status.BAD_REQUEST).build();
         }
         String username = body.username();
         String password = body.password();
 
-        try
-        {
-            var user = propertyAuth.authenticate(new UsernamePasswordCredentials(username, password))
-                    .toCompletionStage().toCompletableFuture().join();
+        try {
+            var user = propertyAuth
+                    .authenticate(new UsernamePasswordCredentials(username, password))
+                    .toCompletionStage()
+                    .toCompletableFuture()
+                    .join();
 
             // Load authorizations so we can embed roles in the token
-            propertyAuthz.getAuthorizations(user)
-                    .toCompletionStage().toCompletableFuture().join();
+            propertyAuthz
+                    .getAuthorizations(user)
+                    .toCompletionStage()
+                    .toCompletableFuture()
+                    .join();
 
             // Generate JWT
             String token = jwtAuth.generateToken(
-                    new JsonObject()
-                            .put("sub", username)
-                            .put("name", username),
+                    new JsonObject().put("sub", username).put("name", username),
                     new JWTOptions().setAlgorithm("HS256"));
 
             return Response.ok(Map.of("token", token, "type", "Bearer")).build();
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             return Response.status(Response.Status.UNAUTHORIZED)
                     .entity(Map.of("error", "Invalid credentials"))
                     .build();
@@ -81,8 +79,7 @@ public class AuthResource
      */
     @GET
     @Path("/me")
-    public Response me()
-    {
+    public Response me() {
         return Response.ok(Map.of("message", "You are authenticated!")).build();
     }
 
@@ -92,9 +89,7 @@ public class AuthResource
     @GET
     @Path("/admin")
     @RolesAllowed("administrator")
-    public Response admin()
-    {
+    public Response admin() {
         return Response.ok(Map.of("message", "Welcome, administrator!")).build();
     }
 }
-

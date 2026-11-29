@@ -12,14 +12,11 @@ import jakarta.ws.rs.Produces;
  */
 @Path("api/secure")
 @Produces("application/json")
-public class SecuredResource
-{
+public class SecuredResource {
     @GET
     @Path("dashboard")
     @PermitAll
-    public String dashboard()
-    {
+    public String dashboard() {
         return "{\"message\": \"Authenticated via TOTP — welcome to the dashboard\"}";
     }
 }
-

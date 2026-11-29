@@ -39,7 +39,9 @@ public final class InjectExample {
         @Override
         protected void configure() {
             bind(Greeter.class);
-            bindInterceptor(Matchers.only(Greeter.class), InjectExample::isGreeting,
+            bindInterceptor(
+                    Matchers.only(Greeter.class),
+                    InjectExample::isGreeting,
                     invocation -> "[intercepted] " + invocation.proceed());
         }
     }

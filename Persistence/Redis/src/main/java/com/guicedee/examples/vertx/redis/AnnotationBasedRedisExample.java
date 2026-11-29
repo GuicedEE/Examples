@@ -15,8 +15,7 @@ import com.guicedee.vertx.redis.RedisOptions;
         connectionString = "${REDIS_URL:-redis://localhost:6379/0}",
         maxPoolSize = 8,
         maxWaitingHandlers = 32,
-        defaultConnection = false
-)
+        defaultConnection = false)
 public class AnnotationBasedRedisExample {
     // No code needed — the @RedisOptions annotation is auto-discovered
     // by RedisPreStartup and a Redis client is created and bound in Guice.
@@ -25,4 +24,3 @@ public class AnnotationBasedRedisExample {
     //   @Inject @Named("annotated-cache") Redis namedRedis;
     //   @Inject @Named("annotated-cache") RedisAPI namedRedisAPI;
 }
-

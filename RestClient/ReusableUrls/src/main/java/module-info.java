@@ -6,8 +6,11 @@ module com.guicedee.examples.restclient.reusableurls {
     requires jdk.httpserver;
 
     exports com.guicedee.examples.restclient.reusableurls;
-    opens com.guicedee.examples.restclient.reusableurls to com.google.guice, com.guicedee.rest.client;
 
-    provides com.guicedee.client.services.IGuiceDiscovery
-            with com.guicedee.examples.restclient.reusableurls.ReusableUrlsExample.Discovery;
+    opens com.guicedee.examples.restclient.reusableurls to
+            com.google.guice,
+            com.guicedee.rest.client;
+
+    provides com.guicedee.client.services.IGuiceDiscovery with
+            com.guicedee.examples.restclient.reusableurls.ReusableUrlsExample.Discovery;
 }

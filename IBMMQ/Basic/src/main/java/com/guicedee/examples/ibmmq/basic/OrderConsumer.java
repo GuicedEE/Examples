@@ -11,30 +11,18 @@ import jakarta.jms.TextMessage;
  * Consumes messages from the "DEV.QUEUE.1" queue.
  * Discovered automatically via ClassGraph.
  */
-@IBMMQQueueDefinition(
-        value = "DEV.QUEUE.1",
-        options = @IBMMQQueueOptions(worker = true)
-)
-public class OrderConsumer implements IBMMQConsumer
-{
+@IBMMQQueueDefinition(value = "DEV.QUEUE.1", options = @IBMMQQueueOptions(worker = true))
+public class OrderConsumer implements IBMMQConsumer {
     @Override
-    public void consume(Message message)
-    {
-        try
-        {
-            if (message instanceof TextMessage tm)
-            {
+    public void consume(Message message) {
+        try {
+            if (message instanceof TextMessage tm) {
                 System.out.println("Received order event: " + tm.getText());
-            }
-            else
-            {
+            } else {
                 System.out.println("Received message: " + message.getJMSMessageID());
             }
-        }
-        catch (JMSException e)
-        {
+        } catch (JMSException e) {
             throw new RuntimeException("Failed to process message", e);
         }
     }
 }
-

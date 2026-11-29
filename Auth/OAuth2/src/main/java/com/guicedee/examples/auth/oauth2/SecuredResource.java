@@ -13,22 +13,18 @@ import jakarta.ws.rs.Produces;
  */
 @Path("api/secure")
 @Produces("application/json")
-public class SecuredResource
-{
+public class SecuredResource {
     @GET
     @Path("profile")
     @PermitAll
-    public String profile()
-    {
+    public String profile() {
         return "{\"message\": \"Authenticated via OAuth2 — user profile endpoint\"}";
     }
 
     @GET
     @Path("admin")
     @RolesAllowed("admin")
-    public String admin()
-    {
+    public String admin() {
         return "{\"message\": \"Requires admin role (needs additional AuthZ provider)\"}";
     }
 }
-

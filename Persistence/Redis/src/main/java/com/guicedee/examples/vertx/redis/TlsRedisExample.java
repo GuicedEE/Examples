@@ -16,9 +16,7 @@ import com.guicedee.vertx.redis.RedisOptions;
         tlsVerifyHost = "HTTPS",
         protocol = RedisOptions.Protocol.RESP3,
         maxPoolSize = 4,
-        defaultConnection = false
-)
+        defaultConnection = false)
 public class TlsRedisExample {
     // Inject with: @Inject @Named("secure-redis") Redis redis;
 }
-

@@ -10,8 +10,7 @@ import java.util.Set;
  * Fields annotated with @Claim are automatically injected by Guiced
  * without needing @Inject — the SPI registration handles it.
  */
-public class SecuredService
-{
+public class SecuredService {
     @Claim("sub")
     private String subject;
 
@@ -27,33 +26,27 @@ public class SecuredService
     @Claim("email_verified")
     private Boolean emailVerified;
 
-    public String getSubject()
-    {
+    public String getSubject() {
         return subject;
     }
 
-    public String getUsername()
-    {
+    public String getUsername() {
         return username;
     }
 
-    public Set<String> getRoles()
-    {
+    public Set<String> getRoles() {
         return roles;
     }
 
-    public Long getExpiration()
-    {
+    public Long getExpiration() {
         return expiration;
     }
 
-    public Boolean isEmailVerified()
-    {
+    public Boolean isEmailVerified() {
         return emailVerified;
     }
 
-    public void printClaims()
-    {
+    public void printClaims() {
         System.out.println("Subject:        " + subject);
         System.out.println("Username:       " + username);
         System.out.println("Roles:          " + roles);
@@ -61,4 +54,3 @@ public class SecuredService
         System.out.println("Email Verified: " + emailVerified);
     }
 }
-

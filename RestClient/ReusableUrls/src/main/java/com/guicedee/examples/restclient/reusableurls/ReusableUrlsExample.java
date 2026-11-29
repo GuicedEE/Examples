@@ -43,8 +43,8 @@ public final class ReusableUrlsExample {
         }
 
         try {
-            ServiceRegistry.register(new ServiceEntry("example-catalog", baseUrl, "", ServiceStatus.UP,
-                    Instant.now(), Map.of()));
+            ServiceRegistry.register(
+                    new ServiceEntry("example-catalog", baseUrl, "", ServiceStatus.UP, Instant.now(), Map.of()));
             GuiceApplication.run(ReusableUrlsExample.class);
 
             var example = IGuiceContext.get(ReusableUrlsExample.class);

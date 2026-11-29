@@ -33,4 +33,3 @@ public class ExampleMongoModule extends MongoModule<ExampleMongoModule> {
                 .setDefaultConnection(true);
     }
 }
-

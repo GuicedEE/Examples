@@ -25,8 +25,7 @@ public final class ExampleMetadata implements IGuiceDiscovery<ExampleMetadata>, 
             "org.eclipse.microprofile.faulttolerance.CircuitBreaker",
             "org.eclipse.microprofile.faulttolerance.Bulkhead",
             "org.eclipse.microprofile.faulttolerance.Fallback",
-            "org.eclipse.microprofile.faulttolerance.Asynchronous"
-    );
+            "org.eclipse.microprofile.faulttolerance.Asynchronous");
 
     @Override
     public Collection<Class<?>> classes() {
@@ -83,6 +82,7 @@ public final class ExampleMetadata implements IGuiceDiscovery<ExampleMetadata>, 
 
     private static boolean hasInterceptorAnnotation(AnnotatedElement element) {
         return Arrays.stream(element.getDeclaredAnnotations())
-                .anyMatch(annotation -> INTERCEPTOR_ANNOTATIONS.contains(annotation.annotationType().getName()));
+                .anyMatch(annotation -> INTERCEPTOR_ANNOTATIONS.contains(
+                        annotation.annotationType().getName()));
     }
 }

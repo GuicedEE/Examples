@@ -15,10 +15,8 @@ import java.time.temporal.ChronoUnit;
  * In production, use a database-backed implementation and register users
  * with a QR code enrollment flow.
  */
-public class OtpAuthExample
-{
-    public static void main(String[] args)
-    {
+public class OtpAuthExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -32,4 +30,3 @@ public class OtpAuthExample
         System.out.println("OTP Auth example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
     }
 }
-

@@ -16,13 +16,10 @@ import com.guicedee.guicedinjection.GuiceApplication;
  *   <li>GET /api/auth/admin with header "Authorization: Bearer &lt;token&gt;" → admin-only endpoint</li>
  * </ol>
  */
-public class AuthExample
-{
-    public static void main(String[] args)
-    {
+public class AuthExample {
+    public static void main(String[] args) {
         String secret = System.getenv("EXAMPLE_JWT_SECRET");
-        if (secret == null || secret.length() < 32)
-        {
+        if (secret == null || secret.length() < 32) {
             throw new IllegalArgumentException("Set EXAMPLE_JWT_SECRET to at least 32 characters");
         }
 
@@ -36,4 +33,3 @@ public class AuthExample
         System.out.println("  GET  /api/auth/admin    — admin only (@RolesAllowed)");
     }
 }
-

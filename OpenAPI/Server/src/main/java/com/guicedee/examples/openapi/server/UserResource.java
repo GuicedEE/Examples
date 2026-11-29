@@ -17,26 +17,22 @@ import java.util.List;
  */
 @Path("/users")
 @Produces(MediaType.APPLICATION_JSON)
-public class UserResource
-{
+public class UserResource {
     @GET
     @Path("/{id}")
     @Operation(summary = "Get user by ID", description = "Returns a single user by their ID")
     @ApiResponse(responseCode = "200", description = "User found")
     @ApiResponse(responseCode = "404", description = "User not found")
-    public UserResponse getUser(@Parameter(description = "User ID") @PathParam("id") Long id)
-    {
+    public UserResponse getUser(@Parameter(description = "User ID") @PathParam("id") Long id) {
         return new UserResponse(id, "John Doe", "john@example.com");
     }
 
     @GET
     @Operation(summary = "List all users")
     @ApiResponse(responseCode = "200", description = "List of users")
-    public List<UserResponse> listUsers()
-    {
+    public List<UserResponse> listUsers() {
         return List.of(
                 new UserResponse(1L, "John Doe", "john@example.com"),
-                new UserResponse(2L, "Jane Doe", "jane@example.com")
-        );
+                new UserResponse(2L, "Jane Doe", "jane@example.com"));
     }
 }

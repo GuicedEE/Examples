@@ -10,4 +10,3 @@
 package com.guicedee.examples.auth.htpasswd;
 
 import com.guicedee.vertx.auth.htpasswd.HtpasswdAuthOptions;
-

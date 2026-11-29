@@ -34,4 +34,3 @@ public class ExampleProxyModule extends ProxyModule<ExampleProxyModule> {
                 .setDefaultConnection(true);
     }
 }
-

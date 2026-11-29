@@ -26,13 +26,12 @@ public class SentinelRedisExample extends RedisModule<SentinelRedisExample> {
         return new RedisConnectionInfo()
                 .setName("sentinel-redis")
                 .setRedisMode(RedisConnectionInfo.RedisMode.SENTINEL)
-                .setConnectionString(Environment.getSystemPropertyOrEnvironment("REDIS_SENTINEL_1", "redis://sentinel1:5000"))
+                .setConnectionString(
+                        Environment.getSystemPropertyOrEnvironment("REDIS_SENTINEL_1", "redis://sentinel1:5000"))
                 .addEndpoint(Environment.getSystemPropertyOrEnvironment("REDIS_SENTINEL_2", "redis://sentinel2:5000"))
                 .addEndpoint(Environment.getSystemPropertyOrEnvironment("REDIS_SENTINEL_3", "redis://sentinel3:5000"))
                 .setMasterName(Environment.getSystemPropertyOrEnvironment("REDIS_MASTER_NAME", "mymaster"))
                 .setMaxPoolSize(6)
                 .setDefaultConnection(false);
     }
-
 }
-

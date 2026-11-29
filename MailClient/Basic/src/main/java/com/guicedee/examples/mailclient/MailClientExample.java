@@ -22,16 +22,13 @@ import java.time.temporal.ChronoUnit;
         port = 1025,
         login = MailConnectionOptions.LoginMode.NONE,
         startTls = MailConnectionOptions.StartTLSMode.DISABLED,
-        defaultFrom = "noreply@example.com"
-)
-public class MailClientExample
-{
+        defaultFrom = "noreply@example.com")
+public class MailClientExample {
     @Inject
     @Named("default")
     private MailService mailService;
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         LocalDateTime startTime = LocalDateTime.now();
 
         GuiceApplication.run(() -> {
@@ -47,9 +44,9 @@ public class MailClientExample
         example.sendSampleEmail();
     }
 
-    private void sendSampleEmail()
-    {
-        mailService.sendText(
+    private void sendSampleEmail() {
+        mailService
+                .sendText(
                         "recipient@example.com",
                         "Hello from Guiced",
                         "This is a test email sent via Guiced MailClient with Vert.x.")
@@ -57,4 +54,3 @@ public class MailClientExample
                 .onFailure(err -> System.err.println("Failed to send email: " + err.getMessage()));
     }
 }
-

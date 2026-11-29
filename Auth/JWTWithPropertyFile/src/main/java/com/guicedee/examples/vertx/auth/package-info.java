@@ -14,12 +14,10 @@
         pubSecKeys = @JwtPubSecKey(algorithm = "HS256", buffer = "${EXAMPLE_JWT_SECRET}"),
         algorithm = "HS256",
         issuer = "vertx-auth-example",
-        expiresInSeconds = 3600
-)
+        expiresInSeconds = 3600)
 @PropertyFileAuthOptions(path = "auth.properties")
 package com.guicedee.examples.vertx.auth;
 
 import com.guicedee.vertx.auth.jwt.JwtAuthOptions;
 import com.guicedee.vertx.auth.jwt.JwtPubSecKey;
 import com.guicedee.vertx.auth.properties.PropertyFileAuthOptions;
-

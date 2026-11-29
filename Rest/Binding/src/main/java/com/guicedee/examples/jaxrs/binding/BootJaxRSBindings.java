@@ -6,10 +6,8 @@ import com.guicedee.guicedinjection.GuiceApplication;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
-public class BootJaxRSBindings
-{
-    public static void main(String... args) throws Exception
-    {
+public class BootJaxRSBindings {
+    public static void main(String... args) throws Exception {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();

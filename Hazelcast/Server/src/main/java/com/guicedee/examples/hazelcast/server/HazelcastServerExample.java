@@ -14,15 +14,9 @@ import java.time.temporal.ChronoUnit;
  * Demonstrates a Hazelcast-clustered Vert.x server with Guiced.
  * Starts an embedded Hazelcast instance with multicast discovery disabled (standalone).
  */
-@HazelcastServerOptions(
-        clusterName = "dev",
-        startLocal = true,
-        joinType = HazelcastServerOptions.JoinType.NONE
-)
-public class HazelcastServerExample
-{
-    public static void main(String[] args)
-    {
+@HazelcastServerOptions(clusterName = "dev", startLocal = true, joinType = HazelcastServerOptions.JoinType.NONE)
+public class HazelcastServerExample {
+    public static void main(String[] args) {
         LocalDateTime startTime = LocalDateTime.now();
 
         GuiceApplication.run(() -> {
@@ -31,7 +25,8 @@ public class HazelcastServerExample
         });
 
         LocalDateTime endTime = LocalDateTime.now();
-        System.out.println("Hazelcast server example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
+        System.out.println(
+                "Hazelcast server example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
 
         // Demonstrate distributed map usage
         HazelcastInstance hz = HazelcastPreStartup.getInstance();

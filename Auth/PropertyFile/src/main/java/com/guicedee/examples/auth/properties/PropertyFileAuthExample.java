@@ -20,10 +20,8 @@ import java.time.temporal.ChronoUnit;
  * curl -u bob:password2 http://localhost:8080/api/secure/admin   # 403 Forbidden
  * </pre>
  */
-public class PropertyFileAuthExample
-{
-    public static void main(String[] args)
-    {
+public class PropertyFileAuthExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -34,7 +32,7 @@ public class PropertyFileAuthExample
         });
 
         LocalDateTime endTime = LocalDateTime.now();
-        System.out.println("Property File Auth example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
+        System.out.println(
+                "Property File Auth example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
     }
 }
-

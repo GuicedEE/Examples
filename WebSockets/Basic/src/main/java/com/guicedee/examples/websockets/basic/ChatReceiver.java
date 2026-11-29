@@ -13,17 +13,14 @@ import java.util.Set;
  * Messages with {"action": "chat", "data": {"text": "..."}} are routed here.
  * Registered via SPI in module-info.java.
  */
-public class ChatReceiver implements IWebSocketMessageReceiver<Void, ChatReceiver>
-{
+public class ChatReceiver implements IWebSocketMessageReceiver<Void, ChatReceiver> {
     @Override
-    public Set<String> messageNames()
-    {
+    public Set<String> messageNames() {
         return Set.of("chat");
     }
 
     @Override
-    public Uni<Void> receiveMessage(WebSocketMessageReceiver<?> message)
-    {
+    public Uni<Void> receiveMessage(WebSocketMessageReceiver<?> message) {
         String text = (String) message.getData().get("text");
         System.out.println("Chat message received: " + text);
 
@@ -34,4 +31,3 @@ public class ChatReceiver implements IWebSocketMessageReceiver<Void, ChatReceive
         return Uni.createFrom().voidItem();
     }
 }
-

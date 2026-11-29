@@ -17,10 +17,8 @@ import java.time.temporal.ChronoUnit;
  * curl -u admin:password http://localhost:8080/api/secure/home
  * </pre>
  */
-public class HtpasswdAuthExample
-{
-    public static void main(String[] args)
-    {
+public class HtpasswdAuthExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -34,4 +32,3 @@ public class HtpasswdAuthExample
         System.out.println("htpasswd Auth example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
     }
 }
-

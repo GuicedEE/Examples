@@ -13,14 +13,12 @@ import java.time.temporal.ChronoUnit;
  * Demonstrates IBM MQ messaging with annotation-driven queues,
  * consumers, and publishers. Requires a running IBM MQ instance.
  */
-public class IBMMQExample
-{
+public class IBMMQExample {
     @Inject
     @Named("DEV.QUEUE.1")
     private IBMMQPublisher orderPublisher;
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         LocalDateTime startTime = LocalDateTime.now();
 
         GuiceApplication.run(() -> {
@@ -37,4 +35,3 @@ public class IBMMQExample
         System.out.println("Published order event to IBM MQ");
     }
 }
-

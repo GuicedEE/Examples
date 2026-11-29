@@ -8,8 +8,13 @@ import java.util.Properties;
 
 /** Uses the environment-resolved persistence.xml settings and the shared Guiced Vert.x runtime. */
 public final class ExampleDatabaseModule extends DatabaseModule<ExampleDatabaseModule> {
-    @Override protected String getPersistenceUnitName() { return "kotlin-example"; }
-    @Override protected ConnectionBaseInfo getConnectionBaseInfo(PersistenceUnitDescriptor unit, Properties properties) {
+    @Override
+    protected String getPersistenceUnitName() {
+        return "kotlin-example";
+    }
+
+    @Override
+    protected ConnectionBaseInfo getConnectionBaseInfo(PersistenceUnitDescriptor unit, Properties properties) {
         return new PostgresConnectionBaseInfo();
     }
 }

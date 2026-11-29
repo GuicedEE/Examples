@@ -12,22 +12,19 @@ import java.time.temporal.ChronoUnit;
 
 @Path("hello")
 @Produces("application/json")
-public class HelloWorld
-{
+public class HelloWorld {
     @GET
     @Path("{name}")
-    public String hello(@PathParam("name") final String name)
-    {
+    public String hello(@PathParam("name") final String name) {
         return "Hello! " + name;
     }
 
-    public static void main(String[] args) throws Exception
-    {
+    public static void main(String[] args) throws Exception {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
 
-        //optional for class scanning optimization
+        // optional for class scanning optimization
         GuiceApplication.run(() -> {
             IGuiceContext.registerModule("com.guicedee.examples.jaxrs.basic");
             IGuiceContext.getContext().getConfig().setServiceLoadWithClassPath(true);

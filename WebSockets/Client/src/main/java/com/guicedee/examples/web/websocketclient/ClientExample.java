@@ -10,13 +10,18 @@ public final class ClientExample {
         int port = args.length == 0 ? 8081 : Integer.parseInt(args[0]);
         Vertx vertx = Vertx.vertx();
         try {
-            var socket = vertx.createWebSocketClient().connect(port, "127.0.0.1", "/echo")
-                    .toCompletionStage().toCompletableFuture().get(10, TimeUnit.SECONDS);
+            var socket = vertx.createWebSocketClient()
+                    .connect(port, "127.0.0.1", "/echo")
+                    .toCompletionStage()
+                    .toCompletableFuture()
+                    .get(10, TimeUnit.SECONDS);
             var reply = new CompletableFuture<String>();
             socket.textMessageHandler(reply::complete);
             socket.exceptionHandler(reply::completeExceptionally);
             socket.writeTextMessage("Hello WebSocket")
-                    .toCompletionStage().toCompletableFuture().get(10, TimeUnit.SECONDS);
+                    .toCompletionStage()
+                    .toCompletableFuture()
+                    .get(10, TimeUnit.SECONDS);
             String message = reply.get(10, TimeUnit.SECONDS);
             if (!"Hello WebSocket".equals(message)) {
                 throw new IllegalStateException("Unexpected echo: " + message);

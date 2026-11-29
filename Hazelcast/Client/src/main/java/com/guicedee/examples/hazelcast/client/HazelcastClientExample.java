@@ -14,14 +14,9 @@ import java.time.temporal.ChronoUnit;
  * Demonstrates a Hazelcast client node connecting to a remote Hazelcast cluster.
  * Requires a running Hazelcast server (see HazelcastServerExample).
  */
-@HazelcastClientOptions(
-        clusterName = "dev",
-        addresses = "localhost:5701"
-)
-public class HazelcastClientExample
-{
-    public static void main(String[] args)
-    {
+@HazelcastClientOptions(clusterName = "dev", addresses = "localhost:5701")
+public class HazelcastClientExample {
+    public static void main(String[] args) {
         LocalDateTime startTime = LocalDateTime.now();
 
         GuiceApplication.run(() -> {
@@ -30,7 +25,8 @@ public class HazelcastClientExample
         });
 
         LocalDateTime endTime = LocalDateTime.now();
-        System.out.println("Hazelcast client example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
+        System.out.println(
+                "Hazelcast client example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
 
         // Read from the distributed map populated by the server
         HazelcastInstance hz = HazelcastClientPreStartup.getClientInstance();

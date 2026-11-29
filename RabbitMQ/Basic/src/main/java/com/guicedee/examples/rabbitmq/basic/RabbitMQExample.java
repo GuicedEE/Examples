@@ -19,14 +19,12 @@ import java.util.concurrent.TimeoutException;
  * Demonstrates RabbitMQ messaging with annotation-driven exchanges, queues,
  * consumers, and publishers. Requires a running RabbitMQ instance on localhost.
  */
-public class RabbitMQExample
-{
+public class RabbitMQExample {
     @Inject
     @Named("order-events")
     private QueuePublisher orderPublisher;
 
-    public static void main(String[] args) throws InterruptedException, ExecutionException, TimeoutException
-    {
+    public static void main(String[] args) throws InterruptedException, ExecutionException, TimeoutException {
         LocalDateTime startTime = LocalDateTime.now();
 
         GuiceApplication.run(() -> {
@@ -44,14 +42,11 @@ public class RabbitMQExample
         System.out.println("Published order event to RabbitMQ");
     }
 
-    private static void awaitOrderQueue() throws InterruptedException, ExecutionException, TimeoutException
-    {
+    private static void awaitOrderQueue() throws InterruptedException, ExecutionException, TimeoutException {
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(15);
         Future<?> ready;
-        while ((ready = RabbitPostStartup.getQueueConsumerFutures().get("order-events")) == null)
-        {
-            if (System.nanoTime() >= deadline)
-            {
+        while ((ready = RabbitPostStartup.getQueueConsumerFutures().get("order-events")) == null) {
+            if (System.nanoTime() >= deadline) {
                 throw new TimeoutException("RabbitMQ did not declare the order-events queue");
             }
             Thread.sleep(Duration.ofMillis(25));
@@ -59,4 +54,3 @@ public class RabbitMQExample
         ready.toCompletionStage().toCompletableFuture().get(deadline - System.nanoTime(), TimeUnit.NANOSECONDS);
     }
 }
-

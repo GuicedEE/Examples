@@ -16,29 +16,24 @@ import jakarta.ws.rs.Produces;
  */
 @Path("api/resources")
 @Produces("application/json")
-public class SecuredResource
-{
+public class SecuredResource {
     @GET
     @PermitAll
-    public String list()
-    {
+    public String list() {
         return "{\"message\": \"List resources — permitted for all authenticated users\"}";
     }
 
     @GET
     @Path("admin")
     @RolesAllowed("admin")
-    public String adminOnly()
-    {
+    public String adminOnly() {
         return "{\"message\": \"Admin-only resource — ABAC policy grants wildcard to admin group\"}";
     }
 
     @DELETE
     @Path("dangerous")
     @DenyAll
-    public String dangerous()
-    {
+    public String dangerous() {
         return "{\"message\": \"This endpoint is denied to all by @DenyAll\"}";
     }
 }
-

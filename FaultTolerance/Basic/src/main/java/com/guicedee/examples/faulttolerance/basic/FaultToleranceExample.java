@@ -10,10 +10,8 @@ import com.guicedee.guicedinjection.GuiceApplication;
  * {@code @Fallback}, and {@code @CircuitBreaker} — all handled automatically
  * by Guice AOP interceptors registered during bootstrap.
  */
-public class FaultToleranceExample
-{
-    public static void main(String[] args)
-    {
+public class FaultToleranceExample {
+    public static void main(String[] args) {
         GuiceApplication.run(() -> {
             IGuiceContext.registerModule("com.guicedee.examples.faulttolerance.basic");
             IGuiceContext.getContext().getConfig().setServiceLoadWithClassPath(true);
@@ -35,4 +33,3 @@ public class FaultToleranceExample
         }
     }
 }
-

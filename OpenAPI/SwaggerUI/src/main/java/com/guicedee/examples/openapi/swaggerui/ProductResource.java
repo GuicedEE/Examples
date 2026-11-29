@@ -12,14 +12,9 @@ import java.util.List;
  */
 @Path("/products")
 @Produces(MediaType.APPLICATION_JSON)
-public class ProductResource
-{
+public class ProductResource {
     @GET
-    public List<ProductResponse> listProducts()
-    {
-        return List.of(
-                new ProductResponse(1L, "Widget", 9.99),
-                new ProductResponse(2L, "Gadget", 19.99)
-        );
+    public List<ProductResponse> listProducts() {
+        return List.of(new ProductResponse(1L, "Widget", 9.99), new ProductResponse(2L, "Gadget", 19.99));
     }
 }

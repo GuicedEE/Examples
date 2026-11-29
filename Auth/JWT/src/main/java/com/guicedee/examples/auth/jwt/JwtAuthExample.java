@@ -19,13 +19,10 @@ import java.time.temporal.ChronoUnit;
  * curl -H "Authorization: Bearer &lt;token&gt;" http://localhost:8080/api/secure/admin
  * </pre>
  */
-public class JwtAuthExample
-{
-    public static void main(String[] args)
-    {
+public class JwtAuthExample {
+    public static void main(String[] args) {
         String secret = System.getenv("EXAMPLE_JWT_SECRET");
-        if (secret == null || secret.length() < 32)
-        {
+        if (secret == null || secret.length() < 32) {
             throw new IllegalArgumentException("Set EXAMPLE_JWT_SECRET to at least 32 characters");
         }
 
@@ -42,4 +39,3 @@ public class JwtAuthExample
         System.out.println("JWT Auth example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
     }
 }
-

@@ -10,4 +10,3 @@
 package com.guicedee.examples.auth.htdigest;
 
 import com.guicedee.vertx.auth.htdigest.HtdigestAuthOptions;
-

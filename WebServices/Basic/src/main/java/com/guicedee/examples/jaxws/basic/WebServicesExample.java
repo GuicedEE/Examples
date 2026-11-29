@@ -10,10 +10,8 @@ import java.time.temporal.ChronoUnit;
  * Demonstrates a SOAP web service using JAX-WS annotations with Guiced.
  * The HelloService endpoint is published during IGuicePostStartup.
  */
-public class WebServicesExample
-{
-    public static void main(String[] args)
-    {
+public class WebServicesExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -28,4 +26,3 @@ public class WebServicesExample
         System.out.println("SOAP endpoint available for HelloService");
     }
 }
-

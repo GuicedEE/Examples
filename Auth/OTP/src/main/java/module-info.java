@@ -1,11 +1,14 @@
 module com.guicedee.examples.auth.otp {
     requires com.guicedee.guicedinjection;
-	requires transitive com.guicedee.rest;
-	requires transitive io.vertx.auth.otp;
+    requires transitive com.guicedee.rest;
+    requires transitive io.vertx.auth.otp;
 
-	exports com.guicedee.examples.auth.otp;
-	opens com.guicedee.examples.auth.otp to com.google.guice, tools.jackson.databind;
+    exports com.guicedee.examples.auth.otp;
 
-	provides com.guicedee.vertx.auth.otp.IOtpAuthenticatorService
-			with com.guicedee.examples.auth.otp.InMemoryOtpService;
+    opens com.guicedee.examples.auth.otp to
+            com.google.guice,
+            tools.jackson.databind;
+
+    provides com.guicedee.vertx.auth.otp.IOtpAuthenticatorService with
+            com.guicedee.examples.auth.otp.InMemoryOtpService;
 }

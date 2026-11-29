@@ -9,15 +9,12 @@ import org.eclipse.microprofile.health.Readiness;
  * Accessible at GET /health/ready after bootstrap.
  */
 @Readiness
-public class AppReadinessCheck implements HealthCheck
-{
+public class AppReadinessCheck implements HealthCheck {
     @Override
-    public HealthCheckResponse call()
-    {
+    public HealthCheckResponse call() {
         return HealthCheckResponse.named("app-readiness")
                 .up()
                 .withData("database", "connected")
                 .build();
     }
 }
-

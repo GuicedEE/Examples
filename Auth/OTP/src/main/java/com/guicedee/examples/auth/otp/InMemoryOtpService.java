@@ -14,23 +14,19 @@ import java.util.function.Function;
  * In production, replace this with a database-backed implementation.
  * This SPI is required — OTP auth will not work without it.
  */
-public class InMemoryOtpService implements IOtpAuthenticatorService
-{
+public class InMemoryOtpService implements IOtpAuthenticatorService {
     private final Map<String, Authenticator> store = new ConcurrentHashMap<>();
 
     @Override
-    public Function<String, Future<Authenticator>> authenticatorFetcher()
-    {
+    public Function<String, Future<Authenticator>> authenticatorFetcher() {
         return id -> Future.succeededFuture(store.get(id));
     }
 
     @Override
-    public Function<Authenticator, Future<Void>> authenticatorUpdater()
-    {
+    public Function<Authenticator, Future<Void>> authenticatorUpdater() {
         return authenticator -> {
             store.put(authenticator.getIdentifier(), authenticator);
             return Future.succeededFuture();
         };
     }
 }
-

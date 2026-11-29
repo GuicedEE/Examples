@@ -14,12 +14,10 @@ import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class BootJaxRSBindingsTest
-{
+class BootJaxRSBindingsTest {
 
     @Test
-    public void testRS() throws Exception
-    {
+    public void testRS() throws Exception {
         System.setProperty("HTTP_ENABLED", "true");
         System.setProperty("HTTP_PORT", "6003");
         IGuiceContext.registerModule("com.guicedee.examples.jaxrs.binding");
@@ -29,24 +27,25 @@ class BootJaxRSBindingsTest
         context.getLoadingFinished().toCompletionStage().toCompletableFuture().get(30, TimeUnit.SECONDS);
 
         HttpClient client = HttpClient.newBuilder()
-                                      .connectTimeout(Duration.of(5, ChronoUnit.SECONDS))
-                                      .build();
-        HttpResponse response = client.send(HttpRequest.newBuilder()
-                                                       .GET()
-                                                       .uri(new URI("http://localhost:6003/hello/world"))
-                                                       .build(),
+                .connectTimeout(Duration.of(5, ChronoUnit.SECONDS))
+                .build();
+        HttpResponse response = client.send(
+                HttpRequest.newBuilder()
+                        .GET()
+                        .uri(new URI("http://localhost:6003/hello/world"))
+                        .build(),
                 HttpResponse.BodyHandlers.ofString());
         System.out.println(response.body());
         assertEquals(200, response.statusCode());
-        response = client.send(HttpRequest.newBuilder()
-                                          .GET()
-                                          .uri(new URI("http://localhost:6003/hello/helloObject/world"))
-                                          .build(),
+        response = client.send(
+                HttpRequest.newBuilder()
+                        .GET()
+                        .uri(new URI("http://localhost:6003/hello/helloObject/world"))
+                        .build(),
                 HttpResponse.BodyHandlers.ofString());
         System.out.println(response.body());
 
         assertEquals(200, response.statusCode());
-
     }
 
     @AfterEach

@@ -16,8 +16,7 @@ import com.guicedee.vertx.grpc.GrpcOptions;
         port = 0,
         grpcWebEnabled = true,
         transcodingEnabled = true,
-        defaultConnection = false
-)
+        defaultConnection = false)
 public class AnnotationBasedGrpcExample {
     // No code needed — the @GrpcOptions annotation is auto-discovered
     // by GrpcPreStartup and a GrpcServer + GrpcClient are created and bound in Guice.
@@ -26,4 +25,3 @@ public class AnnotationBasedGrpcExample {
     //   @Inject @Named("annotated-grpc") GrpcServer namedServer;
     //   @Inject @Named("annotated-grpc") GrpcClient namedClient;
 }
-

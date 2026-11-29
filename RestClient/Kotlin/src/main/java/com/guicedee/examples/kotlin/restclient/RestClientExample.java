@@ -16,7 +16,10 @@ public final class RestClientExample {
             LogUtils.addHighlightedConsoleLogger(Level.DEBUG);
             IGuiceContext.registerModule("com.guicedee.examples.kotlin.restclient");
             var config = IGuiceContext.instance().getConfig();
-            config.setClasspathScanning(true).setAnnotationScanning(true).setMethodInfo(true).setFieldInfo(true);
+            config.setClasspathScanning(true)
+                    .setAnnotationScanning(true)
+                    .setMethodInfo(true)
+                    .setFieldInfo(true);
         });
     }
 }

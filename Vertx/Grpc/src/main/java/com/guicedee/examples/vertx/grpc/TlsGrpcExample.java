@@ -29,4 +29,3 @@ public class TlsGrpcExample extends GrpcModule<TlsGrpcExample> {
                 .setDefaultConnection(false);
     }
 }
-

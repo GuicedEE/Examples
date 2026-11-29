@@ -17,8 +17,12 @@ import io.vertx.serviceresolver.ServiceAddress;
 
 @CloudRuntimeOptions
 @RegisteredService(name = "discovery-example", url = "http://127.0.0.1:${HTTP_PORT}")
-@ConsulOptions(registerService = true, serviceName = "discovery-example", servicePort = 8080,
-        serviceAddress = "127.0.0.1", healthInterval = "2s")
+@ConsulOptions(
+        registerService = true,
+        serviceName = "discovery-example",
+        servicePort = 8080,
+        serviceAddress = "127.0.0.1",
+        healthInterval = "2s")
 @ServiceResolverOptions(value = "example", type = "consul")
 public final class DiscoveryExample implements VertxRouterConfigurator<DiscoveryExample> {
     public static void main(String[] args) {
@@ -35,13 +39,18 @@ public final class DiscoveryExample implements VertxRouterConfigurator<Discovery
         router.get("/hello").handler(ctx -> ctx.end("Hello from a Consul-discovered service!"));
         router.get("/registry").handler(ctx -> ctx.end(ServiceRegistry.url("discovery-example")));
         router.get("/discover").handler(ctx -> {
-            var client = ctx.vertx().httpClientBuilder()
+            var client = ctx.vertx()
+                    .httpClientBuilder()
                     .withAddressResolver(ServiceResolverRegistry.resolveForClass(DiscoveryExample.class))
                     .build();
-            var request = new RequestOptions().setMethod(HttpMethod.GET).setURI("/hello")
-                    .setServer(ServiceAddress.of("discovery-example")).setTimeout(5000)
+            var request = new RequestOptions()
+                    .setMethod(HttpMethod.GET)
+                    .setURI("/hello")
+                    .setServer(ServiceAddress.of("discovery-example"))
+                    .setTimeout(5000)
                     .putHeader(HttpHeaders.HOST, "discovery-example");
-            client.request(request).compose(outbound -> outbound.send())
+            client.request(request)
+                    .compose(outbound -> outbound.send())
                     .compose(response -> response.body())
                     .onSuccess(ctx::end)
                     .onFailure(failure -> ctx.fail(502, failure))

@@ -16,7 +16,10 @@ public final class PersistenceExample {
             LogUtils.addHighlightedConsoleLogger(Level.DEBUG);
             IGuiceContext.registerModule("com.guicedee.examples.kotlin.persistence");
             var config = IGuiceContext.instance().getConfig();
-            config.setClasspathScanning(true).setAnnotationScanning(true).setMethodInfo(true).setFieldInfo(true);
+            config.setClasspathScanning(true)
+                    .setAnnotationScanning(true)
+                    .setMethodInfo(true)
+                    .setFieldInfo(true);
         });
     }
 }

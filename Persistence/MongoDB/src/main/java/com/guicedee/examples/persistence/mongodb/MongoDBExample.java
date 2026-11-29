@@ -49,7 +49,8 @@ public class MongoDBExample {
                                     + " (" + doc.getInteger("year") + ")");
                         }
                     } else {
-                        System.err.println("❌ Find failed: " + findResult.cause().getMessage());
+                        System.err.println(
+                                "❌ Find failed: " + findResult.cause().getMessage());
                     }
                 });
             } else {
@@ -75,4 +76,3 @@ public class MongoDBExample {
         example.run();
     }
 }
-

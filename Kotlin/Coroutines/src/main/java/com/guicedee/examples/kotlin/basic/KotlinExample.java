@@ -16,7 +16,10 @@ public final class KotlinExample {
             LogUtils.addHighlightedConsoleLogger(Level.DEBUG);
             IGuiceContext.registerModule("com.guicedee.examples.kotlin.basic");
             var config = IGuiceContext.instance().getConfig();
-            config.setClasspathScanning(true).setAnnotationScanning(true).setMethodInfo(true).setFieldInfo(true);
+            config.setClasspathScanning(true)
+                    .setAnnotationScanning(true)
+                    .setMethodInfo(true)
+                    .setFieldInfo(true);
         });
     }
 }

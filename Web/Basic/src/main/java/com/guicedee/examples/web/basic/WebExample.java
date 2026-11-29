@@ -14,10 +14,8 @@ import java.time.temporal.ChronoUnit;
  *   <li>GET /status — JSON status</li>
  * </ul>
  */
-public class WebExample
-{
-    public static void main(String[] args)
-    {
+public class WebExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -32,4 +30,3 @@ public class WebExample
         System.out.println("HTTP server ready — try GET /hello and GET /status");
     }
 }
-

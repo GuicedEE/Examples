@@ -7,8 +7,7 @@
  * The inline policies grant administrators wildcard permissions and developers
  * the "web:GET" permission.
  */
-@AbacOptions(policies = {
-    """
+@AbacOptions(policies = {"""
     {
       "name": "Admin full access",
       "attributes": {
@@ -18,8 +17,7 @@
         {"type": "wildcard", "permission": "*"}
       ]
     }
-    """,
-    """
+    """, """
     {
       "name": "Developer read-only",
       "attributes": {
@@ -29,16 +27,13 @@
         {"type": "wildcard", "permission": "web:GET"}
       ]
     }
-    """
-})
+    """})
 @JwtAuthOptions(
-    pubSecKeys = @JwtPubSecKey(algorithm = "HS256", buffer = "${EXAMPLE_JWT_SECRET}"),
-    algorithm = "HS256",
-    issuer = "guicedee-example"
-)
+        pubSecKeys = @JwtPubSecKey(algorithm = "HS256", buffer = "${EXAMPLE_JWT_SECRET}"),
+        algorithm = "HS256",
+        issuer = "guicedee-example")
 package com.guicedee.examples.auth.abac;
 
 import com.guicedee.vertx.auth.abac.AbacOptions;
 import com.guicedee.vertx.auth.jwt.JwtAuthOptions;
 import com.guicedee.vertx.auth.jwt.JwtPubSecKey;
-

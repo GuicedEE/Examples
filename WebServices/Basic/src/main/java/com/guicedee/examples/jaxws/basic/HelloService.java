@@ -16,15 +16,18 @@ import jakarta.xml.ws.ResponseWrapper;
  * Simple SOAP web service interface using JAX-WS annotations.
  */
 @WebService(targetNamespace = HelloService.NAMESPACE, name = "HelloService")
-public interface HelloService
-{
+public interface HelloService {
     String NAMESPACE = "http://examples.guicedee.com/hello";
 
     @WebMethod(operationName = "sayHello")
     @WebResult(name = "greeting")
-    @RequestWrapper(localName = "sayHello", targetNamespace = NAMESPACE,
+    @RequestWrapper(
+            localName = "sayHello",
+            targetNamespace = NAMESPACE,
             className = "com.guicedee.examples.jaxws.basic.HelloService$SayHelloRequest")
-    @ResponseWrapper(localName = "sayHelloResponse", targetNamespace = NAMESPACE,
+    @ResponseWrapper(
+            localName = "sayHelloResponse",
+            targetNamespace = NAMESPACE,
             className = "com.guicedee.examples.jaxws.basic.HelloService$SayHelloResponse")
     String sayHello(@WebParam(name = "name") String name);
 
@@ -32,8 +35,7 @@ public interface HelloService
     @XmlRootElement(name = "sayHello", namespace = NAMESPACE)
     @XmlType(name = "sayHello", namespace = NAMESPACE)
     @XmlAccessorType(XmlAccessType.FIELD)
-    class SayHelloRequest
-    {
+    class SayHelloRequest {
         @XmlElement(name = "name")
         public String name;
     }
@@ -41,10 +43,8 @@ public interface HelloService
     @XmlRootElement(name = "sayHelloResponse", namespace = NAMESPACE)
     @XmlType(name = "sayHelloResponse", namespace = NAMESPACE)
     @XmlAccessorType(XmlAccessType.FIELD)
-    class SayHelloResponse
-    {
+    class SayHelloResponse {
         @XmlElement(name = "greeting")
         public String greeting;
     }
 }
-

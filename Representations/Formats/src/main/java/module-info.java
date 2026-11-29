@@ -6,6 +6,9 @@ module com.guicedee.examples.representations {
     requires org.apache.poi.ooxml;
     requires org.apache.poi.poi;
 
-    opens com.guicedee.examples.representations to com.guicedee.xmlrepresentation, jakarta.xml.bind,
-            org.glassfish.jaxb.runtime, tools.jackson.databind;
+    opens com.guicedee.examples.representations to
+            com.guicedee.xmlrepresentation,
+            jakarta.xml.bind,
+            org.glassfish.jaxb.runtime,
+            tools.jackson.databind;
 }

@@ -18,10 +18,8 @@ import java.time.temporal.ChronoUnit;
  * <p>
  * The callback URL will be available at {@code http://localhost:8080/callback}.
  */
-public class OAuth2AuthExample
-{
-    public static void main(String[] args)
-    {
+public class OAuth2AuthExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -35,4 +33,3 @@ public class OAuth2AuthExample
         System.out.println("OAuth2 Auth example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
     }
 }
-

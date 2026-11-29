@@ -15,10 +15,8 @@ import java.time.temporal.ChronoUnit;
  *   <li>GET /health/ready — readiness checks</li>
  * </ul>
  */
-public class HealthExample
-{
-    public static void main(String[] args)
-    {
+public class HealthExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -33,4 +31,3 @@ public class HealthExample
         System.out.println("Health endpoints available at /health, /health/live, /health/ready");
     }
 }
-

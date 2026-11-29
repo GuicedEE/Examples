@@ -12,10 +12,8 @@ import java.time.temporal.ChronoUnit;
  * Shows: IGuiceModule for Guice bindings, IGuicePostStartup for post-startup logic,
  * and @Inject for dependency injection.
  */
-public class InjectExample
-{
-    public static void main(String[] args)
-    {
+public class InjectExample {
+    public static void main(String[] args) {
         LocalDateTime startTime = LocalDateTime.now();
 
         GuiceApplication.run(() -> {
@@ -30,8 +28,6 @@ public class InjectExample
         Greeter greeter = IGuiceContext.get(Greeter.class);
         System.out.println(greeter.greet("World"));
 
-        IGuiceContext.instance()
-                .destroy();
+        IGuiceContext.instance().destroy();
     }
 }
-

@@ -12,14 +12,11 @@ import jakarta.ws.rs.Produces;
  */
 @Path("api/secure")
 @Produces("application/json")
-public class SecuredResource
-{
+public class SecuredResource {
     @GET
     @Path("home")
     @PermitAll
-    public String home()
-    {
+    public String home() {
         return "{\"message\": \"Authenticated via htpasswd file\"}";
     }
 }
-

@@ -14,22 +14,18 @@ import jakarta.ws.rs.Produces;
  */
 @Path("api/secure")
 @Produces("application/json")
-public class SecuredResource
-{
+public class SecuredResource {
     @GET
     @Path("public")
     @PermitAll
-    public String publicEndpoint()
-    {
+    public String publicEndpoint() {
         return "{\"message\": \"This endpoint is open to all authenticated users\"}";
     }
 
     @GET
     @Path("admin")
     @RolesAllowed("admin")
-    public String adminEndpoint()
-    {
+    public String adminEndpoint() {
         return "{\"message\": \"This endpoint requires the admin role\"}";
     }
 }
-

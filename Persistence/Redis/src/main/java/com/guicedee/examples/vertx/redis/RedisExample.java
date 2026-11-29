@@ -17,7 +17,9 @@ public final class RedisExample {
             String greeting = "Hello from Guiced Redis!";
             var reply = redis.set(List.of(key, greeting, "EX", "60"))
                     .compose(ignored -> redis.get(key))
-                    .toCompletionStage().toCompletableFuture().get(10, TimeUnit.SECONDS);
+                    .toCompletionStage()
+                    .toCompletableFuture()
+                    .get(10, TimeUnit.SECONDS);
             if (reply == null || !greeting.equals(reply.toString())) {
                 throw new IllegalStateException("Redis did not return the stored greeting");
             }

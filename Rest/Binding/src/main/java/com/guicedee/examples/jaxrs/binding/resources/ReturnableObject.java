@@ -1,20 +1,16 @@
 package com.guicedee.examples.jaxrs.binding.resources;
 
-public class ReturnableObject
-{
-	private String name;
-	public ReturnableObject()
-	{
-	}
+public class ReturnableObject {
+    private String name;
 
-	public String getName()
-	{
-		return name;
-	}
+    public ReturnableObject() {}
 
-	public ReturnableObject setName(String name)
-	{
-		this.name = name;
-		return this;
-	}
+    public String getName() {
+        return name;
+    }
+
+    public ReturnableObject setName(String name) {
+        this.name = name;
+        return this;
+    }
 }

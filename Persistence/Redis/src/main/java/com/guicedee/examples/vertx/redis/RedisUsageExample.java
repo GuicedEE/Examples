@@ -59,17 +59,15 @@ public class RedisUsageExample {
                 .onFailure(err -> log.error("HSET failed", err));
 
         // HGET single field
-        redis.hget("user:1", "email")
-                .onSuccess(value -> log.info("HGET user:1 email = {}", value));
+        redis.hget("user:1", "email").onSuccess(value -> log.info("HGET user:1 email = {}", value));
 
         // HGETALL — all fields and values
-        redis.hgetall("user:1")
-                .onSuccess(response -> {
-                    log.info("HGETALL user:1:");
-                    for (int i = 0; i < response.size(); i += 2) {
-                        log.info("  {} = {}", response.get(i), response.get(i + 1));
-                    }
-                });
+        redis.hgetall("user:1").onSuccess(response -> {
+            log.info("HGETALL user:1:");
+            for (int i = 0; i < response.size(); i += 2) {
+                log.info("  {} = {}", response.get(i), response.get(i + 1));
+            }
+        });
     }
 
     /**
@@ -81,13 +79,12 @@ public class RedisUsageExample {
                 .onSuccess(res -> log.info("LPUSH notifications — list length: {}", res));
 
         // LRANGE — retrieve a range of elements
-        redis.lrange("notifications:user1", "0", "-1")
-                .onSuccess(items -> {
-                    log.info("Notifications for user1:");
-                    for (var item : items) {
-                        log.info("  • {}", item);
-                    }
-                });
+        redis.lrange("notifications:user1", "0", "-1").onSuccess(items -> {
+            log.info("Notifications for user1:");
+            for (var item : items) {
+                log.info("  • {}", item);
+            }
+        });
     }
 
     /**
@@ -95,14 +92,13 @@ public class RedisUsageExample {
      */
     public void pubSubExample() {
         // Subscribe to a channel using a separate connection
-        redisClient.connect()
-                .onSuccess(conn -> {
-                    conn.handler(message -> {
-                        log.info("📩 Received pub/sub message: {}", message);
-                    });
-                    conn.send(Request.cmd(Command.SUBSCRIBE).arg("events"))
-                            .onSuccess(res -> log.info("✅ Subscribed to 'events' channel"));
-                });
+        redisClient.connect().onSuccess(conn -> {
+            conn.handler(message -> {
+                log.info("📩 Received pub/sub message: {}", message);
+            });
+            conn.send(Request.cmd(Command.SUBSCRIBE).arg("events"))
+                    .onSuccess(res -> log.info("✅ Subscribed to 'events' channel"));
+        });
 
         // Publish to the channel (from the pooled client)
         redis.publish("events", "Hello from Guiced Redis!")
@@ -117,19 +113,15 @@ public class RedisUsageExample {
                 .compose(v -> redis.expire(List.of("temp:data", "60")))
                 .onSuccess(res -> log.info("Key temp:data expires in 60 seconds"));
 
-        redis.ttl("temp:data")
-                .onSuccess(ttl -> log.info("TTL for temp:data = {} seconds", ttl));
+        redis.ttl("temp:data").onSuccess(ttl -> log.info("TTL for temp:data = {} seconds", ttl));
     }
 
     /**
      * Increment counters (atomic operations).
      */
     public void counterExample() {
-        redis.incr("page:views:home")
-                .onSuccess(newVal -> log.info("Page views for home: {}", newVal));
+        redis.incr("page:views:home").onSuccess(newVal -> log.info("Page views for home: {}", newVal));
 
-        redis.incrby("page:views:home", "10")
-                .onSuccess(newVal -> log.info("Page views after +10: {}", newVal));
+        redis.incrby("page:views:home", "10").onSuccess(newVal -> log.info("Page views after +10: {}", newVal));
     }
 }
-

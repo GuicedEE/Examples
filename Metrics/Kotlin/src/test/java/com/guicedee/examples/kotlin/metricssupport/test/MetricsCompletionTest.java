@@ -5,7 +5,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
 class MetricsCompletionTest {
-    @Test @Timeout(60)
+    @Test
+    @Timeout(60)
     void cancellationTimingIncludesSuspendingCleanup() {
         MetricsVerification.verify();
     }

@@ -10,10 +10,8 @@ import java.time.temporal.ChronoUnit;
  * Demonstrates OpenTelemetry distributed tracing with @Trace and @SpanAttribute annotations.
  * Spans are automatically created via Guice AOP and exported to the configured OTLP endpoint.
  */
-public class TelemetryExample
-{
-    public static void main(String[] args)
-    {
+public class TelemetryExample {
+    public static void main(String[] args) {
         LocalDateTime startTime = LocalDateTime.now();
 
         GuiceApplication.run(() -> {
@@ -30,4 +28,3 @@ public class TelemetryExample
         System.out.println("Traces exported to configured OTLP endpoint");
     }
 }
-

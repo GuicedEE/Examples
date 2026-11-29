@@ -12,23 +12,19 @@ import java.util.Properties;
  * DatabaseModule subclass pointing to the "exampledb" persistence unit.
  * Registered via SPI in module-info.java.
  */
-public class ExampleDatabaseModule extends DatabaseModule<ExampleDatabaseModule>
-{
+public class ExampleDatabaseModule extends DatabaseModule<ExampleDatabaseModule> {
     @Override
-    protected String getPersistenceUnitName()
-    {
+    protected String getPersistenceUnitName() {
         return "exampledb";
     }
 
     @Override
-    protected ConnectionBaseInfo getConnectionBaseInfo(PersistenceUnitDescriptor unit, Properties properties)
-    {
+    protected ConnectionBaseInfo getConnectionBaseInfo(PersistenceUnitDescriptor unit, Properties properties) {
         return new PostgresConnectionBaseInfo()
                 .setServerName("localhost")
                 .setPort("5432")
                 .setDatabaseName("exampledb")
                 .setUsername(Environment.getSystemPropertyOrEnvironment("DB_USER", "exampleuser"))
-                .setPassword(Environment.getSystemPropertyOrEnvironment("DB_PASSWORD", "examplepassword"))
-                ;
+                .setPassword(Environment.getSystemPropertyOrEnvironment("DB_PASSWORD", "examplepassword"));
     }
 }

@@ -10,12 +10,9 @@ import io.vertx.rabbitmq.RabbitMQMessage;
  * Discovered by Guiced at startup.
  */
 @QueueDefinition(value = "order-events", options = @QueueOptions(durable = true))
-public class OrderConsumer implements QueueConsumer
-{
+public class OrderConsumer implements QueueConsumer {
     @Override
-    public void consume(RabbitMQMessage message)
-    {
+    public void consume(RabbitMQMessage message) {
         System.out.println("Received order event: " + message.body());
     }
 }
-

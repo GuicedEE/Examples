@@ -21,15 +21,13 @@ import java.time.temporal.ChronoUnit;
  * Configuration is done with CRTP-fluent setters: baud rate, data bits, parity,
  * stop bits, and flow control. Includes automatic reconnect with exponential backoff.
  */
-public class CerialExample
-{
+public class CerialExample {
     @Inject
     @Named("1")
     @SuppressWarnings("rawtypes")
     private CerialPortConnection connection;
 
-    public void connectAndSend()
-    {
+    public void connectAndSend() {
         CerialPortConnection<?> serial = connection;
         serial.setBaudRate(BaudRate.$9600)
                 .setDataBits(DataBits.$8)
@@ -38,8 +36,7 @@ public class CerialExample
                 .setFlowControl(FlowControl.None);
 
         // Register a read callback
-        serial.setComPortRead((data, port) ->
-        {
+        serial.setComPortRead((data, port) -> {
             String message = new String(data).trim();
             System.out.println("Received from serial port: " + message);
         });
@@ -48,8 +45,7 @@ public class CerialExample
         serial.write("Hello, device!");
     }
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         LocalDateTime startTime = LocalDateTime.now();
 
         GuiceApplication.run(() -> {
@@ -66,4 +62,3 @@ public class CerialExample
         System.out.println("Cerial port connection configured. Uncomment connectAndSend() to test with hardware.");
     }
 }
-

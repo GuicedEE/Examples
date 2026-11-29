@@ -6,8 +6,9 @@ module com.guicedee.examples.servicediscovery {
     requires com.guicedee.service.registry;
     requires com.guicedee.runtime.autoconfigure;
 
-    opens com.guicedee.examples.servicediscovery to com.google.guice;
+    opens com.guicedee.examples.servicediscovery to
+            com.google.guice;
 
-    provides com.guicedee.vertx.web.spi.VertxRouterConfigurator
-            with com.guicedee.examples.servicediscovery.DiscoveryExample;
+    provides com.guicedee.vertx.web.spi.VertxRouterConfigurator with
+            com.guicedee.examples.servicediscovery.DiscoveryExample;
 }

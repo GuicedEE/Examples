@@ -11,13 +11,11 @@ import java.time.temporal.ChronoUnit;
  * Demonstrates using Jakarta CDI annotations (@ApplicationScoped, @Inject)
  * with the Guiced CDI bridge. CDI annotations are mapped to their Guice equivalents.
  */
-public class CDIExample
-{
+public class CDIExample {
     @Inject
     private GreetingService greetingService;
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         LocalDateTime startTime = LocalDateTime.now();
 
         GuiceApplication.run(() -> {
@@ -31,8 +29,6 @@ public class CDIExample
         CDIExample example = IGuiceContext.get(CDIExample.class);
         System.out.println(example.greetingService.greet("World"));
 
-        IGuiceContext.instance()
-                .destroy();
+        IGuiceContext.instance().destroy();
     }
 }
-

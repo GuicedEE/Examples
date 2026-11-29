@@ -17,10 +17,8 @@ import java.time.temporal.ChronoUnit;
  * </ul>
  * Vert.x starts automatically via SPI — never create Vertx manually.
  */
-public class VertxExample
-{
-    public static void main(String[] args) throws InterruptedException
-    {
+public class VertxExample {
+    public static void main(String[] args) throws InterruptedException {
         LocalDateTime startTime = LocalDateTime.now();
 
         GuiceApplication.run(() -> {

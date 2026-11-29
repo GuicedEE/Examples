@@ -11,10 +11,8 @@ import java.time.temporal.ChronoUnit;
  * WebSocket server starts automatically on bootstrap.
  * Send JSON: {"action": "chat", "data": {"text": "Hello!"}}
  */
-public class WebSocketsExample
-{
-    public static void main(String[] args)
-    {
+public class WebSocketsExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -26,7 +24,7 @@ public class WebSocketsExample
 
         LocalDateTime endTime = LocalDateTime.now();
         System.out.println("WebSocket example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
-        System.out.println("WebSocket server ready — connect and send {\"action\":\"chat\",\"data\":{\"text\":\"Hello!\"}}");
+        System.out.println(
+                "WebSocket server ready — connect and send {\"action\":\"chat\",\"data\":{\"text\":\"Hello!\"}}");
     }
 }
-

@@ -35,4 +35,3 @@ public class ExampleGrpcModule extends GrpcModule<ExampleGrpcModule> {
                 .setDefaultConnection(true);
     }
 }
-

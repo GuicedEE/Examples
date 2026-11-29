@@ -29,10 +29,8 @@ public final class DocumentMergeExample {
 
     public static void main(String[] args) throws IOException {
         HttpServer peers = HttpServer.create(new InetSocketAddress(HOST, 0), 0);
-        peers.createContext("/catalog/openapi.json",
-                exchange -> serveSpec(exchange, "/products", "Catalog product"));
-        peers.createContext("/inventory/openapi.json",
-                exchange -> serveSpec(exchange, "/stock", "Inventory item"));
+        peers.createContext("/catalog/openapi.json", exchange -> serveSpec(exchange, "/products", "Catalog product"));
+        peers.createContext("/inventory/openapi.json", exchange -> serveSpec(exchange, "/stock", "Inventory item"));
         peers.start();
 
         try {
@@ -42,10 +40,13 @@ public final class DocumentMergeExample {
             // Guiced's OpenAPI post-startup hook fetches and merges both registered documents.
             GuiceApplication.run(DocumentMergeExample.class);
             OpenAPI merged = IGuiceContext.get(OpenAPI.class);
-            if (!merged.getPaths().keySet().containsAll(
-                    Set.of("/summary", "/demo-catalog/products", "/demo-inventory/stock"))
-                    || !merged.getComponents().getSchemas().keySet().containsAll(
-                    Set.of("demo-catalog_Item", "demo-inventory_Item"))) {
+            if (!merged.getPaths()
+                            .keySet()
+                            .containsAll(Set.of("/summary", "/demo-catalog/products", "/demo-inventory/stock"))
+                    || !merged.getComponents()
+                            .getSchemas()
+                            .keySet()
+                            .containsAll(Set.of("demo-catalog_Item", "demo-inventory_Item"))) {
                 throw new IllegalStateException("Expected local and namespaced peer paths and schemas");
             }
             System.out.println(Json31.mapper().writerWithDefaultPrettyPrinter().writeValueAsString(merged));
@@ -62,8 +63,8 @@ public final class DocumentMergeExample {
 
     private static void registerPeer(String service, String context, int port) {
         String baseUrl = "http://" + HOST + ":" + port + "/" + context;
-        ServiceRegistry.register(new ServiceEntry(service, baseUrl, "", ServiceStatus.UP, Instant.now(),
-                Map.of("openApiPath", "/openapi.json")));
+        ServiceRegistry.register(new ServiceEntry(
+                service, baseUrl, "", ServiceStatus.UP, Instant.now(), Map.of("openApiPath", "/openapi.json")));
     }
 
     private static void serveSpec(HttpExchange exchange, String path, String description) throws IOException {

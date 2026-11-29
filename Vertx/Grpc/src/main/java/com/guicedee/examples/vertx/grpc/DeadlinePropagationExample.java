@@ -27,4 +27,3 @@ public class DeadlinePropagationExample extends GrpcModule<DeadlinePropagationEx
                 .setDefaultConnection(false);
     }
 }
-

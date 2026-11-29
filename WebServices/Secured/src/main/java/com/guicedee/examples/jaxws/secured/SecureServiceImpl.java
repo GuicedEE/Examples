@@ -6,20 +6,17 @@ import jakarta.jws.WebService;
  * Secured SOAP service implementation.
  * In production, add CXF WSS4J interceptors for WS-Security.
  */
-@WebService(endpointInterface = "com.guicedee.examples.jaxws.secured.SecureService",
+@WebService(
+        endpointInterface = "com.guicedee.examples.jaxws.secured.SecureService",
         serviceName = "SecureService",
         portName = "SecurePort",
         targetNamespace = SecureService.NAMESPACE)
-public class SecureServiceImpl implements SecureService
-{
+public class SecureServiceImpl implements SecureService {
     @Override
-    public String getSecureData(String token)
-    {
-        if ("valid-token".equals(token))
-        {
+    public String getSecureData(String token) {
+        if ("valid-token".equals(token)) {
             return "Secure data payload";
         }
         return "Access denied";
     }
 }
-

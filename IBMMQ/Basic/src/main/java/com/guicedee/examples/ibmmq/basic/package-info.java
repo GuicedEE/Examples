@@ -4,7 +4,5 @@
         host = "localhost",
         port = 1414,
         queueManager = "QM1",
-        channel = "DEV.APP.SVRCONN"
-)
+        channel = "DEV.APP.SVRCONN")
 package com.guicedee.examples.ibmmq.basic;
-

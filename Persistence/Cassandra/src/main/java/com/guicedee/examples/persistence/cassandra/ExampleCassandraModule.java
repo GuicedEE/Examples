@@ -35,4 +35,3 @@ public class ExampleCassandraModule extends CassandraModule<ExampleCassandraModu
         return info;
     }
 }
-

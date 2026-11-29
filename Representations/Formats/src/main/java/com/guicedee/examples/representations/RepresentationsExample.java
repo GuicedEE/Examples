@@ -49,7 +49,8 @@ public final class RepresentationsExample {
 
     @XmlRootElement
     @XmlAccessorType(XmlAccessType.FIELD)
-    public static final class Contact implements IJsonRepresentation<Contact>, IXmlRepresentation<Contact>, IExcelRepresentation {
+    public static final class Contact
+            implements IJsonRepresentation<Contact>, IXmlRepresentation<Contact>, IExcelRepresentation {
         public String name;
         public String email;
     }

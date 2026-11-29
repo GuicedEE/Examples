@@ -16,10 +16,8 @@ import java.time.temporal.ChronoUnit;
  *   <li>GET /rest/users/{id} — Get user by ID</li>
  * </ul>
  */
-public class OpenAPIExample
-{
-    public static void main(String[] args)
-    {
+public class OpenAPIExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -34,4 +32,3 @@ public class OpenAPIExample
         System.out.println("OpenAPI spec available at /openapi.json and /openapi.yaml");
     }
 }
-

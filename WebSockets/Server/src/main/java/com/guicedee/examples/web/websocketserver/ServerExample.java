@@ -13,14 +13,16 @@ public final class ServerExample {
             var server = vertx.createHttpServer()
                     .requestHandler(request -> {
                         if ("/echo".equals(request.path())) {
-                            request.toWebSocket().onSuccess(socket ->
-                                    socket.textMessageHandler(socket::writeTextMessage));
+                            request.toWebSocket()
+                                    .onSuccess(socket -> socket.textMessageHandler(socket::writeTextMessage));
                         } else {
                             request.response().setStatusCode(404).end();
                         }
                     })
                     .listen(port, "127.0.0.1")
-                    .toCompletionStage().toCompletableFuture().get(10, TimeUnit.SECONDS);
+                    .toCompletionStage()
+                    .toCompletableFuture()
+                    .get(10, TimeUnit.SECONDS);
             System.out.println("Echo server at ws://127.0.0.1:" + server.actualPort() + "/echo");
             new CountDownLatch(1).await();
         } finally {

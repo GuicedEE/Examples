@@ -13,18 +13,25 @@ class PersistenceExampleTest {
     @Test
     void commitsRollsBackAndDrainsCancellationBeforeClosingTheDatabase() throws Exception {
         // No disabledWithoutDocker: unavailable Docker is a failed prerequisite, never a passing test.
-        try (var postgres = new PostgreSQLContainer<>("postgres:17")
-                .withEnv("POSTGRES_HOST_AUTH_METHOD", "scram-sha-256")) {
+        try (var postgres =
+                new PostgreSQLContainer<>("postgres:17").withEnv("POSTGRES_HOST_AUTH_METHOD", "scram-sha-256")) {
             postgres.start();
             var previous = new HashMap<String, String>();
-            Map.of("KOTLIN_DB_URL", postgres.getJdbcUrl(), "KOTLIN_DB_USER", postgres.getUsername(),
-                "KOTLIN_DB_PASSWORD", postgres.getPassword())
-                .forEach((key, value) -> previous.put(key, System.setProperty(key, value)));
+            Map.of(
+                            "KOTLIN_DB_URL",
+                            postgres.getJdbcUrl(),
+                            "KOTLIN_DB_USER",
+                            postgres.getUsername(),
+                            "KOTLIN_DB_PASSWORD",
+                            postgres.getPassword())
+                    .forEach((key, value) -> previous.put(key, System.setProperty(key, value)));
             try {
                 String prefix = PersistenceSmoke.verify();
                 // Observe committed database state independently, after the complete application stopped.
-                try (var connection = DriverManager.getConnection(postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword());
-                     var query = connection.prepareStatement("select count(*) from kotlin_notes where body like ?")) {
+                try (var connection = DriverManager.getConnection(
+                                postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword());
+                        var query =
+                                connection.prepareStatement("select count(*) from kotlin_notes where body like ?")) {
                     query.setString(1, prefix + "%");
                     try (var result = query.executeQuery()) {
                         assertTrue(result.next());
@@ -33,7 +40,8 @@ class PersistenceExampleTest {
                 }
             } finally {
                 previous.forEach((key, value) -> {
-                    if (value == null) System.clearProperty(key); else System.setProperty(key, value);
+                    if (value == null) System.clearProperty(key);
+                    else System.setProperty(key, value);
                 });
             }
         }

@@ -17,10 +17,8 @@ import java.time.temporal.ChronoUnit;
  * curl --digest -u admin:password http://localhost:8080/api/secure/home
  * </pre>
  */
-public class HtdigestAuthExample
-{
-    public static void main(String[] args)
-    {
+public class HtdigestAuthExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -34,4 +32,3 @@ public class HtdigestAuthExample
         System.out.println("htdigest Auth example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
     }
 }
-

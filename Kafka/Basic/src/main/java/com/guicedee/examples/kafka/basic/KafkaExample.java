@@ -13,14 +13,12 @@ import java.time.temporal.ChronoUnit;
  * Demonstrates Kafka messaging with annotation-driven topics,
  * consumers, and publishers. Requires a running Kafka instance on localhost.
  */
-public class KafkaExample
-{
+public class KafkaExample {
     @Inject
     @Named("order-events")
     private KafkaTopicPublisher orderPublisher;
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         LocalDateTime startTime = LocalDateTime.now();
 
         GuiceApplication.run(() -> {
@@ -37,4 +35,3 @@ public class KafkaExample
         System.out.println("Published order event to Kafka");
     }
 }
-

@@ -6,14 +6,10 @@ import com.guicedee.examples.jaxrs.binding.resources.Greeter;
 import com.guicedee.client.services.lifecycle.IGuiceModule;
 
 @SuppressWarnings("PointlessBinding")
-public class RestTestBinding
-		extends AbstractModule
-		implements IGuiceModule<RestTestBinding>
-{
+public class RestTestBinding extends AbstractModule implements IGuiceModule<RestTestBinding> {
 
-	@Override
-	protected void configure()
-	{
-		bind(Greeter.class).to(DefaultGreeter.class);
-	}
+    @Override
+    protected void configure() {
+        bind(Greeter.class).to(DefaultGreeter.class);
+    }
 }

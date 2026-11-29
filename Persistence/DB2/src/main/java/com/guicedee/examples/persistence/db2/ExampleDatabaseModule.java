@@ -11,23 +11,19 @@ import java.util.Properties;
  * DatabaseModule subclass pointing to the "exampledb" persistence unit using DB2.
  * Registered via SPI in module-info.java.
  */
-public class ExampleDatabaseModule extends DatabaseModule<ExampleDatabaseModule>
-{
+public class ExampleDatabaseModule extends DatabaseModule<ExampleDatabaseModule> {
     @Override
-    protected String getPersistenceUnitName()
-    {
+    protected String getPersistenceUnitName() {
         return "exampledb";
     }
 
     @Override
-    protected ConnectionBaseInfo getConnectionBaseInfo(PersistenceUnitDescriptor unit, Properties properties)
-    {
+    protected ConnectionBaseInfo getConnectionBaseInfo(PersistenceUnitDescriptor unit, Properties properties) {
         return new DB2ConnectionBaseInfo()
                 .setServerName("localhost")
                 .setPort("50000")
                 .setDatabaseName("exampledb")
                 .setUsername("db2inst1")
-                .setPassword("examplepassword")
-                ;
+                .setPassword("examplepassword");
     }
 }

@@ -13,8 +13,7 @@ import java.time.temporal.ChronoUnit;
  * Values are resolved from META-INF/microprofile-config.properties,
  * system properties, and environment variables.
  */
-public class ConfigExample
-{
+public class ConfigExample {
     @ConfigProperty(name = "app.greeting", defaultValue = "Hello")
     private String greeting;
 
@@ -24,13 +23,11 @@ public class ConfigExample
     @ConfigProperty(name = "app.port", defaultValue = "8080")
     private int port;
 
-    public void printConfig()
-    {
+    public void printConfig() {
         System.out.println(greeting + " from " + appName + " on port " + port);
     }
 
-    public static void main(String[] args)
-    {
+    public static void main(String[] args) {
         LocalDateTime startTime = LocalDateTime.now();
 
         GuiceApplication.run(() -> {
@@ -44,8 +41,6 @@ public class ConfigExample
         ConfigExample example = IGuiceContext.get(ConfigExample.class);
         example.printConfig();
 
-        IGuiceContext.instance()
-                .destroy();
+        IGuiceContext.instance().destroy();
     }
 }
-

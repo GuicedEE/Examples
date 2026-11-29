@@ -21,10 +21,8 @@ import java.time.temporal.ChronoUnit;
  *   -d '{"query": "{ books { title author year } }"}'
  * </pre>
  */
-public class GraphQLExample
-{
-    public static void main(String[] args)
-    {
+public class GraphQLExample {
+    public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
 
         LocalDateTime startTime = LocalDateTime.now();
@@ -38,7 +36,7 @@ public class GraphQLExample
         System.out.println("GraphQL example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
         System.out.println("GraphQL endpoint available at http://localhost:8080/graphql");
         System.out.println();
-        System.out.println("Try: curl -X POST http://localhost:8080/graphql -H 'Content-Type: application/json' -d '{\"query\": \"{ books { title author year } }\"}'");
+        System.out.println(
+                "Try: curl -X POST http://localhost:8080/graphql -H 'Content-Type: application/json' -d '{\"query\": \"{ books { title author year } }\"}'");
     }
 }
-

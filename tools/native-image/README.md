@@ -3,6 +3,8 @@
 Each runnable example has a Native Image build target. The shared builder uses
 GraalVM Native Image and the `guiced.net:native-image` adapter to produce an executable.
 
+The [coverage ledger](COVERAGE.md) maps each build target to its launch class, fixture, expected result and packaging.
+
 | Example | What it demonstrates |
 | --- | --- |
 | [Inject](../../Inject/NativeImage) | Guice bindings, a post-startup hook, and a Guice interceptor prepared at image build time |

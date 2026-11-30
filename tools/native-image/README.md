@@ -7,7 +7,7 @@ The [coverage ledger](COVERAGE.md) maps each build target to its launch class, f
 
 | Example | What it demonstrates |
 | --- | --- |
-| [Inject](../../Inject/NativeImage) | Guice bindings, a post-startup hook, and a Guice interceptor prepared at image build time |
+| [Inject](../../Inject/NativeImage) | Guice bindings, singleton reuse, a post-startup hook, and a Guice interceptor prepared at image build time |
 | [REST](../../Rest/NativeImage) | A Jakarta REST resource discovered through `IGuiceDiscovery`, served by Vert.x |
 
 ## Build an example
@@ -84,8 +84,8 @@ Select just `Inject/NativeImage` or `Rest/NativeImage` with `-pl` to build one e
 ./Inject/NativeImage/target/inject-native-example
 ```
 
-The program prints `[PostStartup] Guiced injector is ready!` and
-`[intercepted] Hello, World!`, then shuts down.
+The program prints `[PostStartup] Guiced injector is ready!`,
+`[scope] Greeter singleton reused`, and `[intercepted] Hello, World!` before it shuts down.
 
 ```sh
 ./Rest/NativeImage/target/rest-native-example

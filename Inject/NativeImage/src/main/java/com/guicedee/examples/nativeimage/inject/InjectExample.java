@@ -1,6 +1,7 @@
 package com.guicedee.examples.nativeimage.inject;
 
 import com.google.inject.AbstractModule;
+import com.google.inject.Scopes;
 import com.google.inject.matcher.Matchers;
 import com.guicedee.client.IGuiceContext;
 import com.guicedee.client.annotations.GuiceOptions;
@@ -19,7 +20,12 @@ public final class InjectExample {
     public static void main(String[] args) {
         GuiceApplication.run(InjectExample.class);
         try {
-            System.out.println(IGuiceContext.get(Greeter.class).greet("World"));
+            Greeter greeter = IGuiceContext.get(Greeter.class);
+            if (greeter != IGuiceContext.get(Greeter.class)) {
+                throw new IllegalStateException("Expected the same scoped Greeter on both lookups");
+            }
+            System.out.println("[scope] Greeter singleton reused");
+            System.out.println(greeter.greet("World"));
         } finally {
             IGuiceContext.instance().destroy();
         }
@@ -38,7 +44,7 @@ public final class InjectExample {
     public static final class GreetingModule extends AbstractModule implements IGuiceModule<GreetingModule> {
         @Override
         protected void configure() {
-            bind(Greeter.class);
+            bind(Greeter.class).in(Scopes.SINGLETON);
             bindInterceptor(
                     Matchers.only(Greeter.class),
                     InjectExample::isGreeting,

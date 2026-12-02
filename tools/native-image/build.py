@@ -234,6 +234,10 @@ def build_metadata(bin_dir, scratch, sdk, application, dependencies, module):
                 framework_types.extend(names)
         with ZipFile(dependency) as jar:
             members = sorted(jar.namelist())
+            if dependency.name.startswith("hibernate-core-") and "org/hibernate/cfg/AccessorSettings.class" in members:
+                # ORM 8 defaults to defining accessor classes at runtime. Its supported
+                # reflection strategy uses the entity metadata registered for this image.
+                system_properties["hibernate.accessor.strategy"] = "reflection"
             for artifact, providers in AUTH_PROVIDERS.items():
                 if dependency.name.startswith(artifact + "-"):
                     classes.extend("com.guicedee.vertx.auth." + provider for provider in providers)

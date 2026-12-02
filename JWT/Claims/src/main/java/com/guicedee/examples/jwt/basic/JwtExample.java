@@ -1,6 +1,9 @@
 package com.guicedee.examples.jwt.basic;
 
 import com.guicedee.client.IGuiceContext;
+import com.guicedee.client.annotations.GuiceOptions;
+import com.guicedee.client.services.IGuiceDiscovery;
+import com.guicedee.guicedinjection.GuiceApplication;
 import com.guicedee.microprofile.jwt.MicroProfileJwtContext;
 import com.guicedee.microprofile.jwt.VertxJsonWebToken;
 import io.vertx.core.Vertx;
@@ -14,11 +17,13 @@ import io.vertx.ext.auth.jwt.JWTAuth;
 import io.vertx.ext.auth.jwt.JWTAuthOptions;
 import org.eclipse.microprofile.jwt.JsonWebToken;
 
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
-import java.util.concurrent.CountDownLatch;
+import java.security.SecureRandom;
+import java.util.Collection;
+import java.util.HexFormat;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Demonstrates the MicroProfile JWT bridge with Vert.x JWTAuth.
@@ -32,19 +37,26 @@ import java.util.concurrent.atomic.AtomicReference;
  *   <li>Reads claims from the JsonWebToken API</li>
  * </ol>
  */
+@GuiceOptions(discoveryMode = GuiceOptions.DiscoveryMode.SPI)
 public class JwtExample {
-    private static final String SECRET = "super-secret-key-for-testing-only-must-be-at-least-256-bits!";
-
     public static void main(String[] args) throws Exception {
-        LocalDateTime startTime = LocalDateTime.now();
+        GuiceApplication.run(JwtExample.class);
+        try {
+            verifyClaims(IGuiceContext.get(Vertx.class));
+        } finally {
+            MicroProfileJwtContext.clear();
+            IGuiceContext.instance().destroy();
+        }
+    }
 
-        // 1. Create Vert.x and JWTAuth
-        Vertx vertx = Vertx.vertx();
+    private static void verifyClaims(Vertx vertx) throws Exception {
+        byte[] key = new byte[32];
+        new SecureRandom().nextBytes(key);
         JWTAuth jwtAuth = JWTAuth.create(
                 vertx,
                 new JWTAuthOptions()
                         .addPubSecKey(
-                                new PubSecKeyOptions().setAlgorithm("HS256").setBuffer(SECRET)));
+                                new PubSecKeyOptions().setAlgorithm("HS256").setBuffer(HexFormat.of().formatHex(key))));
 
         // 2. Generate a signed JWT
         String token = jwtAuth.generateToken(
@@ -55,13 +67,19 @@ public class JwtExample {
                         .put("preferred_username", "alice")
                         .put("email_verified", true)
                         .put("groups", new JsonArray().add("admin").add("developer")),
-                new JWTOptions().setExpiresInSeconds(3600).setAudience(java.util.List.of("my-api")));
+                new JWTOptions().setAlgorithm("HS256").setExpiresInSeconds(3600).setAudience(List.of("my-api")));
 
         System.out.println("Generated JWT token (length=" + token.length() + ")");
 
         // 3. Verify the token
         User user = authenticate(jwtAuth, token);
         System.out.println("Token verified successfully");
+        try {
+            authenticate(jwtAuth, "invalid-token");
+            throw new IllegalStateException("Expected an invalid token to be rejected");
+        } catch (ExecutionException expected) {
+            System.out.println("Invalid JWT rejected");
+        }
 
         // 4. Bridge to MicroProfile JWT
         VertxJsonWebToken jwt = new VertxJsonWebToken(user);
@@ -86,39 +104,25 @@ public class JwtExample {
         System.out.println("Subject: " + current.getSubject());
         System.out.println("Name:    " + current.getName());
 
-        // 6. Clean up
-        MicroProfileJwtContext.clear();
-
-        CountDownLatch latch = new CountDownLatch(1);
-        vertx.close().onComplete(ar -> latch.countDown());
-        latch.await(5, TimeUnit.SECONDS);
-
-        LocalDateTime endTime = LocalDateTime.now();
-        System.out.println();
-        System.out.println("Completed in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
+        var secured = IGuiceContext.get(SecuredService.class);
+        if (!"user-42".equals(secured.getSubject()) || !"alice".equals(secured.getUsername())
+                || !Set.of("admin", "developer").equals(secured.getRoles())
+                || !Long.valueOf(jwt.getExpirationTime()).equals(secured.getExpiration())
+                || !Boolean.TRUE.equals(secured.isEmailVerified())) {
+            throw new IllegalStateException("Injected claims did not match the verified JWT");
+        }
+        secured.printClaims();
     }
 
     private static User authenticate(JWTAuth jwtAuth, String token) throws Exception {
-        CountDownLatch latch = new CountDownLatch(1);
-        AtomicReference<User> userRef = new AtomicReference<>();
-        AtomicReference<Throwable> errorRef = new AtomicReference<>();
+        return jwtAuth.authenticate(new TokenCredentials(token))
+                .toCompletionStage().toCompletableFuture().get(5, TimeUnit.SECONDS);
+    }
 
-        jwtAuth.authenticate(new TokenCredentials(token))
-                .onSuccess(u -> {
-                    userRef.set(u);
-                    latch.countDown();
-                })
-                .onFailure(t -> {
-                    errorRef.set(t);
-                    latch.countDown();
-                });
-
-        if (!latch.await(5, TimeUnit.SECONDS)) {
-            throw new RuntimeException("Authentication timed out");
+    public static final class Discovery implements IGuiceDiscovery<Discovery> {
+        @Override
+        public Collection<Class<?>> classes() {
+            return List.of(JwtExample.class, SecuredService.class);
         }
-        if (errorRef.get() != null) {
-            throw new RuntimeException("Authentication failed", errorRef.get());
-        }
-        return userRef.get();
     }
 }

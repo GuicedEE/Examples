@@ -23,6 +23,7 @@ import java.time.Instant;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 
 @GuiceOptions(discoveryMode = GuiceOptions.DiscoveryMode.SPI)
 @ServiceRegistryOptions(registerSelf = false, healthCheckInterval = 0)
@@ -53,6 +54,9 @@ public final class ReusableUrlsExample {
             if (fixture != null && (!"Notebook".equals(products) || !"In stock".equals(availability))) {
                 throw new IllegalStateException("The clients did not reach both local catalog endpoints");
             }
+            if (!baseUrl.equals(ServiceRegistry.url("example-catalog"))) {
+                throw new IllegalStateException("Expected the registered base URL");
+            }
             System.out.println("Products: " + products);
             System.out.println("Availability: " + availability);
         } finally {
@@ -62,6 +66,12 @@ public final class ReusableUrlsExample {
                 ServiceRegistry.unregister("example-catalog");
                 if (fixture != null) fixture.stop(0);
             }
+        }
+        try {
+            ServiceRegistry.url("example-catalog");
+            throw new IllegalStateException("Expected the catalog registration to be removed");
+        } catch (NoSuchElementException expected) {
+            System.out.println("Missing service rejected after deregistration");
         }
     }
 

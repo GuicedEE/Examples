@@ -1,6 +1,7 @@
 package com.guicedee.examples.persistence.cassandra;
 
 import com.guicedee.client.IGuiceContext;
+import com.guicedee.client.Environment;
 import com.guicedee.guicedinjection.GuiceApplication;
 import io.vertx.cassandra.CassandraClient;
 import com.google.inject.Inject;
@@ -85,6 +86,9 @@ public class CassandraExample {
 
     public static void main(String[] args) {
         System.setProperty("HTTP_ENABLED", "true");
+        String datacenterProperty = "datastax-java-driver.basic.load-balancing-policy.local-datacenter";
+        System.setProperty(datacenterProperty, Environment.getSystemPropertyOrEnvironment(datacenterProperty,
+                Environment.getSystemPropertyOrEnvironment("CASSANDRA_LOCAL_DATACENTER", "datacenter1")));
 
         LocalDateTime startTime = LocalDateTime.now();
 

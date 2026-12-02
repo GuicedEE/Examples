@@ -14,4 +14,9 @@
 
 Each example uses the provider configuration in its `package-info.java`. The JWT demos use `EXAMPLE_JWT_SECRET`. LDAP and OAuth2 require a configured identity service.
 
+The OTP example accepts a Base32 test secret through `EXAMPLE_OTP_SECRET`.
+Generate a current six-digit TOTP from the secret using a 30-second period.
+Send it as `X-OTP-Code` to `GET /api/secure/dashboard`. A missing or invalid
+code returns HTTP 401.
+
 See also [MicroProfile JWT claim injection](../JWT/README.md).

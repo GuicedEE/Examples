@@ -11,4 +11,8 @@ module com.guicedee.examples.auth.otp {
 
     provides com.guicedee.vertx.auth.otp.IOtpAuthenticatorService with
             com.guicedee.examples.auth.otp.InMemoryOtpService;
+    provides com.guicedee.client.services.IGuiceDiscovery with
+            com.guicedee.examples.auth.otp.OtpAuthExample.Discovery;
+    provides com.guicedee.vertx.web.spi.VertxRouterConfigurator with
+            com.guicedee.examples.auth.otp.OtpAuthExample;
 }

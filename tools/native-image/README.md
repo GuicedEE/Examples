@@ -110,3 +110,27 @@ its build-time `GuiceNativeConfiguration`.
 
 The `native` Maven profile invokes `native-image` on the module path. The Guice injector, startup
 hook, and HTTP server are created when the executable runs.
+
+## Shared build inputs and per-example evidence
+
+Family builds can use the same pinned framework repository and GraalVM installation.
+Use a clean Examples checkout and a separate evidence directory per target. With the
+candidate artifacts installed, the following example records the resolved application,
+SDK and dependency JAR hashes, generated source hashes, native arguments and executable hash.
+
+```sh
+mkdir -p evidence/inject
+python3 -B tools/native-image/check-inventory.py
+python3 -B tools/native-image/build.py Inject/NativeImage \
+  --inputs-file evidence/inject/inputs.json \
+  --native-option=--exact-reachability-metadata=com.guicedee.examples \
+  --native-option=--verbose > evidence/inject/build.log 2>&1
+tar -C Inject/NativeImage/target/native-image -czf evidence/inject/linux-x86_64.tar.gz .
+```
+
+Repeat with `Rest/NativeImage` in its own directory for the HTTP control. Publish
+the archive, inputs, build log and workload result together. The archive preserves
+executable permissions and accompanying libraries. The manifest uses `${BUILD_DIR}`
+for the temporary build directory and `${EXAMPLES}` for the checkout root. Run each
+fixture with its own temporary directory and runtime configuration. Record the
+observed response or output, process exit and fixture cleanup with that target.

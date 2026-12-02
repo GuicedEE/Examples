@@ -5,7 +5,9 @@ named clients. The fields declare only `/products` and `/availability`. The exam
 the catalog once, calls both endpoints, and closes the Guiced context.
 
 The default run starts a catalog fixture on an ephemeral loopback port and prints
-`Products: Notebook` and `Availability: In stock`. Set `CATALOG_API_URL` to an absolute HTTP
+`Products: Notebook` and `Availability: In stock`. At shutdown the example unregisters
+the service and verifies that looking it up by name reports it missing.
+Set `CATALOG_API_URL` to an absolute HTTP
 base URL, such as `http://localhost:9000/api`, to call a different catalog that serves those
 two relative paths.
 

@@ -12,6 +12,7 @@ import io.vertx.core.MultiMap
 import io.vertx.core.json.JsonObject
 import kotlinx.coroutines.*
 import java.net.URI
+import java.net.ConnectException
 import java.net.http.*
 import java.time.Duration
 import java.util.concurrent.CompletableFuture
@@ -37,8 +38,25 @@ class Verification(module: String, extra: Map<String, String> = emptyMap()) : Au
             ExampleBoot.await(IGuiceContext.instance().loadingFinished)
             check(IGuiceContext.get(Settings::class.java).label == "Verified Kotlin")
             check(IGuiceContext.get(Settings::class.java).workDelay == 35L)
+            waitForListener()
             checkHealth()
         } catch (error: Throwable) { close(); throw error }
+    }
+
+    private fun waitForListener() {
+        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
+        while (System.nanoTime() < deadline) {
+            if ((ServerCapture.server?.actualPort() ?: 0) > 0) {
+                try {
+                    check(request("/health/live").statusCode() == 200)
+                    return
+                } catch (_: ConnectException) {
+                    // The asynchronous HTTP bind can finish after Guice startup.
+                }
+            }
+            Thread.sleep(25)
+        }
+        error("The HTTP listener did not start")
     }
 
     fun request(path: String, body: String? = null, traceparent: String? = null): HttpResponse<String> {

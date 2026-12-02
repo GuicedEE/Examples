@@ -1,5 +1,10 @@
 {
   "reflection": [
+    {
+      "type": "com.guicedee.examples.representations.RepresentationsExample$Contact",
+      "methods": [{"name": "<init>", "parameterTypes": []}],
+      "fields": [{"name": "name"}, {"name": "email"}]
+    },
     {"type": "org.apache.xmlbeans.metadata.system.sXMLCONFIG.TypeSystemHolder", "fields": [{"name": "typeSystem"}]},
     {"type": "org.apache.xmlbeans.metadata.system.sXMLLANG.TypeSystemHolder", "fields": [{"name": "typeSystem"}]},
     {"type": "org.apache.xmlbeans.metadata.system.sXMLSCHEMA.TypeSystemHolder", "fields": [{"name": "typeSystem"}]},

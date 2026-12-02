@@ -8,4 +8,7 @@ module com.guicedee.examples.auth.jwt {
     opens com.guicedee.examples.auth.jwt to
             com.google.guice,
             tools.jackson.databind;
+
+    provides com.guicedee.client.services.IGuiceDiscovery with com.guicedee.examples.auth.jwt.JwtAuthExample.Discovery;
+    provides com.guicedee.vertx.web.spi.VertxRouterConfigurator with com.guicedee.examples.auth.jwt.JwtAuthExample;
 }

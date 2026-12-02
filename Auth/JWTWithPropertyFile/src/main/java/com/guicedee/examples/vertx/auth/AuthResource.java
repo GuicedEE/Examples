@@ -2,11 +2,9 @@ package com.guicedee.examples.vertx.auth;
 
 import com.google.inject.Inject;
 import io.vertx.core.json.JsonObject;
-import io.vertx.ext.auth.JWTOptions;
 import io.vertx.ext.auth.authentication.UsernamePasswordCredentials;
 import io.vertx.ext.auth.jwt.JWTAuth;
 import io.vertx.ext.auth.properties.PropertyFileAuthentication;
-import io.vertx.ext.auth.properties.PropertyFileAuthorization;
 import jakarta.annotation.security.PermitAll;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.ws.rs.*;
@@ -29,12 +27,9 @@ public class AuthResource {
     @Inject
     private PropertyFileAuthentication propertyAuth;
 
-    @Inject
-    private PropertyFileAuthorization propertyAuthz;
-
     /**
-     * Login endpoint — validates username/password against the property file,
-     * then issues a JWT token with the user's roles embedded.
+     * Validates credentials against the property file and issues a JWT.
+     * Protected routes resolve the current roles from the property file.
      */
     @POST
     @Path("/login")
@@ -48,23 +43,14 @@ public class AuthResource {
         String password = body.password();
 
         try {
-            var user = propertyAuth
+            propertyAuth
                     .authenticate(new UsernamePasswordCredentials(username, password))
                     .toCompletionStage()
                     .toCompletableFuture()
                     .join();
 
-            // Load authorizations so we can embed roles in the token
-            propertyAuthz
-                    .getAuthorizations(user)
-                    .toCompletionStage()
-                    .toCompletableFuture()
-                    .join();
-
-            // Generate JWT
             String token = jwtAuth.generateToken(
-                    new JsonObject().put("sub", username).put("name", username),
-                    new JWTOptions().setAlgorithm("HS256"));
+                    new JsonObject().put("sub", username).put("username", username).put("name", username));
 
             return Response.ok(Map.of("token", token, "type", "Bearer")).build();
         } catch (Exception e) {

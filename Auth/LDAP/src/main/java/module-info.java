@@ -8,4 +8,7 @@ module com.guicedee.examples.auth.ldap {
     opens com.guicedee.examples.auth.ldap to
             com.google.guice,
             tools.jackson.databind;
+
+    provides com.guicedee.client.services.IGuiceDiscovery with com.guicedee.examples.auth.ldap.LdapAuthExample.Discovery;
+    provides com.guicedee.vertx.web.spi.VertxRouterConfigurator with com.guicedee.examples.auth.ldap.LdapAuthExample;
 }

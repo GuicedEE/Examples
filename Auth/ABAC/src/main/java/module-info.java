@@ -9,4 +9,7 @@ module com.guicedee.examples.auth.abac {
     opens com.guicedee.examples.auth.abac to
             com.google.guice,
             tools.jackson.databind;
+
+    provides com.guicedee.client.services.IGuiceDiscovery with com.guicedee.examples.auth.abac.AbacAuthExample.Discovery;
+    provides com.guicedee.vertx.web.spi.VertxRouterConfigurator with com.guicedee.examples.auth.abac.AbacAuthExample;
 }

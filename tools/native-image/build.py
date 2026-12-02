@@ -2,6 +2,7 @@
 """Build a modular native executable from a Guiced example."""
 
 import argparse
+import hashlib
 from pathlib import Path
 import json
 import os
@@ -103,7 +104,15 @@ def example_launchers():
     return launchers
 
 
-def build(example, app, launcher, native_options):
+def file_digest(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def build(example, app, launcher, native_options, inputs_file=None):
     module, _ = launcher.split("/")
     source_pom = pom(app / "pom.xml")
     artifact = source_pom.findtext("artifactId")
@@ -160,6 +169,16 @@ def build(example, app, launcher, native_options):
             encoding="utf-8",
         )
         subprocess.run([str(native_image), f"@{argfile}"], check=True, cwd=EXAMPLES)
+        if inputs_file is not None:
+            inputs = {
+                "target": example,
+                "launcher": launcher,
+                "arguments": [arg.replace(str(scratch), "${BUILD_DIR}").replace(str(EXAMPLES), "${EXAMPLES}") for arg in arguments],
+                "jars": {jar.name: file_digest(jar) for jar in [application, sdk, *dependencies]},
+                "generated_sources": {path.name: file_digest(path) for path in sorted(scratch.glob("*.java"))},
+                "executable_sha256": file_digest(executable),
+            }
+            inputs_file.write_text(json.dumps(inputs, indent=2) + "\n", encoding="utf-8")
         for sidecar in scratch.iterdir():
             if sidecar.suffix in {".so", ".dll", ".dylib"}:
                 sidecar.replace(output / sidecar.name)
@@ -479,6 +498,7 @@ def main():
     parser.add_argument("example", nargs="?", metavar="SERVICE/EXAMPLE")
     parser.add_argument("--list", action="store_true", help="list the native build targets")
     parser.add_argument("--native-option", action="append", default=[], help="pass a flag to native-image")
+    parser.add_argument("--inputs-file", type=Path, help="write resolved build inputs and the executable SHA-256 as JSON")
     args = parser.parse_args()
     if args.list:
         print(*examples, sep="\n")
@@ -488,7 +508,7 @@ def main():
         if application not in examples:
             parser.error(f"unknown example {args.example!r}; use --list for supported targets")
         try:
-            build(args.example, EXAMPLES / application, examples[application], args.native_option)
+            build(args.example, EXAMPLES / application, examples[application], args.native_option, args.inputs_file)
         except subprocess.CalledProcessError as failure:
             parser.exit(failure.returncode, f"{args.example}: {Path(failure.cmd[0]).name} failed (exit {failure.returncode}).\n")
         except (OSError, ValueError) as failure:

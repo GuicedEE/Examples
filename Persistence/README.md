@@ -12,4 +12,4 @@
 | [Oracle](Oracle/) · [jlink](Oracle/JLink/) | Configure reactive persistence for Oracle Database |
 | [Redis](Redis/) · [jlink](Redis/JLink/) | Connect to Redis using standalone, Sentinel, cluster, or TLS configuration |
 
-Start the database for the example you select. The Java [Basic](Basic/) example defaults to PostgreSQL at `localhost:5432/exampledb`. Set `DB_URL`, `DB_USER`, and `DB_PASSWORD` to override its connection.
+Start the database for the example you select. The Java [Basic](Basic/) example defaults to PostgreSQL at `localhost:5432/exampledb`. Basic, Db2, SQL Server, MySQL, and Oracle use `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` for their reactive connection pools. If you set `DB_URL` for the persistence unit, point it at the same database.

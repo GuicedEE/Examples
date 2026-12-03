@@ -1,0 +1,9 @@
+{
+  "reflection": [
+    { "type": "javax.cache.Caching" },
+    { "type": "javax.cache.configuration.CompleteConfiguration" },
+    { "type": "javax.cache.integration.CacheLoaderException" },
+    { "type": "javax.cache.integration.CacheWriterException" },
+    { "type": "javax.cache.processor.EntryProcessorException" }
+  ]
+}

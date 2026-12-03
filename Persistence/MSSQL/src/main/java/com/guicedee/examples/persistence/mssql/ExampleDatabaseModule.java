@@ -1,5 +1,6 @@
 package com.guicedee.examples.persistence.mssql;
 
+import com.guicedee.client.Environment;
 import com.guicedee.persistence.DatabaseModule;
 import com.guicedee.persistence.ConnectionBaseInfo;
 import com.guicedee.persistence.implementations.sqlserver.SqlServerConnectionBaseInfo;
@@ -21,10 +22,10 @@ public class ExampleDatabaseModule extends DatabaseModule<ExampleDatabaseModule>
     protected ConnectionBaseInfo getConnectionBaseInfo(PersistenceUnitDescriptor unit, Properties properties) {
         return new SqlServerConnectionBaseInfo()
                 .setTrustServerCertificate(true)
-                .setServerName("localhost")
-                .setPort("1433")
-                .setDatabaseName("exampledb")
-                .setUsername("sa")
-                .setPassword("YourStrong!Passw0rd");
+                .setServerName(Environment.getSystemPropertyOrEnvironment("DB_HOST", "localhost"))
+                .setPort(Environment.getSystemPropertyOrEnvironment("DB_PORT", "1433"))
+                .setDatabaseName(Environment.getSystemPropertyOrEnvironment("DB_NAME", "exampledb"))
+                .setUsername(Environment.getSystemPropertyOrEnvironment("DB_USER", "sa"))
+                .setPassword(Environment.getSystemPropertyOrEnvironment("DB_PASSWORD", "YourStrong!Passw0rd"));
     }
 }

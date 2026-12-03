@@ -13,6 +13,7 @@ import com.guicedee.nativeimage.GuiceNativeRegistration;
 import io.smallrye.mutiny.Uni;
 
 import java.lang.reflect.Method;
+import java.util.Arrays;
 import java.util.List;
 
 @GuiceOptions(discoveryMode = GuiceOptions.DiscoveryMode.SPI)
@@ -20,6 +21,12 @@ public final class InjectExample {
     public static void main(String[] args) {
         GuiceApplication.run(InjectExample.class);
         try {
+            if (Arrays.asList(args).contains("--scan-probe")) {
+                if (IGuiceContext.instance().getScanResult() == null) {
+                    throw new IllegalStateException("Expected a ClassGraph scan result");
+                }
+                System.out.println("[discovery] JVM ClassGraph scan completed");
+            }
             Greeter greeter = IGuiceContext.get(Greeter.class);
             if (greeter != IGuiceContext.get(Greeter.class)) {
                 throw new IllegalStateException("Expected the same scoped Greeter on both lookups");
@@ -55,8 +62,13 @@ public final class InjectExample {
     public static final class StartupHook implements IGuicePostStartup<StartupHook> {
         @Override
         public List<Uni<Boolean>> postLoad() {
-            System.out.println("[PostStartup] Guiced injector is ready!");
+            System.out.println("[PostStartup] Guiced is ready!");
             return List.of(Uni.createFrom().item(true));
+        }
+
+        @Override
+        public Integer sortOrder() {
+            return Integer.MAX_VALUE;
         }
     }
 

@@ -6,7 +6,7 @@ The rows below include the 65 applications from the original inventory and subse
 
 - **Shared** uses [the native build helper](README.md). **Shared + Maven profile** also has the dedicated `-Pnative` build described in the guide.
 - **Application** links the application and its resolved modules into the jlink image. **External** links the JDK and loads the application and dependencies from the packaged module path. **+ Moditect** means the application POM also declares a Moditect build.
-- All execution modes below are declared at the candidate revision and pending fresh build and execution evidence. [Historical Kotlin JVM and jlink evidence](../../Kotlin/VALIDATION.md) covers an earlier revision and toolchain. Verification issues own the executable hashes and launch evidence.
+- All 67 targets have Linux x86_64 Native Image and linked JVM runtime receipts. The dated runs cover successive component and example revisions. Each row in the [catalog sign-off](https://github.com/GuicedEE/Examples/issues/14#issuecomment-7377144842) links its verification and both artifact hashes.
 
 ## Runnable examples
 
@@ -121,12 +121,12 @@ The [DevSuite runtime profiles](https://github.com/GuicedEE/DevelopmentSuite/blo
 | `GuicedEE/service-discovery` | ServiceDiscovery/Consul selects and uses a configured Vert.x service resolver. |
 | `GuicedEE/consul-service-resolver` | ServiceDiscovery/Consul makes an HTTP call by logical name. The fall-back scenario belongs to #83. |
 | `GuicedEE/runtime-autoconfigure` | ServiceDiscovery/Consul has a synthetic Cloud Run detection path. The enabled/disabled scenario belongs to #81. |
-| `GuicedEE/service-registry` | RestClient/ReusableUrls, OpenAPI/DocumentMerge and ServiceDiscovery/Consul cover registration, listing peer documents and URL lookup. The missing-name assertion belongs to #82. |
+| `GuicedEE/service-registry` | RestClient/ReusableUrls, OpenAPI/DocumentMerge and ServiceDiscovery/Consul cover registration, listing peer documents and URL lookup. The Consul fixture verifies a missing name and concurrent registry isolation. [Runtime receipt](https://github.com/GuicedEE/ServiceRegistry/issues/1#issuecomment-7377065167) |
 | `GuicedEE/mcp` | MCP/HTTP uses a locally built server snapshot to exercise a loopback session and the echo tool. |
 
 The reactor also contains 28 parent/aggregator POMs and [Kotlin/Support](../../Kotlin/Support/README.md), which is a library for the coroutine examples. Metrics/Kotlin is both a support library and a runnable target. BOMs and library-only service wrappers are exercised through consumers, with individual acceptance in [the DevelopmentSuite scope ledger issue](https://github.com/GuicedEE/DevelopmentSuite/issues/19) and [service-wrapper checks](https://github.com/GuicedEE/Services/issues/165). DevSuite ships separate website, benchmarking, IDE and release tooling. MicroProfile certification is tracked in [the MicroProfile TCK project](https://github.com/orgs/GuicedEE/projects/7).
 
-## Catalog gaps and follow-up
+## Follow-up identified at the original inventory
 
 | Capability | Baseline evidence and required work | Catalog blocker |
 | --- | --- | --- |
@@ -151,12 +151,12 @@ python3 tools/native-image/build.py --list
 python3 -B tools/native-image/check-inventory.py
 ```
 
-The registry lists all 65 target paths in the table. The source check reconciles them with the Maven reactor, jlink sibling POMs, JPMS descriptors, launch classes and README references.
+The registry lists all 67 target paths in the table. The source check reconciles them with the Maven reactor, jlink sibling POMs, JPMS descriptors, launch classes and README references.
 
 ```text
-Reconciled 65 targets, runnable POMs, main classes, READMEs and jlink siblings.
-Maven reactor: 159 projects.
-jlink: 61 application-linked, 4 external-module, 37 additional Moditect builds.
+Reconciled 67 targets, runnable POMs, main classes, READMEs and jlink siblings.
+Maven reactor: 163 projects.
+jlink: 63 application-linked, 4 external-module, 38 additional Moditect builds.
 ```
 
 The runtime table covers all 35 subprojects from the pinned DevSuite `guicedee` and `guicedee-native` profiles plus the MCP gitlink. [Pinned DevSuite POM](https://github.com/GuicedEE/DevelopmentSuite/blob/bc2013f7dab9e2494e4901a49669deee526694fe/pom.xml)

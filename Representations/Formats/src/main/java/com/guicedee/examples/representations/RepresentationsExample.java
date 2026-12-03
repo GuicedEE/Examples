@@ -7,11 +7,15 @@ import jakarta.xml.bind.annotation.XmlAccessType;
 import jakarta.xml.bind.annotation.XmlAccessorType;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import tools.jackson.core.JacksonException;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 
 public final class RepresentationsExample {
+    private static final String CONTACT_NAMESPACE = "urn:guiced:examples:contacts";
+
     public static void main(String[] args) throws Exception {
         Contact contact = new Contact();
         contact.name = "Alice";
@@ -20,6 +24,10 @@ public final class RepresentationsExample {
         String json = contact.toJson(true);
         String xml = contact.toXml();
         verify(contact, IJsonRepresentation.From(json, Contact.class));
+        verifyMalformedJsonIsRejected();
+        if (!xml.contains(CONTACT_NAMESPACE)) {
+            throw new IllegalStateException("XML did not contain the contact namespace");
+        }
         verify(contact, contact.fromXml(xml, Contact.class));
 
         var output = new ByteArrayOutputStream();
@@ -30,15 +38,36 @@ public final class RepresentationsExample {
             headers.createCell(1).setCellValue("email");
             var row = sheet.createRow(1);
             row.createCell(0).setCellValue(contact.name);
-            row.createCell(1).setCellValue(contact.email);
+            var email = row.createCell(1);
+            email.setCellValue(contact.email);
+            var text = workbook.createCellStyle();
+            text.setDataFormat(workbook.createDataFormat().getFormat("@"));
+            email.setCellStyle(text);
             workbook.write(output);
         }
-        var contacts = contact.fromExcel(new ByteArrayInputStream(output.toByteArray()), Contact.class, "Contacts");
+        byte[] spreadsheet = output.toByteArray();
+        try (var reopened = new XSSFWorkbook(new ByteArrayInputStream(spreadsheet))) {
+            var email = reopened.getSheet("Contacts").getRow(1).getCell(1);
+            if (!"@".equals(email.getCellStyle().getDataFormatString())) {
+                throw new IllegalStateException("The email cell did not retain its text format");
+            }
+        }
+        var contacts = contact.fromExcel(new ByteArrayInputStream(spreadsheet), Contact.class, "Contacts");
         verify(contact, contacts.getFirst());
 
         System.out.println(json);
         System.out.println(xml);
         System.out.println("Spreadsheet contact: " + contacts.getFirst().email);
+        System.out.println("REPRESENTATIONS_OK");
+    }
+
+    private static void verifyMalformedJsonIsRejected() throws IOException {
+        try {
+            IJsonRepresentation.From("invalid JSON", Contact.class);
+        } catch (JacksonException expected) {
+            return;
+        }
+        throw new IllegalStateException("Malformed JSON should be rejected");
     }
 
     private static void verify(Contact expected, Contact actual) {
@@ -47,7 +76,7 @@ public final class RepresentationsExample {
         }
     }
 
-    @XmlRootElement
+    @XmlRootElement(namespace = CONTACT_NAMESPACE)
     @XmlAccessorType(XmlAccessType.FIELD)
     public static final class Contact
             implements IJsonRepresentation<Contact>, IXmlRepresentation<Contact>, IExcelRepresentation {

@@ -1,6 +1,7 @@
 module com.guicedee.examples.persistence.db2 {
     requires com.guicedee.guicedinjection;
     requires transitive com.guicedee.persistence;
+    requires io.vertx.sql.client.db2;
 
     exports com.guicedee.examples.persistence.db2;
     exports com.guicedee.examples.persistence.db2.entities;

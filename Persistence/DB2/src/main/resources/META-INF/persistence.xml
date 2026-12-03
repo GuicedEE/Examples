@@ -8,7 +8,7 @@
                       value="${DB_URL:jdbc:db2://localhost:50000/example}"/>
             <property name="jakarta.persistence.jdbc.user" value="${DB_USER:db2inst1}"/>
             <property name="jakarta.persistence.jdbc.password" value="${DB_PASSWORD:examplepassword}"/>
-            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.hbm2ddl.auto" value="none"/>
             <property name="hibernate.show_sql" value="true"/>
         </properties>
     </persistence-unit>

@@ -11,8 +11,9 @@ import com.guicedee.guicedinjection.GuiceApplication;
 import com.google.inject.Inject;
 import com.google.inject.name.Named;
 
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Demonstrates serial port connectivity with @Named CerialPortConnection injection.
@@ -22,43 +23,67 @@ import java.time.temporal.ChronoUnit;
  * stop bits, and flow control. Includes automatic reconnect with exponential backoff.
  */
 public class CerialExample {
+    private static final String GREETING = "Hello, device!";
     @Inject
     @Named("1")
     @SuppressWarnings("rawtypes")
     private CerialPortConnection connection;
 
     public void connectAndSend() {
-        CerialPortConnection<?> serial = connection;
-        serial.setBaudRate(BaudRate.$9600)
-                .setDataBits(DataBits.$8)
-                .setParity(Parity.None)
-                .setStopBits(StopBits.$1)
-                .setFlowControl(FlowControl.None);
-
-        // Register a read callback
+        CerialPortConnection<?> serial = configurePort();
         serial.setComPortRead((data, port) -> {
-            String message = new String(data).trim();
+            String message = new String(data, StandardCharsets.UTF_8).trim();
             System.out.println("Received from serial port: " + message);
         });
 
         serial.connect();
-        serial.write("Hello, device!");
+        serial.write(GREETING);
     }
 
-    public static void main(String[] args) {
-        LocalDateTime startTime = LocalDateTime.now();
+    private CerialPortConnection<?> configurePort() {
+        CerialPortConnection<?> serial = connection;
+        return serial.setBaudRate(BaudRate.$9600)
+                .setDataBits(DataBits.$8)
+                .setParity(Parity.None)
+                .setStopBits(StopBits.$1)
+                .setFlowControl(FlowControl.None);
+    }
 
+    private void verifyExchange() throws Exception {
+        var response = new CompletableFuture<String>();
+        var serial = configurePort();
+        serial.setComPortRead((data, port) -> response.complete(new String(data, StandardCharsets.UTF_8).trim()));
+        try {
+            serial.connect();
+            serial.write(GREETING);
+            String received = response.get(10, TimeUnit.SECONDS);
+            if (!("ACK: " + GREETING).equals(received)) {
+                throw new IllegalStateException("Unexpected serial reply: " + received);
+            }
+        } finally {
+            serial.disconnect();
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
         GuiceApplication.run(() -> {
             IGuiceContext.registerModule("com.guicedee.examples.cerial.basic");
             IGuiceContext.getContext().getConfig().setServiceLoadWithClassPath(true);
         });
 
-        LocalDateTime endTime = LocalDateTime.now();
-        System.out.println("Cerial example started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
-
-        CerialExample example = IGuiceContext.get(CerialExample.class);
-        // Uncomment to connect (requires a serial device on port 1):
-        // example.connectAndSend();
-        System.out.println("Cerial port connection configured. Uncomment connectAndSend() to test with hardware.");
+        boolean exchange = args.length == 1 && "--exchange".equals(args[0]);
+        try {
+            CerialExample example = IGuiceContext.get(CerialExample.class);
+            if (exchange) {
+                example.verifyExchange();
+            } else {
+                System.out.println("Cerial port connection configured. Run with --exchange to verify a serial fixture.");
+            }
+        } finally {
+            IGuiceContext.instance().destroy();
+        }
+        if (exchange) {
+            System.out.println("CERIAL_EXCHANGE_OK");
+        }
     }
 }

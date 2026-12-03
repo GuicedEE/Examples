@@ -1,6 +1,7 @@
 module com.guicedee.examples.persistence.oracle {
     requires com.guicedee.guicedinjection;
     requires transitive com.guicedee.persistence;
+    requires io.vertx.sql.client.oracle;
 
     exports com.guicedee.examples.persistence.oracle;
     exports com.guicedee.examples.persistence.oracle.entities;

@@ -26,9 +26,14 @@ public class CDIExample {
         LocalDateTime endTime = LocalDateTime.now();
         System.out.println("Started in " + ChronoUnit.MILLIS.between(startTime, endTime) + "ms");
 
-        CDIExample example = IGuiceContext.get(CDIExample.class);
-        System.out.println(example.greetingService.greet("World"));
-
-        IGuiceContext.instance().destroy();
+        try {
+            CDIExample example = IGuiceContext.get(CDIExample.class);
+            if (example.greetingService != IGuiceContext.get(GreetingService.class)) {
+                throw new IllegalStateException("Expected the injected application-scoped greeting service to be reused");
+            }
+            System.out.println(example.greetingService.greet("World"));
+        } finally {
+            IGuiceContext.instance().destroy();
+        }
     }
 }

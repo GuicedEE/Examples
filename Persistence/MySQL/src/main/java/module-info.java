@@ -1,6 +1,7 @@
 module com.guicedee.examples.persistence.mysql {
     requires com.guicedee.guicedinjection;
     requires transitive com.guicedee.persistence;
+    requires io.vertx.sql.client.mysql;
 
     exports com.guicedee.examples.persistence.mysql;
     exports com.guicedee.examples.persistence.mysql.entities;

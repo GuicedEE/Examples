@@ -25,7 +25,9 @@ def reactor_projects():
             continue
         descriptor = pom(directory / "pom.xml")
         projects[directory] = descriptor
-        for element in descriptor.findall("modules/module") + descriptor.findall("subprojects/subproject"):
+        modules = (descriptor.findall("modules/module") + descriptor.findall("subprojects/subproject")
+                   + descriptor.findall("profiles/profile/modules/module"))
+        for element in modules:
             pending.append((directory / element.text).resolve())
     return projects
 

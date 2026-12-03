@@ -25,6 +25,8 @@
         <module>Client/JLink</module>
         <module>Queues</module>
         <module>Queues/JLink</module>
+        <module>JCache</module>
+        <module>JCache/JLink</module>
     </modules>
 
 </project>

@@ -5,6 +5,7 @@ module com.guicedee.examples.servicediscovery {
     requires com.guicedee.consul.resolver;
     requires com.guicedee.service.registry;
     requires com.guicedee.runtime.autoconfigure;
+    requires tools.jackson.databind;
 
     opens com.guicedee.examples.servicediscovery to
             com.google.guice;

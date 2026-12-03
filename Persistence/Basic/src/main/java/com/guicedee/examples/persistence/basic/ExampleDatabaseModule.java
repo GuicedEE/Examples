@@ -21,9 +21,9 @@ public class ExampleDatabaseModule extends DatabaseModule<ExampleDatabaseModule>
     @Override
     protected ConnectionBaseInfo getConnectionBaseInfo(PersistenceUnitDescriptor unit, Properties properties) {
         return new PostgresConnectionBaseInfo()
-                .setServerName("localhost")
-                .setPort("5432")
-                .setDatabaseName("exampledb")
+                .setServerName(Environment.getSystemPropertyOrEnvironment("DB_HOST", "localhost"))
+                .setPort(Environment.getSystemPropertyOrEnvironment("DB_PORT", "5432"))
+                .setDatabaseName(Environment.getSystemPropertyOrEnvironment("DB_NAME", "exampledb"))
                 .setUsername(Environment.getSystemPropertyOrEnvironment("DB_USER", "exampleuser"))
                 .setPassword(Environment.getSystemPropertyOrEnvironment("DB_PASSWORD", "examplepassword"));
     }

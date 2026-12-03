@@ -13,6 +13,7 @@ import io.vertx.core.http.HttpHeaders;
 import io.vertx.core.http.HttpMethod;
 import io.vertx.core.http.RequestOptions;
 import io.vertx.ext.web.Router;
+import io.vertx.ext.web.RoutingContext;
 import io.vertx.serviceresolver.ServiceAddress;
 
 @CloudRuntimeOptions
@@ -38,24 +39,30 @@ public final class DiscoveryExample implements VertxRouterConfigurator<Discovery
     public Router builder(Router router) {
         router.get("/hello").handler(ctx -> ctx.end("Hello from a Consul-discovered service!"));
         router.get("/registry").handler(ctx -> ctx.end(ServiceRegistry.url("discovery-example")));
-        router.get("/discover").handler(ctx -> {
-            var client = ctx.vertx()
-                    .httpClientBuilder()
-                    .withAddressResolver(ServiceResolverRegistry.resolveForClass(DiscoveryExample.class))
-                    .build();
-            var request = new RequestOptions()
-                    .setMethod(HttpMethod.GET)
-                    .setURI("/hello")
-                    .setServer(ServiceAddress.of("discovery-example"))
-                    .setTimeout(5000)
-                    .putHeader(HttpHeaders.HOST, "discovery-example");
-            client.request(request)
-                    .compose(outbound -> outbound.send())
-                    .compose(response -> response.body())
-                    .onSuccess(ctx::end)
-                    .onFailure(failure -> ctx.fail(502, failure))
-                    .onComplete(ignored -> client.close());
-        });
+        router.get("/registry/:name").handler(ctx -> ServiceRegistry.get(ctx.pathParam("name"))
+                .ifPresentOrElse(entry -> ctx.end(entry.url()),
+                        () -> ctx.response().setStatusCode(404).end("Service not registered")));
+        router.get("/discover").handler(ctx -> discover(ctx, "discovery-example"));
+        router.get("/discover/node-address").handler(ctx -> discover(ctx, "discovery-node-address"));
         return router;
+    }
+
+    private void discover(RoutingContext ctx, String serviceName) {
+        var client = ctx.vertx()
+                .httpClientBuilder()
+                .withAddressResolver(ServiceResolverRegistry.resolveForClass(DiscoveryExample.class))
+                .build();
+        var request = new RequestOptions()
+                .setMethod(HttpMethod.GET)
+                .setURI("/hello")
+                .setServer(ServiceAddress.of(serviceName))
+                .setTimeout(5000)
+                .putHeader(HttpHeaders.HOST, serviceName);
+        client.request(request)
+                .compose(outbound -> outbound.send())
+                .compose(response -> response.body())
+                .onSuccess(ctx::end)
+                .onFailure(failure -> ctx.fail(502, failure))
+                .onComplete(ignored -> client.close());
     }
 }

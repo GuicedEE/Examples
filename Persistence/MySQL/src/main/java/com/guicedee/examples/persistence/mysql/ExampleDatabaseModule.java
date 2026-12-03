@@ -1,5 +1,6 @@
 package com.guicedee.examples.persistence.mysql;
 
+import com.guicedee.client.Environment;
 import com.guicedee.persistence.DatabaseModule;
 import com.guicedee.persistence.ConnectionBaseInfo;
 import com.guicedee.persistence.implementations.mysql.MySqlConnectionBaseInfo;
@@ -20,10 +21,10 @@ public class ExampleDatabaseModule extends DatabaseModule<ExampleDatabaseModule>
     @Override
     protected ConnectionBaseInfo getConnectionBaseInfo(PersistenceUnitDescriptor unit, Properties properties) {
         return new MySqlConnectionBaseInfo()
-                .setServerName("localhost")
-                .setPort("3306")
-                .setDatabaseName("exampledb")
-                .setUsername("exampleuser")
-                .setPassword("examplepassword");
+                .setServerName(Environment.getSystemPropertyOrEnvironment("DB_HOST", "localhost"))
+                .setPort(Environment.getSystemPropertyOrEnvironment("DB_PORT", "3306"))
+                .setDatabaseName(Environment.getSystemPropertyOrEnvironment("DB_NAME", "exampledb"))
+                .setUsername(Environment.getSystemPropertyOrEnvironment("DB_USER", "exampleuser"))
+                .setPassword(Environment.getSystemPropertyOrEnvironment("DB_PASSWORD", "examplepassword"));
     }
 }

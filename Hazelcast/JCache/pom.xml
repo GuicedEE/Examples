@@ -1,0 +1,90 @@
+<project xmlns="http://maven.apache.org/POM/4.1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 http://maven.apache.org/xsd/maven-4.1.0.xsd">
+    <modelVersion>4.1.0</modelVersion>
+    <parent>
+        <groupId>guiced.net.examples</groupId>
+        <artifactId>examples-parent</artifactId>
+        <version>2.7.0-SNAPSHOT</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+    <packaging>jar</packaging>
+    <groupId>guiced.net.examples</groupId>
+    <artifactId>hazelcast-jcache-example</artifactId>
+    <version>2.7.0-SNAPSHOT</version>
+
+
+    <url>https://github.com/GuicedEE/Examples</url>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>25</maven.compiler.release>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>guiced.net</groupId>
+            <artifactId>inject</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>guiced.net</groupId>
+            <artifactId>vertx</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>guiced.net</groupId>
+            <artifactId>hazelcast</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>guiced.net</groupId>
+            <artifactId>native-image</artifactId>
+        </dependency>
+    </dependencies>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>guiced.net</groupId>
+                <artifactId>bom</artifactId>
+                <version>${guiced.version}</version>
+                <scope>import</scope>
+                <type>pom</type>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.moditect</groupId>
+                <artifactId>moditect-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>add-module-infos</id>
+                        <phase>none</phase>
+                        <configuration combine.self="override"><skip>true</skip></configuration>
+                    </execution>
+                    <execution>
+                        <id>create-runtime-image</id>
+                        <phase>${examples.runtimeImagePhase}</phase>
+                        <goals><goal>create-runtime-image</goal></goals>
+                        <configuration>
+                            <modulePath>
+                                <path>${examples.runtimeDependencyDirectory}</path>
+                                <path>${project.build.directory}/${project.build.finalName}.jar</path>
+                            </modulePath>
+                            <modules><module>com.guicedee.examples.hazelcast.jcache</module></modules>
+                            <jarInclusionPolicy>NONE</jarInclusionPolicy>
+                            <launcher>
+                                <name>hazelcast-jcache-example</name>
+                                <module>com.guicedee.examples.hazelcast.jcache/com.guicedee.examples.hazelcast.jcache.HazelcastJCacheExample</module>
+                            </launcher>
+                            <noHeaderFiles>true</noHeaderFiles>
+                            <noManPages>true</noManPages>
+                            <stripDebug>true</stripDebug>
+                            <outputDirectory>${examples.runtimeImageDirectory}</outputDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

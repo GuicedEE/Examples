@@ -188,6 +188,13 @@ exec "$image_dir/bin/java" --module-path "$image_dir/modules" -m "${examples.jli
 
     <profiles>
         <profile>
+            <id>mcp-example</id>
+            <modules>
+                <module>MCP/HTTP</module>
+                <module>MCP/HTTP/JLink</module>
+            </modules>
+        </profile>
+        <profile>
             <id>native-example-dependencies</id>
             <properties>
                 <examples.runtimeImagePhase>none</examples.runtimeImagePhase>

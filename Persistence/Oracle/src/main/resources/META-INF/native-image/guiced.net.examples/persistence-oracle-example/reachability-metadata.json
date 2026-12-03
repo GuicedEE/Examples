@@ -1,0 +1,20 @@
+{
+  "reflection": [
+    {
+      "type": "org.hibernate.dialect.type.internal.OracleArrayJdbcTypeConstructor",
+      "methods": [{"name": "<init>", "parameterTypes": []}]
+    },
+    {
+      "type": "org.hibernate.dialect.type.internal.OracleNestedTableJdbcTypeConstructor",
+      "methods": [{"name": "<init>", "parameterTypes": []}]
+    },
+    {
+      "type": "org.hibernate.dialect.type.internal.OracleStructJdbcType",
+      "methods": [{"name": "<init>", "parameterTypes": []}]
+    },
+    {
+      "type": "org.hibernate.id.enhanced.SequenceStyleGenerator",
+      "methods": [{"name": "<init>", "parameterTypes": []}]
+    }
+  ]
+}

@@ -116,7 +116,7 @@ The [DevSuite runtime profiles](https://github.com/GuicedEE/DevelopmentSuite/blo
 | `GuicedEE/metrics` | Metrics/Basic covers scraping. Metrics/Kotlin and the Kotlin API examples cover completion metrics. |
 | `GuicedEE/telemetry` | Telemetry/Basic covers annotation-to-OTLP export. Kotlin integrations exercise context and trace propagation. |
 | `GuicedEE/mailclient` | MailClient/Basic and MailClient/Kotlin exercise SMTP delivery. |
-| `GuicedEE/cerial` | Cerial/Basic exercises named port injection. Its target verification includes the outstanding I/O fixture. |
+| `GuicedEE/cerial` | Cerial/Basic resolves a named port and exchanges a message and acknowledgment in `--exchange` mode. |
 | `GuicedEE/consul` | ServiceDiscovery/Consul registers a local service and its readiness check. |
 | `GuicedEE/service-discovery` | ServiceDiscovery/Consul selects and uses a configured Vert.x service resolver. |
 | `GuicedEE/consul-service-resolver` | ServiceDiscovery/Consul makes an HTTP call by logical name. The fall-back scenario belongs to #83. |
@@ -135,7 +135,7 @@ The reactor also contains 28 parent/aggregator POMs and [Kotlin/Support](../../K
 | Consul service resolver | Extend ServiceDiscovery/Consul. It already resolves a live service through disposable Consul. Add the fallback assertion. | [#83](https://github.com/GuicedEE/Examples/issues/83) via [#12](https://github.com/GuicedEE/Examples/issues/12) |
 | MCP tool invocation | Build the pinned server snapshot described in MCP/HTTP and verify its native and linked launchers. | [#84](https://github.com/GuicedEE/Examples/issues/84) and [GuicedEE/mcp #1](https://github.com/GuicedEE/mcp/issues/1) via [#13](https://github.com/GuicedEE/Examples/issues/13) |
 | Swagger UI | Reuse OpenAPI/SwaggerUI or JWT/Kotlin. OpenAPI/SwaggerUI owns the standalone feature, and JWT/Kotlin verifies assets and generated spec on the JVM/jlink path. Attach candidate-native success and error assertions. | [#85](https://github.com/GuicedEE/Examples/issues/85) via [#13](https://github.com/GuicedEE/Examples/issues/13) |
-| Serial I/O | Cerial/Basic's main currently resolves the named port and skips I/O. Enable an explicit serial exchange for the disposable or approved loopback fixture. | [#25](https://github.com/GuicedEE/Examples/issues/25) via [#11](https://github.com/GuicedEE/Examples/issues/11) |
+| Serial I/O | Cerial/Basic `--exchange` passed with a disposable Linux pseudoterminal and returned the expected acknowledgment in Native Image and jlink. | [#25](https://github.com/GuicedEE/Examples/issues/25) via [#11](https://github.com/GuicedEE/Examples/issues/11) |
 | Redis topologies | Persistence/Redis launches a standalone round-trip. Sentinel, cluster and TLS are currently configured in supporting sources. Exercise applicable variants under the Redis target and record supported modes. | [#58](https://github.com/GuicedEE/Examples/issues/58) via [#8](https://github.com/GuicedEE/Examples/issues/8) |
 | OTP provider fixture | Auth/OTP declares provider settings and registers an in-memory authenticator SPI. Seed a deterministic record and test a valid and an invalid OTP. | [#22](https://github.com/GuicedEE/Examples/issues/22) via [#7](https://github.com/GuicedEE/Examples/issues/7) |
 | Isolated Java REST client fixture | RestClient/Basic points to a public JSON endpoint. Supply a disposable local peer and assert the typed response and failure paths. | [#68](https://github.com/GuicedEE/Examples/issues/68) via [#5](https://github.com/GuicedEE/Examples/issues/5) |

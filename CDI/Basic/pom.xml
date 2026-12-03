@@ -28,6 +28,10 @@
         </dependency>
         <dependency>
             <groupId>guiced.net</groupId>
+            <artifactId>native-image</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>guiced.net</groupId>
             <artifactId>inject</artifactId>
         </dependency>
 

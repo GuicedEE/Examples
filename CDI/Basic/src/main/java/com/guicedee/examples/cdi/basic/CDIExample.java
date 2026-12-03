@@ -31,7 +31,14 @@ public class CDIExample {
             if (example.greetingService != IGuiceContext.get(GreetingService.class)) {
                 throw new IllegalStateException("Expected the injected application-scoped greeting service to be reused");
             }
-            System.out.println(example.greetingService.greet("World"));
+            String intercepted = example.greetingService.greet("World");
+            String control = example.greetingService.plainGreeting("World");
+            if (!"[CDI] Hello from CDI, World (intercepted)!".equals(intercepted)
+                    || !"Hello from CDI, World!".equals(control)) {
+                throw new IllegalStateException("Unexpected intercepted and control greetings: " + intercepted + " / " + control);
+            }
+            System.out.println(intercepted);
+            System.out.println(control);
         } finally {
             IGuiceContext.instance().destroy();
         }

@@ -59,6 +59,7 @@ REFLECTIVE_BINDINGS = {
         "javax.wsdl.extensions.soap.SOAPBinding",
         "javax.wsdl.extensions.soap.SOAPBody",
         "javax.wsdl.extensions.soap.SOAPOperation",
+        "org.apache.cxf.binding.AbstractBindingFactory",
         "org.apache.cxf.bus.CXFBusFactory",
         "org.apache.cxf.jaxb.JAXBDataBinding",
         "org.apache.cxf.ws.addressing.JAXWSAConstants",

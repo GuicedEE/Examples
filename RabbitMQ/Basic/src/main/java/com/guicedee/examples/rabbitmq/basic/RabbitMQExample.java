@@ -2,7 +2,9 @@ package com.guicedee.examples.rabbitmq.basic;
 
 import com.guicedee.client.IGuiceContext;
 import com.guicedee.guicedinjection.GuiceApplication;
+import com.guicedee.rabbit.QueueExchange;
 import com.guicedee.rabbit.QueuePublisher;
+import com.guicedee.rabbit.RabbitConnectionOptions;
 import com.guicedee.rabbit.implementations.RabbitPostStartup;
 import com.google.inject.Inject;
 import com.google.inject.name.Named;
@@ -19,6 +21,8 @@ import java.util.concurrent.TimeoutException;
  * Demonstrates RabbitMQ messaging with annotation-driven exchanges, queues,
  * consumers, and publishers. Requires a running RabbitMQ instance on localhost.
  */
+@RabbitConnectionOptions(value = "example-connection", host = "localhost", user = "guest", password = "guest")
+@QueueExchange(value = "example-exchange", exchangeType = QueueExchange.ExchangeType.Direct, durable = true)
 public class RabbitMQExample {
     @Inject
     @Named("order-events")

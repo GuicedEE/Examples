@@ -1,7 +1,7 @@
 # Guiced Native Image examples
 
 Each runnable example has a Native Image build target. The shared builder uses
-GraalVM Native Image and the `guiced.net:native-image` adapter to produce an executable.
+GraalVM Native Image and the `com.guicedee:native-image` adapter to produce an executable.
 
 The [coverage ledger](COVERAGE.md) maps each build target to its launch class, fixture, expected result and packaging.
 
@@ -14,7 +14,7 @@ The [coverage ledger](COVERAGE.md) maps each build target to its launch class, f
 
 Use Maven 4 with `JAVA_HOME` set to a GraalVM JDK 25 installation that includes `native-image`.
 Install your platform's native C toolchain and make the matching Guiced artifacts, including
-`guiced.net:native-image`, available in your Maven repository. For local snapshot development,
+`com.guicedee:native-image`, available in your Maven repository. For local snapshot development,
 install the corresponding framework modules from the same checkout before building the examples.
 [GraalVM Native Image prerequisites](https://docs.oracle.com/en/graalvm/jdk/25/docs/reference-manual/native-image/)
 

@@ -2,17 +2,17 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 http://maven.apache.org/xsd/maven-4.1.0.xsd">
     <modelVersion>4.1.0</modelVersion>
 
-    <groupId>guiced.net.examples</groupId>
+    <groupId>com.guicedee.examples</groupId>
     <artifactId>examples-parent</artifactId>
     <packaging>pom</packaging>
-    <version>2.7.0-SNAPSHOT</version>
+    <version>2.7.0</version>
 
     <name>Guiced Examples</name>
     <description>Examples to quickly kickstart your Guiced applications</description>
     <url>https://github.com/GuicedEE/Examples</url>
 
     <properties>
-        <guiced.version>2.7.0-SNAPSHOT</guiced.version>
+        <guiced.version>2.7.0</guiced.version>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <examples.runtimeImageDirectory>${project.build.directory}/jlink-image</examples.runtimeImageDirectory>
@@ -23,7 +23,7 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>bom</artifactId>
                 <version>${guiced.version}</version>
                 <type>pom</type>
@@ -31,22 +31,22 @@
             </dependency>
             <!-- Current integration coordinates not yet managed by the platform BOM. -->
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>cdi</artifactId>
                 <version>${guiced.version}</version>
             </dependency>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>kafka</artifactId>
                 <version>${guiced.version}</version>
             </dependency>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>ibmmq</artifactId>
                 <version>${guiced.version}</version>
             </dependency>
             <dependency>
-                <groupId>guiced.net</groupId>
+                <groupId>com.guicedee</groupId>
                 <artifactId>mail-client</artifactId>
                 <version>${guiced.version}</version>
             </dependency>
@@ -205,7 +205,7 @@ exec "$image_dir/bin/java" --module-path "$image_dir/modules" -m "${examples.jli
             </build>
             <dependencies>
                 <dependency>
-                    <groupId>guiced.net</groupId>
+                    <groupId>com.guicedee</groupId>
                     <artifactId>native-image</artifactId>
                     <scope>runtime</scope>
                 </dependency>

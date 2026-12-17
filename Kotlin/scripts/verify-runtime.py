@@ -10,11 +10,11 @@ import subprocess
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--dependencies", type=Path, default=root / "Coroutines/target/libs/2.7.0-SNAPSHOT")
+parser.add_argument("--dependencies", type=Path, default=root / "Coroutines/target/libs/2.7.0")
 parser.add_argument("--moditect-image", type=Path, default=root / "Coroutines/target/jlink-image")
 parser.add_argument("--jlink-image", type=Path, default=root / "Coroutines/JLink/target/maven-jlink/default")
 args = parser.parse_args()
-artifact = root / "Coroutines/target/kotlin-basic-example-2.7.0-SNAPSHOT.jar"
+artifact = root / "Coroutines/target/kotlin-basic-example-2.7.0.jar"
 java = shutil.which("java")
 if not java or not artifact.is_file() or not args.dependencies.is_dir():
     raise SystemExit("Use JDK 25+ and build first from the examples root: ./mvnw -B -ntp -pl Kotlin/Coroutines,Kotlin/Coroutines/JLink -am verify")

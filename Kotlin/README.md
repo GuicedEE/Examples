@@ -37,7 +37,7 @@ worker facility, rather than block the Vert.x event loop.
 
 ## Prerequisites and build
 
-Use JDK 25+, Docker for PostgreSQL, Mailpit, Kafka and RabbitMQ integration tests, and the included Maven 4 wrapper. These examples target the Guiced **2.7.0-SNAPSHOT**. Until those artifacts are published, install the matching Guiced
+Use JDK 25+, Docker for PostgreSQL, Mailpit, Kafka and RabbitMQ integration tests, and the included Maven 4 wrapper. These examples target the Guiced **2.7.0**. Until those artifacts are published, install the matching Guiced
 parent, BOMs and runtime dependencies into your local Maven repository first. In a prepared
 DevSuite checkout, install the new Kotlin integration with:
 
@@ -57,7 +57,7 @@ python Kotlin/scripts/verify-apis.py
 ```
 
 On Linux/macOS use `./mvnw` and `python3`. The examples and their Guiced dependencies use
-`2.7.0-SNAPSHOT`. Publication is disabled for
+`2.7.0`. Publication is disabled for
 these example modules. No Maven Central publication is needed for local development.
 
 The feature parent imports the Guiced, test, Kotlin and coroutine BOMs, enforces Maven 4
@@ -124,7 +124,7 @@ Maven plugin version is retained.
 cancellation is explicit through `GuicedCoroutines.start`, or managed during shutdown;
 an HTTP disconnect does not automatically cancel an ordinary Vert.x `Future`.
 
-The REST-client and persistence examples opt into `guiced.net:kotlin-mutiny`. Its JPMS
+The REST-client and persistence examples opt into `com.guicedee:kotlin-mutiny`. Its JPMS
 wrapper preserves upstream coroutine adapters while excluding Mutiny's split-package
 language conveniences and their dependent `multiSuspend` builder. See the integration
 READMEs for annotation targets, entity conventions, transaction ownership, and validation.

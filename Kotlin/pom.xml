@@ -1,16 +1,16 @@
 <project xmlns="http://maven.apache.org/POM/4.1.0">
     <modelVersion>4.1.0</modelVersion>
     <parent>
-        <groupId>guiced.net.examples</groupId><artifactId>examples-parent</artifactId>
-        <version>2.7.0-SNAPSHOT</version><relativePath>../pom.xml</relativePath>
+        <groupId>com.guicedee.examples</groupId><artifactId>examples-parent</artifactId>
+        <version>2.7.0</version><relativePath>../pom.xml</relativePath>
     </parent>
-    <groupId>guiced.net.examples.kotlin</groupId>
+    <groupId>com.guicedee.examples.kotlin</groupId>
     <artifactId>examples-kotlin-parent</artifactId>
     <packaging>pom</packaging>
     <name>Guiced Kotlin Examples</name>
     <description>Kotlin coroutine examples with existing Future and Uni boundaries, messaging and operations</description>
     <properties>
-        <guiced.version>2.7.0-SNAPSHOT</guiced.version>
+        <guiced.version>2.7.0</guiced.version>
         <kotlin.version>2.4.21</kotlin.version>
         <kotlinx.coroutines.version>1.11.0</kotlinx.coroutines.version>
         <maven.deploy.skip>true</maven.deploy.skip>
@@ -22,7 +22,7 @@
     </modules>
     <dependencyManagement><dependencies>
         <dependency>
-            <groupId>guiced.net</groupId><artifactId>kotlin-mutiny</artifactId><version>${guiced.version}</version>
+            <groupId>com.guicedee</groupId><artifactId>kotlin-mutiny</artifactId><version>${guiced.version}</version>
         </dependency>
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-bom</artifactId>
@@ -33,15 +33,15 @@
             <version>${kotlinx.coroutines.version}</version><type>pom</type><scope>import</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId><artifactId>bom</artifactId>
+            <groupId>com.guicedee</groupId><artifactId>bom</artifactId>
             <version>${guiced.version}</version><type>pom</type><scope>import</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId><artifactId>tests-bom</artifactId>
+            <groupId>com.guicedee</groupId><artifactId>tests-bom</artifactId>
             <version>${guiced.version}</version><type>pom</type><scope>import</scope>
         </dependency>
         <dependency>
-            <groupId>guiced.net</groupId><artifactId>kotlin</artifactId><version>${guiced.version}</version>
+            <groupId>com.guicedee</groupId><artifactId>kotlin</artifactId><version>${guiced.version}</version>
         </dependency>
     </dependencies></dependencyManagement>
     <build>

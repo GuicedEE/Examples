@@ -94,6 +94,12 @@ target/jlink-image/bin/<launcher-name>
 
 Find Kotlin examples in the service folders or browse the [Kotlin index](Kotlin/README.md).
 
+## WebAssembly
+
+Follow the [WebAssembly examples](WebAssembly/README.md) to build a Java browser client
+or a standalone Guice command for Wasmtime. The [WebAssembly repository](https://github.com/GuicedEE/WebAssembly)
+owns the runtime, compiler integration and executable examples.
+
 ## GraalVM Native Image
 
 Use the [Native Image builder](tools/native-image/README.md) with any runnable

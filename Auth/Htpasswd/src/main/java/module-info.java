@@ -1,5 +1,6 @@
 module com.guicedee.examples.auth.htpasswd {
     requires com.guicedee.guicedinjection;
+    requires jakarta.annotation;
     requires transitive com.guicedee.rest;
     requires transitive io.vertx.auth.htpasswd;
 

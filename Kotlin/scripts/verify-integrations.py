@@ -83,8 +83,8 @@ try:
         if suffix not in args.examples:
             continue
         application = root.parent / folder / "Kotlin"
-        artifact = application / "target" / f"kotlin-{suffix}-example-2.7.0.jar"
-        dependencies = application / "target/libs/2.7.0"
+        artifact = application / "target" / f"kotlin-{suffix}-example-2.8.0-SNAPSHOT.jar"
+        dependencies = application / "target/libs/2.8.0-SNAPSHOT"
         if not artifact.is_file() or not dependencies.is_dir():
             raise SystemExit("Build first: ./mvnw -B -ntp verify")
         module_path = os.pathsep.join((str(artifact), str(dependencies)))

@@ -1,5 +1,6 @@
 module com.guicedee.examples.auth.oauth2 {
     requires com.guicedee.guicedinjection;
+    requires jakarta.annotation;
     requires transitive com.guicedee.rest;
     requires transitive io.vertx.auth.oauth2;
 

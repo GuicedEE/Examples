@@ -1,5 +1,8 @@
 module com.guicedee.examples.cdi.basic {
     requires com.guicedee.cdi;
+    requires jakarta.cdi;
+    requires jakarta.inject;
+    requires jakarta.interceptor;
     requires com.guicedee.nativeimage;
     requires transitive com.guicedee.guicedinjection;
 
